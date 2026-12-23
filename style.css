@@ -561,3 +561,19 @@ kbd {
   font-weight: 700;
   background: #263247;
 }
+
+.note-now {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  color: #888;
+}
+
+.note-box {
+  border-left: 3px solid #555;
+  padding: 6px 10px;
+  background: #1f1f1f;
+}
+
+.sim-table tr.now td {
+  border-top-style: dashed;
+}
