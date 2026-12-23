@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>Thăyy Keyboard</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -24,6 +25,16 @@
         <button onclick="copyText('input')">copy</button>
         <button onclick="saveText('input')">save</button>
         <button onclick="clearText('input')">clear</button>
+        <span class="speak-ctl">
+          <button data-speak="input" title="Đọc cả ô, hoặc đoạn đang bôi đen">🔊 đọc</button>
+          <select id="speak-rate" title="Tốc độ đọc">
+            <option value="0.6">0.6×</option>
+            <option value="0.8">0.8×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.2">1.2×</option>
+          </select>
+          <span class="voice-name"></span>
+        </span>
       </div>
     </div>
 
@@ -116,6 +127,10 @@ Type v= for ł</pre>
         <button onclick="copyText('tl-input')">copy</button>
         <button onclick="saveText('tl-input')">save</button>
         <button onclick="clearText('tl-input')">clear</button>
+        <span class="speak-ctl">
+          <button data-speak="tl-input" title="Đọc cả ô, hoặc đoạn đang bôi đen">🔊 đọc</button>
+          <span class="voice-name"></span>
+        </span>
         <button id="convert" class="primary" title="Ctrl + Enter">⇄ Thái ↔ ThăyyLă</button>
       </div>
 
@@ -161,14 +176,16 @@ Type v= for ł</pre>
         <p>Có chữ Thái thì chuyển sang ThăyyLă, không thì sang chữ Thái; chế độ gõ đổi theo. Khung xem trước luôn hiện bản chuyển.</p>
         <p>Sang chữ Thái, mỗi âm lấy chữ thường gặp nhất (th → ท, th̄ → ถ, s̄ → ส, ăy → ไ…). Đặt con trỏ sau chữ đó và bấm <kbd>=</kbd> / <kbd>-</kbd> ở chế độ chữ Thái để đổi (ท → ธ → ฑ → ฒ, ส → ศ → ษ, ไ → ใ).</p>
         <p>Chế độ chữ Thái ở đây gõ giống tab Bàn phím Thái.</p>
+        <p>🔊 đọc: đọc cả ô (hoặc đoạn bôi đen); chữ ThăyyLă được chuyển sang chữ Thái rồi đọc. Máy có giọng Thái (Chrome có sẵn Google ไทย) thì đọc offline; không có thì dùng giọng Google Dịch qua mạng.</p>
         <p>Sang ThăyyLă, âm tiết được tách theo quy tắc chứ không theo từ điển, nên âm ẩn trong từ gốc Pali–Sanskrit (มหาวิทยาลัย…) có thể lệch; hãy đọc lại.</p>
       </section>
     </div>
   </main>
 
-  <script src="thayyla.js?v=3"></script>
-  <script src="thayyla-input.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="thayyla.js?v=4"></script>
+  <script src="thayyla-input.js?v=4"></script>
+  <script src="script.js?v=4"></script>
+  <script src="speak.js?v=4"></script>
   <script>
     function copyText(id) {
       const ta = document.getElementById(id);

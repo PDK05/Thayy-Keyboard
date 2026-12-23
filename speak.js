@@ -1,0 +1,98 @@
+// Đọc to chữ Thái.
+// 1. Máy/trình duyệt có giọng Thái (Chrome có "Google ไทย") -> Web Speech API, chạy offline.
+// 2. Không có -> giọng Google Dịch qua mạng (endpoint translate_tts không chính thức, gửi đoạn văn lên Google).
+// Ô ThăyyLă được chuyển sang chữ Thái rồi mới đọc.
+(function () {
+  "use strict";
+  const synth = window.speechSynthesis || null;
+  const buttons = document.querySelectorAll("[data-speak]");
+
+  let voices = [];
+  function loadVoices() {
+    voices = synth ? synth.getVoices() : [];
+    const v = thaiVoice();
+    document.querySelectorAll(".voice-name").forEach((el) => { el.textContent = v ? v.name : "Google Dịch (qua mạng)"; });
+  }
+  // Ưu tiên giọng Google tiếng Thái, sau đó giọng Thái bất kỳ
+  function thaiVoice() {
+    const th = voices.filter((v) => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("th"));
+    return th.find((v) => /google/i.test(v.name)) || th[0] || null;
+  }
+  loadVoices();
+  if (synth) synth.addEventListener("voiceschanged", loadVoices);
+
+  // Chrome hay ngắt câu dài với giọng Google, nên chia thành đoạn ngắn theo dấu cách / xuống dòng
+  function chunks(text, max = 180) {
+    const out = [];
+    for (const part of text.split(/(?<=[\s。.!?ฯ])/)) {
+      if (!part.trim()) continue;
+      const last = out[out.length - 1];
+      if (last !== undefined && (last + part).length <= max) out[out.length - 1] = last + part;
+      else for (let i = 0; i < part.length; i += max) out.push(part.slice(i, i + max));
+    }
+    return out;
+  }
+
+  let speakingBtn = null;
+  let audio = null;      // phát giọng Google Dịch
+  let queue = [];
+  function resetButton() {
+    if (speakingBtn) speakingBtn.textContent = "🔊 đọc";
+    speakingBtn = null;
+  }
+  function stopAll() {
+    if (synth) synth.cancel();
+    queue = [];
+    if (audio) { audio.pause(); audio.removeAttribute("src"); audio = null; }
+    resetButton();
+  }
+
+  // Giọng Google Dịch: phát lần lượt từng đoạn (mỗi yêu cầu tối đa ~200 ký tự)
+  function playOnline(parts, rate) {
+    queue = parts.slice();
+    const next = () => {
+      const p = queue.shift();
+      if (p === undefined) { audio = null; resetButton(); return; }
+      audio = new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q=" + encodeURIComponent(p));
+      audio.playbackRate = rate;
+      audio.onended = next;
+      audio.onerror = () => {
+        stopAll();
+        alert("Không tải được giọng đọc Google (cần kết nối mạng, hoặc Google đang chặn tạm thời). Thử lại sau, hoặc dùng Chrome có sẵn giọng Google ไทย.");
+      };
+      audio.play().catch(audio.onerror);
+    };
+    next();
+  }
+
+  function speak(btn) {
+    if (speakingBtn) { // đang đọc: bấm lần nữa để dừng
+      const same = speakingBtn === btn;
+      stopAll();
+      if (same) return;
+    }
+    const ta = document.getElementById(btn.dataset.speak);
+    const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd);
+    let text = sel.trim() ? sel : ta.value;
+    if (!text.trim()) return;
+    if (!ThayyLa.hasThai(text)) text = ThayyLa.latinToThai(text);
+
+    const voice = thaiVoice();
+    const rate = parseFloat(document.getElementById("speak-rate").value) || 1;
+    const parts = chunks(text);
+    speakingBtn = btn;
+    btn.textContent = "■ dừng";
+    if (!voice) { playOnline(parts, rate); return; }
+    parts.forEach((p, i) => {
+      const u = new SpeechSynthesisUtterance(p);
+      u.voice = voice;
+      u.lang = voice.lang || "th-TH";
+      u.rate = rate;
+      if (i === parts.length - 1) { u.onend = resetButton; u.onerror = resetButton; }
+      synth.speak(u);
+    });
+  }
+
+  buttons.forEach((b) => b.addEventListener("click", () => speak(b)));
+  window.addEventListener("hashchange", stopAll);
+})();

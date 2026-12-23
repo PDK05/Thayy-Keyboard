@@ -309,6 +309,26 @@ kbd {
   height: 360px;
 }
 
+/* Đọc to */
+.speak-ctl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.speak-ctl select {
+  background: #222;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 3px 4px;
+  font-size: 13px;
+}
+
+.voice-name {
+  font-size: 12px;
+  color: #888;
+}
+
 @media (max-width: 860px) {
   .app-container {
     flex-direction: column;
