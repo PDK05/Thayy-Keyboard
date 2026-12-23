@@ -340,6 +340,7 @@ kbd {
 
 /* Chọn cách viết trong khung xem trước */
 #preview .word {
+  font-family: inherit;
   cursor: pointer;
   border-radius: 2px;
 }
@@ -382,4 +383,24 @@ kbd {
 
 .spell-menu button.current {
   border-color: #eee;
+}
+
+.reading-editor {
+  align-items: center;
+  font-size: 18px;
+}
+
+.reading-editor input {
+  width: 220px;
+  background: #222;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 3px 6px;
+  font-size: 18px;
+  font-family: "Charis SIL", "Noto Serif Thai", serif;
+}
+
+.reading-editor button {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
 }

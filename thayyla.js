@@ -196,19 +196,47 @@
     return segmenter ? Array.from(segmenter.segment(s), (x) => x.segment) : [s];
   }
 
-  // Chữ Thái -> ThăyyLă. Âm tiết trong một từ nối bằng "-", các từ cách nhau bằng dấu cách,
-  // ký tự khác giữ nguyên.
-  function thaiToLatin(text) {
-    let out = "";
+  // Cách đọc có sẵn cho những từ mà quy tắc không đoán được (âm ẩn ◌ะ giữa các yếu tố Pali–Sanskrit…),
+  // lấy từ tài liệu ThăyyLă4. Người dùng thêm/sửa được ngay trên trang.
+  const READINGS = {
+    "ภาพยนตร์": "pha:phx-yxnṭ̈ṛ",
+    "คุณภาพ": "khŭnx-pha:ph",
+    "ผลไม้": "ph̄xlx-m̂ăy",
+    "มหาวิทยาลัย": "mx-h̄a:-wĭ-thx-ya:-lăy",
+    "วีรชน": "wi:-rx-chxn",
+    "คณบดี": "khx-nx-b̈x-đ̈i:",
+    "ตั๊กแตน": "ẗ́ăk̈x-ẗe:n",
+    "จรวด": "j̈x-rwxđ̈",
+  };
+
+  // Chữ Thái -> ThăyyLă theo từng từ: { t: chữ Latin, key: từ Thái nếu là một từ }.
+  // Âm tiết trong một từ nối bằng "-", các từ cách nhau bằng dấu cách, ký tự khác giữ nguyên.
+  // readings: { từ Thái: cách đọc } của người dùng, ưu tiên hơn bảng có sẵn.
+  function thaiToLatinParts(text, readings) {
+    const look = (w) => (readings && readings[w]) || READINGS[w];
+    const words = splitWords(text.normalize("NFC"));
+    const parts = [];
     let prevThaiWord = false;
-    for (const w of splitWords(text.normalize("NFC"))) {
+    for (let i = 0; i < words.length; i++) {
+      let w = words[i];
       const isThaiWord = /[\u0E01-\u0E4E]/.test(w);
-      if (isThaiWord && prevThaiWord) out += " ";
-      if (w === " " && prevThaiWord) { out += "  "; prevThaiWord = false; continue; }
-      out += syllablesToLatin(w);
-      prevThaiWord = isThaiWord;
+      if (w === " " && prevThaiWord) { parts.push({ t: "  " }); prevThaiWord = false; continue; }
+      if (!isThaiWord) { parts.push({ t: w }); prevThaiWord = false; continue; }
+      if (prevThaiWord) parts.push({ t: " " });
+      // bộ tách từ có thể cắt một từ trong bảng thành vài khúc (ผล|ไม้): thử ghép tối đa 3 khúc
+      let reading = null;
+      for (let n = Math.min(3, words.length - i); n >= 1 && !reading; n--) {
+        const joined = words.slice(i, i + n).join("");
+        if (look(joined)) { reading = look(joined); w = joined; i += n - 1; }
+      }
+      parts.push({ t: reading || syllablesToLatin(w), key: w });
+      prevThaiWord = true;
     }
-    return out;
+    return parts;
+  }
+
+  function thaiToLatin(text, readings) {
+    return thaiToLatinParts(text, readings).map((p) => p.t).join("");
   }
 
   function syllablesToLatin(s) {
@@ -404,7 +432,24 @@
   // ThăyyLă -> chữ Thái, trả về từng mảnh: { t: chữ Thái, key: cách viết mặc định nếu là một từ }.
   // "-" nối âm tiết bị bỏ đi. Chữ Thái viết liền: một dấu cách giữa hai từ ThăyyLă bị bỏ,
   // hai dấu cách trở lên thành một dấu cách thật. dict: { cách viết mặc định: cách viết đã chọn }.
-  function latinToThaiParts(text, dict) {
+  // Bảng từ vựng dùng ngược: cách viết mặc định của cách đọc -> từ Thái (pha:phx-yxnṭ̈ṛ -> ภาพยนตร์)
+  const revCache = new Map();
+  function reverseReadings(readings) {
+    const all = Object.assign({}, READINGS, readings || {});
+    const sig = JSON.stringify(all);
+    if (revCache.has(sig)) return revCache.get(sig);
+    const rev = {};
+    for (const [th, la] of Object.entries(all)) {
+      const parts = latinToThaiParts(la, null, false).filter((x) => x.key);
+      if (parts.length === 1) rev[parts[0].key] = th;
+    }
+    revCache.clear();
+    revCache.set(sig, rev);
+    return rev;
+  }
+
+  function latinToThaiParts(text, dict, readings) {
+    const rev = readings === false ? {} : reverseReadings(readings);
     const toks = tokenizeLatin(text);
     const parts = [];
     let run = [], word = "", spaces = "", afterWord = false;
@@ -412,7 +457,7 @@
     const flushWord = () => {
       flushRun();
       if (word) {
-        parts.push({ t: (dict && dict[word]) || word, key: word });
+        parts.push({ t: (dict && dict[word]) || rev[word] || word, key: word });
         afterWord = true;
       }
       word = "";
@@ -442,15 +487,15 @@
     return parts;
   }
 
-  function latinToThai(text, dict) {
-    return latinToThaiParts(text, dict).map((p) => p.t).join("");
+  function latinToThai(text, dict, readings) {
+    return latinToThaiParts(text, dict, readings).map((p) => p.t).join("");
   }
 
   const hasThai = (text) => /[\u0E01-\u0E5B]/.test(text);
 
   // Tự chọn chiều: có chữ Thái thì sang ThăyyLă, không thì sang chữ Thái
-  function convertAuto(text, dict) {
-    return hasThai(text) ? thaiToLatin(text) : latinToThai(text, dict);
+  function convertAuto(text, dict, readings) {
+    return hasThai(text) ? thaiToLatin(text, readings) : latinToThai(text, dict, readings);
   }
 
   // ---------------------------------------------------------------------------
@@ -518,7 +563,7 @@
       .filter((c, i) => i < max || c.w === word);
   }
 
-  const api = { thaiToLatin, latinToThai, latinToThaiParts, convertAuto, hasThai, ALT, wordScore, spellingCandidates };
+  const api = { thaiToLatin, thaiToLatinParts, latinToThai, latinToThaiParts, convertAuto, hasThai, ALT, wordScore, spellingCandidates };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ThayyLa = api;
 })(typeof window !== "undefined" ? window : globalThis);

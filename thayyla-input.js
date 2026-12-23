@@ -146,6 +146,18 @@
   let dict = {};
   try { dict = JSON.parse(localStorage.getItem(DICT_KEY)) || {}; } catch (_) { dict = {}; }
   window.ThayyLaDict = () => dict;
+
+  // ---- Cách đọc người dùng sửa (ภาพยนตร์ → pha:phx-yxnṭ̈ṛ…), lưu trong trình duyệt ----
+  const READ_KEY = "thayyla-readings";
+  let readings = {};
+  try { readings = JSON.parse(localStorage.getItem(READ_KEY)) || {}; } catch (_) { readings = {}; }
+  window.ThayyLaReadings = () => readings;
+  function setReading(thai, latin, defaultLatin) {
+    latin = latin.trim().normalize("NFC");
+    if (!latin || latin === defaultLatin) delete readings[thai]; else readings[thai] = latin;
+    try { localStorage.setItem(READ_KEY, JSON.stringify(readings)); } catch (_) { /* chỉ dùng trong phiên này */ }
+    updatePreview();
+  }
   function choose(key, word) {
     if (word === key) delete dict[key]; else dict[key] = word;
     try { localStorage.setItem(DICT_KEY, JSON.stringify(dict)); } catch (_) { /* không lưu được thì chỉ dùng trong phiên này */ }
@@ -159,7 +171,7 @@
     const src = whole ? ta.value : ta.value.slice(s, e);
     if (!src.trim()) return;
     const toLatin = ThayyLa.hasThai(src);
-    const out = ThayyLa.convertAuto(src, dict);
+    const out = ThayyLa.convertAuto(src, dict, readings);
     if (whole) {
       ta.value = out;
       ta.selectionStart = ta.selectionEnd = out.length;
@@ -177,12 +189,24 @@
     document.getElementById("disp-target").textContent = !src.trim() ? "-" : ThayyLa.hasThai(src) ? "ThăyyLă" : "Chữ Thái";
     if (!src.trim()) { preview.textContent = ""; previewLabel.textContent = "Xem trước bản chuyển"; return; }
     const toLatin = ThayyLa.hasThai(src);
-    previewLabel.textContent = toLatin ? "ThăyyLă (từ chữ Thái)" : "Chữ Thái (từ ThăyyLă) · bấm vào từ để chọn cách viết";
+    previewLabel.textContent = toLatin ? "ThăyyLă (từ chữ Thái) · bấm vào từ để sửa cách đọc" : "Chữ Thái (từ ThăyyLă) · bấm vào từ để chọn cách viết";
     closeMenu();
-    if (toLatin) { preview.textContent = ThayyLa.thaiToLatin(src); return; }
+    if (toLatin) {
+      preview.textContent = "";
+      for (const part of ThayyLa.thaiToLatinParts(src, readings)) {
+        if (!part.key) { preview.append(part.t); continue; }
+        const span = document.createElement("span");
+        span.className = "word";
+        span.textContent = part.t;
+        if (readings[part.key]) span.classList.add("chosen");
+        span.addEventListener("click", (ev) => { ev.stopPropagation(); openReadingEditor(span, part.key, part.t); });
+        preview.append(span);
+      }
+      return;
+    }
     // Mỗi từ là một ô bấm được; từ mà từ điển không nhận thì gạch chân chấm
     preview.textContent = "";
-    for (const part of ThayyLa.latinToThaiParts(src, dict)) {
+    for (const part of ThayyLa.latinToThaiParts(src, dict, readings)) {
       if (!part.key) { preview.append(part.t); continue; }
       const span = document.createElement("span");
       span.className = "word";
@@ -214,6 +238,37 @@
     const r = span.getBoundingClientRect();
     menu.style.left = (window.scrollX + r.left) + "px";
     menu.style.top = (window.scrollY + r.bottom + 4) + "px";
+  }
+  // Ô sửa cách đọc một từ Thái: Enter lưu, Esc bỏ, nút "mặc định" trả về cách đọc theo quy tắc
+  function openReadingEditor(span, thai, current) {
+    closeMenu();
+    const def = ThayyLa.thaiToLatin(thai, {});
+    menu = document.createElement("div");
+    menu.className = "spell-menu reading-editor";
+    menu.addEventListener("click", (ev) => ev.stopPropagation());
+    const label = document.createElement("span");
+    label.textContent = thai;
+    const input = document.createElement("input");
+    input.value = current;
+    input.spellcheck = false;
+    const save = document.createElement("button");
+    save.textContent = "lưu";
+    save.addEventListener("click", () => setReading(thai, input.value, def));
+    const reset = document.createElement("button");
+    reset.textContent = "mặc định";
+    reset.title = def;
+    reset.addEventListener("click", () => setReading(thai, "", def));
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") { ev.preventDefault(); setReading(thai, input.value, def); }
+      if (ev.key === "Escape") closeMenu();
+    });
+    menu.append(label, input, save, reset);
+    document.body.append(menu);
+    const r = span.getBoundingClientRect();
+    menu.style.left = (window.scrollX + r.left) + "px";
+    menu.style.top = (window.scrollY + r.bottom + 4) + "px";
+    input.focus();
+    input.select();
   }
   document.addEventListener("click", closeMenu);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
