@@ -337,3 +337,49 @@ kbd {
     width: 100%;
   }
 }
+
+/* Chọn cách viết trong khung xem trước */
+#preview .word {
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+#preview .word:hover {
+  background: #333;
+}
+
+#preview .word.doubtful {
+  text-decoration: underline dotted #e06c6c;
+  text-underline-offset: 6px;
+}
+
+#preview .word.chosen {
+  text-decoration: underline solid #6c9be0;
+  text-underline-offset: 6px;
+}
+
+.spell-menu {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 360px;
+  padding: 6px;
+  background: #181818;
+  border: 2px solid #444;
+}
+
+.spell-menu button {
+  font-family: "Noto Serif Thai", "Noto Serif", serif;
+  font-size: 18px;
+  color: #888;
+}
+
+.spell-menu button.known {
+  color: #eee;
+}
+
+.spell-menu button.current {
+  border-color: #eee;
+}

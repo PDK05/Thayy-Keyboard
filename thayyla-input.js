@@ -141,6 +141,17 @@
     if (focus) ta.focus();
   }
 
+  // ---- Cách viết đã chọn (ภาษา thay cho พาสา…), lưu trong trình duyệt ----
+  const DICT_KEY = "thayyla-spellings";
+  let dict = {};
+  try { dict = JSON.parse(localStorage.getItem(DICT_KEY)) || {}; } catch (_) { dict = {}; }
+  window.ThayyLaDict = () => dict;
+  function choose(key, word) {
+    if (word === key) delete dict[key]; else dict[key] = word;
+    try { localStorage.setItem(DICT_KEY, JSON.stringify(dict)); } catch (_) { /* không lưu được thì chỉ dùng trong phiên này */ }
+    updatePreview();
+  }
+
   // ---- Chuyển đổi ----
   function convertNow() {
     const s = ta.selectionStart, e = ta.selectionEnd;
@@ -148,7 +159,7 @@
     const src = whole ? ta.value : ta.value.slice(s, e);
     if (!src.trim()) return;
     const toLatin = ThayyLa.hasThai(src);
-    const out = ThayyLa.convertAuto(src);
+    const out = ThayyLa.convertAuto(src, dict);
     if (whole) {
       ta.value = out;
       ta.selectionStart = ta.selectionEnd = out.length;
@@ -166,9 +177,46 @@
     document.getElementById("disp-target").textContent = !src.trim() ? "-" : ThayyLa.hasThai(src) ? "ThăyyLă" : "Chữ Thái";
     if (!src.trim()) { preview.textContent = ""; previewLabel.textContent = "Xem trước bản chuyển"; return; }
     const toLatin = ThayyLa.hasThai(src);
-    previewLabel.textContent = toLatin ? "ThăyyLă (từ chữ Thái)" : "Chữ Thái (từ ThăyyLă)";
-    preview.textContent = ThayyLa.convertAuto(src);
+    previewLabel.textContent = toLatin ? "ThăyyLă (từ chữ Thái)" : "Chữ Thái (từ ThăyyLă) · bấm vào từ để chọn cách viết";
+    closeMenu();
+    if (toLatin) { preview.textContent = ThayyLa.thaiToLatin(src); return; }
+    // Mỗi từ là một ô bấm được; từ mà từ điển không nhận thì gạch chân chấm
+    preview.textContent = "";
+    for (const part of ThayyLa.latinToThaiParts(src, dict)) {
+      if (!part.key) { preview.append(part.t); continue; }
+      const span = document.createElement("span");
+      span.className = "word";
+      span.textContent = part.t;
+      if (dict[part.key]) span.classList.add("chosen");
+      else if (ThayyLa.wordScore(part.t) < 8) span.classList.add("doubtful");
+      span.addEventListener("click", (ev) => { ev.stopPropagation(); openMenu(span, part.key, part.t); });
+      preview.append(span);
+    }
   }
+
+  // Danh sách cách viết hiện dưới từ được bấm
+  let menu = null;
+  function closeMenu() { if (menu) { menu.remove(); menu = null; } }
+  function openMenu(span, key, current) {
+    closeMenu();
+    menu = document.createElement("div");
+    menu.className = "spell-menu";
+    for (const c of ThayyLa.spellingCandidates(key)) {
+      const b = document.createElement("button");
+      b.textContent = c.w;
+      b.title = c.score >= 8 ? "có trong từ điển" : "từ điển không nhận";
+      if (c.score >= 8) b.classList.add("known");
+      if (c.w === current) b.classList.add("current");
+      b.addEventListener("click", (ev) => { ev.stopPropagation(); choose(key, c.w); ta.focus(); });
+      menu.append(b);
+    }
+    document.body.append(menu);
+    const r = span.getBoundingClientRect();
+    menu.style.left = (window.scrollX + r.left) + "px";
+    menu.style.top = (window.scrollY + r.bottom + 4) + "px";
+  }
+  document.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
   function copyPreview() {
     navigator.clipboard.writeText(preview.textContent).catch(() => {});

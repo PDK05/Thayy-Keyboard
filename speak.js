@@ -75,7 +75,7 @@
     const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd);
     let text = sel.trim() ? sel : ta.value;
     if (!text.trim()) return;
-    if (!ThayyLa.hasThai(text)) text = ThayyLa.latinToThai(text);
+    if (!ThayyLa.hasThai(text)) text = ThayyLa.latinToThai(text, window.ThayyLaDict ? window.ThayyLaDict() : null);
 
     const voice = thaiVoice();
     const rate = parseFloat(document.getElementById("speak-rate").value) || 1;

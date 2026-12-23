@@ -401,47 +401,101 @@
     return out;
   }
 
-  // ThăyyLă -> chữ Thái. "-" nối âm tiết bị bỏ đi, dấu cách và ký tự khác giữ nguyên.
-  // Chữ Thái viết liền: một dấu cách giữa hai từ ThăyyLă bị bỏ, hai dấu cách trở lên thành một dấu cách thật.
-  function latinToThai(text) {
+  // ThăyyLă -> chữ Thái, trả về từng mảnh: { t: chữ Thái, key: cách viết mặc định nếu là một từ }.
+  // "-" nối âm tiết bị bỏ đi. Chữ Thái viết liền: một dấu cách giữa hai từ ThăyyLă bị bỏ,
+  // hai dấu cách trở lên thành một dấu cách thật. dict: { cách viết mặc định: cách viết đã chọn }.
+  function latinToThaiParts(text, dict) {
     const toks = tokenizeLatin(text);
-    let out = "";
-    let run = [];
-    let spaces = "";
-    let afterWord = false;
-    const flush = () => { if (run.length) { out += renderRun(run); afterWord = true; } run = []; };
+    const parts = [];
+    let run = [], word = "", spaces = "", afterWord = false;
+    const flushRun = () => { if (run.length) word += renderRun(run); run = []; };
+    const flushWord = () => {
+      flushRun();
+      if (word) {
+        parts.push({ t: (dict && dict[word]) || word, key: word });
+        afterWord = true;
+      }
+      word = "";
+    };
     const flushSpaces = (nextIsWord) => {
       if (!spaces) return;
       if (afterWord && nextIsWord && spaces === " ") { /* ranh giới từ: viết liền */ }
-      else if (/^ +$/.test(spaces)) out += " ";
-      else out += spaces;
+      else if (/^ +$/.test(spaces)) parts.push({ t: " " });
+      else parts.push({ t: spaces });
       spaces = "";
     };
     for (const t of toks) {
-      if (t.type === "SEP" && t.text === " ") { flush(); spaces += " "; continue; }
+      if (t.type === "SEP" && (t.text === "-" || t.text === "‐")) { flushRun(); continue; }
+      if (t.type === "SEP" && t.text === " ") { flushWord(); spaces += " "; continue; }
       if (t.type === "SEP") {
-        flush();
+        flushWord();
         flushSpaces(false);
         afterWord = false;
-        if (t.text !== "-" && t.text !== "‐") out += t.text;
+        parts.push({ t: t.text });
       } else {
         flushSpaces(true);
         run.push(t);
       }
     }
-    flush();
+    flushWord();
     flushSpaces(false);
-    return out;
+    return parts;
+  }
+
+  function latinToThai(text, dict) {
+    return latinToThaiParts(text, dict).map((p) => p.t).join("");
   }
 
   const hasThai = (text) => /[\u0E01-\u0E5B]/.test(text);
 
   // Tự chọn chiều: có chữ Thái thì sang ThăyyLă, không thì sang chữ Thái
-  function convertAuto(text) {
-    return hasThai(text) ? thaiToLatin(text) : latinToThai(text);
+  function convertAuto(text, dict) {
+    return hasThai(text) ? thaiToLatin(text) : latinToThai(text, dict);
   }
 
-  const api = { thaiToLatin, latinToThai, convertAuto, hasThai, ALT };
+  // ---------------------------------------------------------------------------
+  // Gợi ý cách viết: thay các chữ cùng âm (ส/ศ/ษ, พ/ภ, ท/ธ/ฑ/ฒ, ไ/ใ…) và chấm theo từ điển
+  // tiếng Thái của trình duyệt. Từ điển này không phân biệt được hết, nên chỉ dùng để sắp xếp
+  // gợi ý, người dùng tự chọn.
+  // ---------------------------------------------------------------------------
+  const ALT_OF = {};
+  for (const g of ALT) for (const c of g) ALT_OF[c] = g;
+  const CONTEXTS = [["แมว", "กิน"], ["คน", "ดี"], ["ใน", "ของ"], ["ที่", "และ"], ["เป็น", "ไม่"],
+    ["กับ", "ได้"], ["จาก", "มาก"], ["เขา", "จะ"], ["", "ครับ"], ["ว่า", ""]];
+  const scoreCache = new Map();
+
+  // Số ngữ cảnh (0–10) mà bộ tách từ giữ nguyên w thành một từ riêng: cao = giống từ có trong từ điển
+  function wordScore(w) {
+    if (!segmenter) return 0;
+    if (scoreCache.has(w)) return scoreCache.get(w);
+    let n = 0;
+    for (const [a, b] of CONTEXTS) {
+      const got = Array.from(segmenter.segment(a + w + b), (x) => x.segment);
+      const exp = [a, w, b].filter(Boolean);
+      if (got.length === exp.length && got.every((x, i) => x === exp[i])) n++;
+    }
+    scoreCache.set(w, n);
+    return n;
+  }
+
+  // Các cách viết của một từ, cách tốt nhất trước; luôn có cách viết mặc định
+  function spellingCandidates(word, max = 10) {
+    const chars = Array.from(word);
+    let combos = [""];
+    for (const c of chars) {
+      const opts = ALT_OF[c] || [c];
+      const next = [];
+      for (const pre of combos) for (const o of opts) next.push(pre + o);
+      combos = next.length > 400 ? next.slice(0, 400) : next;
+    }
+    const diff = (w) => Array.from(w).filter((c, i) => c !== chars[i]).length;
+    return combos
+      .map((w) => ({ w, score: wordScore(w), diff: diff(w) }))
+      .sort((x, y) => y.score - x.score || x.diff - y.diff)
+      .filter((c, i) => i < max || c.w === word);
+  }
+
+  const api = { thaiToLatin, latinToThai, latinToThaiParts, convertAuto, hasThai, ALT, wordScore, spellingCandidates };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ThayyLa = api;
 })(typeof window !== "undefined" ? window : globalThis);
