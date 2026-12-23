@@ -78,6 +78,7 @@
     const n = s[k + 1];
     if (n === undefined) return false;
     if (MIDV.includes(n) || TONES.includes(n) || "ะาำ".includes(n)) return true;
+    if (n === "ร" && s[k + 2] === "ร") return true; // C + รร: ธรรม
     // phụ âm ghép đứng đầu âm tiết sau: ขระ, ขวา…
     return isThaiCons(n) && isClusterPair(s[k], n) && isOnsetLike(s, k + 1);
   }
@@ -167,6 +168,11 @@
       fin = romanFinal(s[j]);
       j++;
     }
+    // รร đọc như âm ẩn x: ธรรม thxm; không có phụ âm cuối thì ร cuối làm phụ âm cuối: บรร b̈xr
+    if (v === "rr") {
+      v = "x";
+      if (!fin) fin = "r";
+    }
     // Phụ âm ghép mà không có nguyên âm lẫn phụ âm cuối: thực ra là C + âm ẩn + phụ âm cuối (กร, พร, ผล…)
     if (v === "x" && onset.length === 2 && !fin) {
       fin = romanFinal(onset[1]);
@@ -207,6 +213,9 @@
     "คณบดี": "khx-nx-b̈x-đ̈i:",
     "ตั๊กแตน": "ẗ́ăk̈x-ẗe:n",
     "จรวด": "j̈x-rwxđ̈",
+    "วัฒนธรรม": "wăthx-nx-thxm",
+    "ธรรม": "thxm",
+    "กรรม": "k̈xm",
   };
 
   // Chữ Thái -> ThăyyLă theo từng từ: { t: chữ Latin, key: từ Thái nếu là một từ }.
@@ -537,7 +546,23 @@
       }
       forms = forms.concat(alt);
     }
-    return forms;
+    // âm ẩn x có thể là รร (thxm = ธรรม): chèn รร giữa hai phụ âm liền nhau
+    const isC = (c) => c >= "\u0E01" && c <= "\u0E2E";
+    const extra = [];
+    for (const f of forms) {
+      const a = Array.from(f);
+      let n = 0;
+      for (let i = 0; i + 1 < a.length && n < 3; i++) {
+        if (isC(a[i]) && isC(a[i + 1]) && a[i + 1] !== "ร" && a[i] !== "ร" && !(i > 0 && "เแโไใ".includes(a[i - 1]))) {
+          extra.push(a.slice(0, i + 1).join("") + "รร" + a.slice(i + 1).join(""));
+          n++;
+        }
+      }
+      if (a.length && isC(a[a.length - 1]) && a[a.length - 1] === "ร" && isC(a[a.length - 2] || "")) {
+        extra.push(f + "ร"); // b̈xr → บรร
+      }
+    }
+    return forms.concat(extra);
   }
 
   function spellingCandidates(word, max = 10) {
@@ -553,13 +578,19 @@
       }
       combos = combos.concat(cs);
     }
-    const diff = (w) => {
-      const a = Array.from(w);
-      return Math.abs(a.length - chars.length) + a.filter((c, i) => c !== chars[i]).length;
+    // Phạt chữ hiếm và cách viết lạ, để khi điểm từ điển bằng nhau thì cách viết thường gặp đứng trước
+    const RARE = { "ฅ": 5, "ฃ": 5, "ฌ": 3, "ฏ": 3, "ฑ": 3, "ฒ": 3, "ฬ": 3, "ฎ": 2, "ฐ": 2, "ษ": 2,
+      "ศ": 1, "ณ": 1, "ธ": 1, "ภ": 1, "ฆ": 1, "ใ": 1 };
+    const count = (str, sub) => str.split(sub).length - 1;
+    const penalty = (w) => {
+      let p = 0;
+      for (const c of w) p += RARE[c] || 0;
+      p += Math.max(0, count(w, "รร") - count(word, "รร")) + Math.max(0, count(w, "ัย") - count(word, "ัย"));
+      return p;
     };
     return combos
-      .map((w) => ({ w, score: wordScore(w), diff: diff(w) }))
-      .sort((x, y) => y.score - x.score || x.diff - y.diff)
+      .map((w) => ({ w, score: wordScore(w), penalty: penalty(w) }))
+      .sort((x, y) => y.score - x.score || x.penalty - y.penalty)
       .filter((c, i) => i < max || c.w === word);
   }
 
