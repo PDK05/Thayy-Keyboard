@@ -189,9 +189,29 @@
     return { t: (on + v + fin + silent).normalize("NFC"), n: j };
   }
 
-  // Chữ Thái -> ThăyyLă. Các âm tiết liền nhau nối bằng "-", ký tự khác giữ nguyên.
+  // Tách từ tiếng Thái bằng từ điển ICU của trình duyệt (Intl.Segmenter); không có thì để nguyên cả chuỗi
+  const segmenter = typeof Intl !== "undefined" && Intl.Segmenter
+    ? new Intl.Segmenter("th", { granularity: "word" }) : null;
+  function splitWords(s) {
+    return segmenter ? Array.from(segmenter.segment(s), (x) => x.segment) : [s];
+  }
+
+  // Chữ Thái -> ThăyyLă. Âm tiết trong một từ nối bằng "-", các từ cách nhau bằng dấu cách,
+  // ký tự khác giữ nguyên.
   function thaiToLatin(text) {
-    const s = text.normalize("NFC");
+    let out = "";
+    let prevThaiWord = false;
+    for (const w of splitWords(text.normalize("NFC"))) {
+      const isThaiWord = /[\u0E01-\u0E4E]/.test(w);
+      if (isThaiWord && prevThaiWord) out += " ";
+      if (w === " " && prevThaiWord) { out += "  "; prevThaiWord = false; continue; }
+      out += syllablesToLatin(w);
+      prevThaiWord = isThaiWord;
+    }
+    return out;
+  }
+
+  function syllablesToLatin(s) {
     let out = "";
     let i = 0;
     let prevSyl = false;
@@ -351,7 +371,8 @@
     let tone = v.tone || "";
     for (const c of onset) if (c.tone) tone = c.tone;
     const cons = (c) => c.th + (c.silent ? "์" : "");
-    return form[0] + onset.map(cons).join("") + form[1] + tone + form[2] + coda.map((c) => c.th + (c.silent ? "์" : "") + (c.tone === "็" ? "็" : "")).join("");
+    const codaStr = coda.map((c, k) => c.th + (c.silent && !(coda[k + 1] && coda[k + 1].silent) ? "์" : "") + (c.tone === "็" ? "็" : "")).join("");
+    return form[0] + onset.map(cons).join("") + form[1] + tone + form[2] + codaStr;
   }
 
   // Một đoạn liền (không có dấu tách): chia âm tiết theo vị trí nguyên âm
@@ -380,18 +401,35 @@
   }
 
   // ThăyyLă -> chữ Thái. "-" nối âm tiết bị bỏ đi, dấu cách và ký tự khác giữ nguyên.
+  // Chữ Thái viết liền: một dấu cách giữa hai từ ThăyyLă bị bỏ, hai dấu cách trở lên thành một dấu cách thật.
   function latinToThai(text) {
     const toks = tokenizeLatin(text);
     let out = "";
     let run = [];
-    const flush = () => { if (run.length) out += renderRun(run); run = []; };
+    let spaces = "";
+    let afterWord = false;
+    const flush = () => { if (run.length) { out += renderRun(run); afterWord = true; } run = []; };
+    const flushSpaces = (nextIsWord) => {
+      if (!spaces) return;
+      if (afterWord && nextIsWord && spaces === " ") { /* ranh giới từ: viết liền */ }
+      else if (/^ +$/.test(spaces)) out += " ";
+      else out += spaces;
+      spaces = "";
+    };
     for (const t of toks) {
+      if (t.type === "SEP" && t.text === " ") { flush(); spaces += " "; continue; }
       if (t.type === "SEP") {
         flush();
+        flushSpaces(false);
+        afterWord = false;
         if (t.text !== "-" && t.text !== "‐") out += t.text;
-      } else run.push(t);
+      } else {
+        flushSpaces(true);
+        run.push(t);
+      }
     }
     flush();
+    flushSpaces(false);
     return out;
   }
 
