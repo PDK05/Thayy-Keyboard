@@ -1,5 +1,5 @@
 /* Giao diện theo Telescope-Calculator */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@100..900&family=Noto+Serif:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Thai:wght@100..900&display=swap');
 
 * {
   box-sizing: border-box;
@@ -145,7 +145,7 @@ body {
   border: 1px solid #555;
   padding: 10px;
   font-size: 24px;
-  font-family: "Noto Serif Thai", "Noto Serif", serif;
+  font-family: "Charis SIL", "Noto Serif Thai", serif;
   outline: none;
   resize: vertical;
 }
@@ -209,7 +209,7 @@ button.primary:hover {
   min-height: 60px;
   padding: 10px;
   font-size: 22px;
-  font-family: "Noto Serif Thai", "Noto Serif", serif;
+  font-family: "Charis SIL", "Noto Serif Thai", serif;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -285,7 +285,7 @@ details[open] > summary.group-header::before {
 .row i {
   font-style: normal;
   color: #888;
-  font-family: "Noto Serif Thai", "Noto Serif", serif;
+  font-family: "Charis SIL", "Noto Serif Thai", serif;
 }
 
 kbd {
@@ -371,7 +371,7 @@ kbd {
 }
 
 .spell-menu button {
-  font-family: "Noto Serif Thai", "Noto Serif", serif;
+  font-family: "Charis SIL", "Noto Serif Thai", serif;
   font-size: 18px;
   color: #888;
 }

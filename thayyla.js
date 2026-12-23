@@ -479,16 +479,39 @@
   }
 
   // Các cách viết của một từ, cách tốt nhất trước; luôn có cách viết mặc định
+  // ăy viết được là ไ◌ / ใ◌ hoặc ◌ัย: ไม้ ↔ มั้ย. Trả về mọi dạng của từ.
+  function ayForms(word) {
+    let forms = [word];
+    const re = /[ไใ]([\u0E01-\u0E2E])([่้๊๋]?)/g;
+    const hits = [...word.matchAll(re)];
+    for (const m of hits.slice(0, 4)) {
+      const alt = [];
+      for (const f of forms) {
+        const i = f.indexOf(m[0]);
+        if (i >= 0) alt.push(f.slice(0, i) + m[1] + "ั" + m[2] + "ย" + f.slice(i + m[0].length));
+      }
+      forms = forms.concat(alt);
+    }
+    return forms;
+  }
+
   function spellingCandidates(word, max = 10) {
     const chars = Array.from(word);
-    let combos = [""];
-    for (const c of chars) {
-      const opts = ALT_OF[c] || [c];
-      const next = [];
-      for (const pre of combos) for (const o of opts) next.push(pre + o);
-      combos = next.length > 400 ? next.slice(0, 400) : next;
+    let combos = [];
+    for (const form of ayForms(word)) {
+      let cs = [""];
+      for (const c of Array.from(form)) {
+        const opts = ALT_OF[c] || [c];
+        const next = [];
+        for (const pre of cs) for (const o of opts) next.push(pre + o);
+        cs = next.length > 400 ? next.slice(0, 400) : next;
+      }
+      combos = combos.concat(cs);
     }
-    const diff = (w) => Array.from(w).filter((c, i) => c !== chars[i]).length;
+    const diff = (w) => {
+      const a = Array.from(w);
+      return Math.abs(a.length - chars.length) + a.filter((c, i) => c !== chars[i]).length;
+    };
     return combos
       .map((w) => ({ w, score: wordScore(w), diff: diff(w) }))
       .sort((x, y) => y.score - x.score || x.diff - y.diff)
