@@ -88,6 +88,10 @@ ta.addEventListener("keydown", (e) => {
  const charBefore = pos > 0 ? ta.value[pos - 1] : "";
  const hasTone = CONFIG.tones.includes(charBefore);
  
+ if ((!currentGroup || currentGroup.length === 0) && !hasTone && window.ThayyLa) {
+ const alt = ThayyLa.ALT.find((grp) => grp.length > 1 && grp.includes(charBefore));
+ if (alt && (key === "=" || key === "-")) currentGroup = alt;
+ }
  if (!currentGroup || currentGroup.length === 0 || hasTone) {
  // 放行
  } else {
