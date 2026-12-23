@@ -10,11 +10,11 @@
 
   // Quy tắc gõ ThăyyLă (theo bảng gõ tắt Gboard của tác giả), kiểu Telex:
   //   sau phụ âm: c = phụ âm cao ◌̄, n = phụ âm trung ◌̈,
-  //               f ◌̀ (่)  t ◌̂ (้)  s ◌́ (๊)  r ◌̉ (๋)  w ◌̆ (็)  j chấm dưới (chữ câm ◌์)
+  //               f ◌̀ (่)  t ◌̂ (้)  s ◌́ (๊)  r ◌̋ (๋, sắc kép)  w ◌̆ (็)  j chấm dưới (chữ câm ◌์)
   //               s, r chỉ dùng sau phụ âm trung
   //   nguyên âm: aa â, ee ê, oo ô, aw ă, ow ơ, uw ư, u7 ư, o7 ơ, 8 = nguyên âm ngắn (i8 ĭ, u78 ư̆…), dd đ
   //   gõ lại phím đó lần nữa để bỏ dấu và ra chữ thường (khcc → khc)
-  const TONE_KEYS = { f: "\u0300", t: "\u0302", s: "\u0301", r: "\u0309", w: BREVE };
+  const TONE_KEYS = { f: "\u0300", t: "\u0302", s: "\u0301", r: "\u030B", w: BREVE };
   const MID_ONLY = "sr";
   const HIGHABLE = ["kh", "ch", "th", "ph", "f", "s", "h"];
   const MIDABLE = ["j", "k", "t", "đ", "b", "p"];
@@ -44,7 +44,7 @@
       else if (ch === HIGH || ch === MID) st.cls = ch;
       else if (v && ch === CIRC) st.circ = true;
       else if (v && ch === BREVE) st.breve = true;
-      else if ("\u0300\u0301\u0309\u0302\u0306".includes(ch)) st.tone = ch;
+      else if ("\u0300\u0301\u030B\u0309\u0302\u0306".includes(ch)) st.tone = ch;
       else st.other += ch;
     }
     return st;
