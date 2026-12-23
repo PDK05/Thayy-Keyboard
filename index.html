@@ -4,18 +4,100 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thăyy Keyboard</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <div class="app-container">
-    <!-- CỘT TRÁI: Ô GÕ VÀ BẢN CHUYỂN -->
+  <header class="site-header">
+    <h1>Thăyy Keyboard</h1>
+    <nav class="tabs" role="tablist">
+      <a href="#thai" class="tab" role="tab" data-tab="thai">Bàn phím Thái</a>
+      <a href="#thayyla" class="tab" role="tab" data-tab="thayyla">ThăyyLă</a>
+    </nav>
+  </header>
+
+  <!-- TAB 1: BÀN PHÍM THÁI (bản gốc) -->
+  <main class="app-container tab-panel" id="panel-thai" role="tabpanel">
+    <div class="left-panel">
+      <textarea id="input" lang="th" data-thai-keyboard autofocus spellcheck="false"></textarea>
+
+      <div class="toolbar">
+        <button onclick="copyText('input')">copy</button>
+        <button onclick="saveText('input')">save</button>
+        <button onclick="clearText('input')">clear</button>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <section class="group">
+        <div class="group-header">Note</div>
+        <pre class="note">To type directly with the computer keyboard:
+  • Type = to change to the consonant after
+  • Type - to change to the consonant before
+  • Press -/= to cycle through different characters for the same phoneme:
+
+k    | ก= → ค= → ข= → ฆ= → ฅ= → ฃ= ↷ ค
+K/kh |      ค= → ข= → ฆ= → ฅ= → ฃ= ↷ ค
+
+g/G  | ง
+
+s    | ซ= → ส= → ศ= → ษ= ↷ ซ
+S    | ศ= → ษ= → ซ= → ส= ↷ ศ
+
+c    | จ= → ช= → ฉ= → ฌ= ↷ ช
+C/ch |      ช= → ฉ= → ฌ= ↷ ช
+
+t    | ต= → ท= → ถ= → ธ= → ฑ= → ฒ= → ฐ= ↷ ท
+th   |      ท= → ถ= → ธ= → ฑ= → ฒ= → ฐ= ↷ ท
+T    | ฏ= → ท= → ถ= → ธ= → ฑ= → ฒ= → ฐ= ↷ ท
+
+p    | ป= → พ= → ผ= → ภ= ↷ พ
+P/ph |      พ= → ผ= → ภ= ↷ พ
+
+y    | ย= → ญ= ↷ ย
+Y    |      ญ= ↷ ย
+
+n    | น= → ณ= ↷ น
+N    |      ณ= ↷ น
+
+b    | บ
+B    | ฿
+
+m    | ม
+M    | อํ
+
+r    | ร= → น= → ณ= ↷ น
+l/L  | ล= → ฬ= ↷ ล
+
+w    | ว
+
+h    | ห= → ฮ= ↷ ห
+H    |      ฮ= ↷ ห
+
+x    | อ
+'    | '→ อ่    ''→ อ้    '''→ อ๊    ''''→ อ๋ ↷ '
+
+
+Use uppercase to type the letters subscribed with a dot below: Y, D, T, N, L, H
+Type G for ง(ngo ngu) &amp; J or Y or ñ for ย(yo yak)
+Type an apostrophe ' for the low tone, '' for the falling tone, ''' for the high tone, '''' for the risen tone
+Type M for the final nasal
+Type ü or û or q for the vowel ụ
+Type aa, uu, ii, qq, for the long vowels and ee for æ
+Type a= for ạ; aa= for å; o= and o== for ị   ı
+Type v= for ł</pre>
+      </section>
+    </div>
+  </main>
+
+  <!-- TAB 2: THĂYYLĂ -->
+  <main class="app-container tab-panel" id="panel-thayyla" role="tabpanel" hidden>
     <div class="left-panel">
       <div class="top-bar">
         <div class="info-item">
           <span class="label">Chế độ gõ</span>
           <div class="segmented" role="group" aria-label="Chế độ gõ">
-            <button data-mode="thai" title="Ctrl + .">ก Chữ Thái</button>
             <button data-mode="latin" title="Ctrl + .">Lă ThăyyLă</button>
+            <button data-mode="thai" title="Ctrl + .">ก Chữ Thái</button>
           </div>
         </div>
         <div class="info-item">
@@ -28,12 +110,12 @@
         </div>
       </div>
 
-      <textarea id="input" autofocus spellcheck="false"></textarea>
+      <textarea id="tl-input" data-thai-keyboard spellcheck="false"></textarea>
 
       <div class="toolbar">
-        <button onclick="copyText()">copy</button>
-        <button onclick="saveText()">save</button>
-        <button onclick="clearText()">clear</button>
+        <button onclick="copyText('tl-input')">copy</button>
+        <button onclick="saveText('tl-input')">save</button>
+        <button onclick="clearText('tl-input')">clear</button>
         <button id="convert" class="primary" title="Ctrl + Enter">⇄ Thái ↔ ThăyyLă</button>
       </div>
 
@@ -50,7 +132,6 @@
       </div>
     </div>
 
-    <!-- CỘT PHẢI: QUY TẮC -->
     <div class="right-panel">
       <section class="group">
         <div class="group-header">Gõ ThăyyLă</div>
@@ -79,79 +160,50 @@
         <div class="group-header">Chuyển đổi nhanh</div>
         <p>Có chữ Thái thì chuyển sang ThăyyLă, không thì sang chữ Thái; chế độ gõ đổi theo. Khung xem trước luôn hiện bản chuyển.</p>
         <p>Sang chữ Thái, mỗi âm lấy chữ thường gặp nhất (th → ท, th̄ → ถ, s̄ → ส, ăy → ไ…). Đặt con trỏ sau chữ đó và bấm <kbd>=</kbd> / <kbd>-</kbd> ở chế độ chữ Thái để đổi (ท → ธ → ฑ → ฒ, ส → ศ → ษ, ไ → ใ).</p>
+        <p>Chế độ chữ Thái ở đây gõ giống tab Bàn phím Thái.</p>
         <p>Sang ThăyyLă, âm tiết được tách theo quy tắc chứ không theo từ điển, nên âm ẩn trong từ gốc Pali–Sanskrit (มหาวิทยาลัย…) có thể lệch; hãy đọc lại.</p>
       </section>
-
-      <details class="group">
-        <summary class="group-header">Gõ chữ Thái (chế độ ก)</summary>
-        <pre class="note">
-Type = to change to the consonant after
-Type - to change to the consonant before
-
-k    | ก= → ค= → ข= → ฆ= → ฅ= → ฃ= ↷ ค
-K/kh |      ค= → ข= → ฆ= → ฅ= → ฃ= ↷ ค
-g/G  | ง
-s    | ซ= → ส= → ศ= → ษ= ↷ ซ
-S    | ศ= → ษ= → ซ= → ส= ↷ ศ
-c    | จ= → ช= → ฉ= → ฌ= ↷ ช
-C/ch |      ช= → ฉ= → ฌ= ↷ ช
-t    | ต= → ท= → ถ= → ธ= → ฑ= → ฒ= → ฐ= ↷ ท
-th   |      ท= → ถ= → ธ= → ฑ= → ฒ= → ฐ= ↷ ท
-T    | ฏ= → ท= → ถ= → ธ= → ฑ= → ฒ= → ฐ= ↷ ท
-p    | ป= → พ= → ผ= → ภ= ↷ พ
-P/ph |      พ= → ผ= → ภ= ↷ พ
-y    | ย= → ญ= ↷ ย
-Y    |      ญ= ↷ ย
-n    | น= → ณ= ↷ น
-N    |      ณ= ↷ น
-b    | บ
-B    | ฿
-m    | ม
-M    | อํ
-r    | ร= → น= → ณ= ↷ น
-l/L  | ล= → ฬ= ↷ ล
-w    | ว
-h    | ห= → ฮ= ↷ ห
-H    |      ฮ= ↷ ห
-x    | อ
-'    | '→ อ่    ''→ อ้    '''→ อ๊    ''''→ อ๋ ↷ '
-
-Use uppercase to type the letters subscribed with a dot below: Y, D, T, N, L, H
-Type G for ง(ngo ngu) &amp; J or Y or ñ for ย(yo yak)
-Type an apostrophe ' for the low tone, '' for the falling tone, ''' for the high tone, '''' for the risen tone
-Type M for the final nasal
-Type ü or û or q for the vowel ụ
-Type aa, uu, ii, qq, for the long vowels and ee for æ
-Type a= for ạ; aa= for å; o= and o== for ị   ı
-Type v= for ł</pre>
-      </details>
     </div>
-  </div>
+  </main>
 
-  <script src="thayyla.js?v=2"></script>
-  <script src="thayyla-input.js?v=2"></script>
-  <script src="script.js?v=2"></script>
+  <script src="thayyla.js?v=3"></script>
+  <script src="thayyla-input.js?v=3"></script>
+  <script src="script.js?v=3"></script>
   <script>
-    function copyText() {
-      const ta = document.getElementById("input");
+    function copyText(id) {
+      const ta = document.getElementById(id);
       ta.select();
       document.execCommand("copy");
     }
-    function clearText() {
+    function clearText(id) {
       if (confirm("Xóa hết?")) {
-        const ta = document.getElementById("input");
+        const ta = document.getElementById(id);
         ta.value = "";
         ta.dispatchEvent(new Event("input"));
       }
     }
-    function saveText() {
-      const text = document.getElementById("input").value;
+    function saveText(id) {
+      const text = document.getElementById(id).value;
       const blob = new Blob([text], {type: "text/plain"});
       const anchor = document.createElement("a");
       anchor.download = "thai_text.txt";
       anchor.href = window.URL.createObjectURL(blob);
       anchor.click();
     }
+
+    // Tab ở header: #thai (mặc định) hoặc #thayyla
+    function showTab() {
+      const name = location.hash === "#thayyla" ? "thayyla" : "thai";
+      document.querySelectorAll(".tab").forEach((t) => {
+        const on = t.dataset.tab === name;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-selected", on);
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== "panel-" + name; });
+      document.getElementById(name === "thai" ? "input" : "tl-input").focus();
+    }
+    window.addEventListener("hashchange", showTab);
+    showTab();
   </script>
 </body>
 </html>

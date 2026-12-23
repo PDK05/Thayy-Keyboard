@@ -1,4 +1,4 @@
-const ta = document.getElementById("input");
+let ta = document.getElementById("input");
 
 const CONFIG = {
  consonants: {
@@ -77,7 +77,9 @@ function handleCycle(dir) {
  updateText(currentGroup[nextIdx], true);
 }
 
-ta.addEventListener("keydown", (e) => {
+function thaiKeyHandler(e) {
+ ta = e.currentTarget;
+ if (ta.dataset.mode === "latin") return; // ô ThăyyLă đang ở chế độ gõ Latin
  const key = e.key;
  const kLow = key.toLowerCase();
  const isCapsLock = e.getModifierState("CapsLock");
@@ -192,4 +194,7 @@ ta.addEventListener("keydown", (e) => {
 
  currentGroup = null;
  lastKey = null;
-});
+}
+
+// Gắn bàn phím chữ Thái cho mọi ô có data-thai-keyboard (tab Bàn phím Thái và tab ThăyyLă)
+document.querySelectorAll("textarea[data-thai-keyboard]").forEach((el) => el.addEventListener("keydown", thaiKeyHandler));

@@ -1,7 +1,7 @@
 // Chế độ gõ ThăyyLă (Latin) và chuyển đổi nhanh chữ Thái <-> ThăyyLă.
 (function () {
   "use strict";
-  const ta = document.getElementById("input");
+  const ta = document.getElementById("tl-input");
   const preview = document.getElementById("preview");
   const previewLabel = document.getElementById("preview-label");
 
@@ -10,7 +10,6 @@
   const CLASS_CYCLE = ["", HIGH, MID];
   const COMB = /[\u0300-\u036f]/;
 
-  window.inputMode = "thai";
 
   // ---- Chữ cơ sở kèm dấu (làm trên chuỗi NFD) ----
   function graphemes(s) {
@@ -142,11 +141,11 @@
   }
 
   // ---- Chế độ gõ ----
-  function setMode(mode) {
-    window.inputMode = mode;
+  function setMode(mode, focus = true) {
+    ta.dataset.mode = mode;
     document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
     ta.lang = mode === "thai" ? "th" : "vi";
-    ta.focus();
+    if (focus) ta.focus();
   }
 
   // ---- Chuyển đổi ----
@@ -186,7 +185,7 @@
   ta.addEventListener("keydown", (e) => {
     if (e.ctrlKey && (e.key === "." || e.code === "Period")) {
       e.preventDefault(); e.stopImmediatePropagation();
-      setMode(window.inputMode === "thai" ? "latin" : "thai");
+      setMode(ta.dataset.mode === "thai" ? "latin" : "thai");
       return;
     }
     if (e.ctrlKey && e.key === "Enter") {
@@ -194,7 +193,7 @@
       convertNow();
       return;
     }
-    if (window.inputMode !== "latin") return;
+    if (ta.dataset.mode !== "latin") return;
     e.stopImmediatePropagation(); // không cho bàn phím chữ Thái xử lý
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
     if (handleLatinKey(e)) e.preventDefault();
@@ -205,6 +204,6 @@
   document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
   document.getElementById("convert").addEventListener("click", convertNow);
   document.getElementById("copy-preview").addEventListener("click", copyPreview);
-  setMode("thai");
+  setMode("latin", false);
   updatePreview();
 })();
