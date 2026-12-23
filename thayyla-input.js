@@ -6,10 +6,20 @@
   const previewLabel = document.getElementById("preview-label");
 
   const HIGH = "\u0304", MID = "\u0308", DOT = "\u0323", BREVE = "\u0306", CIRC = "\u0302", HORN = "\u031B";
-  const TONE_CYCLE = ["", "\u0300", "\u0302", "\u0301", "\u0309", "\u0306"]; // ่ ้ ๊ ๋ ็
-  const CLASS_CYCLE = ["", HIGH, MID];
   const COMB = /[\u0300-\u036f]/;
 
+  // Quy tắc gõ ThăyyLă (theo bảng gõ tắt Gboard của tác giả), kiểu Telex:
+  //   sau phụ âm: c = phụ âm cao ◌̄, n = phụ âm trung ◌̈,
+  //               f ◌̀ (่)  t ◌̂ (้)  s ◌́ (๊)  r ◌̉ (๋)  w ◌̆ (็)  j chấm dưới (chữ câm ◌์)
+  //               s, r chỉ dùng sau phụ âm trung
+  //   nguyên âm: aa â, ee ê, oo ô, aw ă, ow ơ, uw ư, u7 ư, o7 ơ, 8 = nguyên âm ngắn (i8 ĭ, u78 ư̆…), dd đ
+  //   gõ lại phím đó lần nữa để bỏ dấu và ra chữ thường (khcc → khc)
+  const TONE_KEYS = { f: "\u0300", t: "\u0302", s: "\u0301", r: "\u0309", w: BREVE };
+  const MID_ONLY = "sr";
+  const HIGHABLE = ["kh", "ch", "th", "ph", "f", "s", "h"];
+  const MIDABLE = ["j", "k", "t", "đ", "b", "p"];
+  const LOWCONS = ["kh", "ch", "th", "ph", "f", "s", "h", "l", "m", "ng", "n", "r", "w", "y", "yn"];
+  const DIGRAPHS = ["kh", "ch", "th", "ph", "ng", "yn"];
 
   // ---- Chữ cơ sở kèm dấu (làm trên chuỗi NFD) ----
   function graphemes(s) {
@@ -22,7 +32,7 @@
   }
   const lower = (g) => g.b.toLowerCase();
   const isVowel = (g) => !!g && (("aeiou".includes(lower(g)) && !(lower(g) === "o" && g.m.includes(MID))) || lower(g) === "x" || g.b === ":");
-  const isLetter = (g) => g && /[a-zđ]/i.test(g.b);
+  const isLetter = (g) => !!g && /[a-zđ]/i.test(g.b);
   const isCons = (g) => isLetter(g) && !isVowel(g);
 
   function parse(g) {
@@ -42,18 +52,12 @@
   // Thứ tự dấu: móc, chấm dưới, mũ, trăng, dấu nhóm, dấu thanh
   const build = (st) => ({ b: st.b, m: (st.horn ? HORN : "") + (st.dot ? DOT : "") + (st.circ ? CIRC : "") + (st.breve ? BREVE : "") + st.cls + st.tone + st.other });
 
-  // Phụ âm mang dấu thanh: phụ âm đứng ngay trước cụm nguyên âm cuối cùng của âm tiết đang gõ
-  function onsetIndex(G) {
-    let i = G.length - 1;
-    let start = i;
-    while (start >= 0 && (isLetter(G[start]) || G[start].b === ":")) start--;
-    start++;
-    if (start > i) return -1;
-    let k = i;
-    while (k >= start && isCons(G[k])) k--;
-    if (k < start) return i; // chưa có nguyên âm: dấu lên phụ âm cuối cùng
-    while (k >= start && isVowel(G[k])) k--;
-    return k >= start && isCons(G[k]) ? k : -1;
+  // Phụ âm vừa gõ (một chữ hoặc chữ đôi kh ch th ph ng yn): { start, base } hoặc null
+  function lastCons(G) {
+    const n = G.length, g = G[n - 1], p = G[n - 2];
+    if (!isCons(g)) return null;
+    if (p && isLetter(p) && !p.m.replace(/\u0323/g, "") && DIGRAPHS.includes(lower(p) + lower(g))) return { start: n - 2, base: lower(p) + lower(g) };
+    return { start: n - 1, base: lower(g) };
   }
 
   function edit(fn) {
@@ -69,11 +73,19 @@
     return true;
   }
 
-  function cycleMark(G, idx, field, cycle) {
-    const st = parse(G[idx]);
-    const n = (cycle.indexOf(st[field]) + 1) % cycle.length;
-    st[field] = cycle[n];
-    G[idx] = build(st);
+  // Bật dấu trên chữ cuối; nếu đã có đúng dấu đó thì bỏ dấu và thêm chữ thường (gõ lặp để hoàn tác)
+  function toggle(G, field, value, key) {
+    const i = G.length - 1;
+    const st = parse(G[i]);
+    if (st[field] === value) { st[field] = field === "dot" ? false : ""; G[i] = build(st); G.push({ b: key, m: "" }); }
+    else { st[field] = value; G[i] = build(st); }
+    return G;
+  }
+
+  function vowelMark(G, flag, key) {
+    const i = G.length - 1, st = parse(G[i]);
+    if (st[flag]) { st[flag] = false; G[i] = build(st); G.push({ b: key, m: "" }); }
+    else { st[flag] = true; G[i] = build(st); }
     return G;
   }
 
@@ -81,63 +93,51 @@
     const key = e.key;
     const lo = key.toLowerCase();
 
-    if (key === "'") {
-      return edit((G) => { const i = onsetIndex(G); return i < 0 ? null : cycleMark(G, i, "tone", TONE_CYCLE); });
-    }
-    if (lo === "q") {
-      return edit((G) => {
-        const last = G[G.length - 1];
-        if (last && lower(last) === "o") return cycleMark(G, G.length - 1, "cls", ["", MID]); // o → ö (อ)
-        const i = isCons(last) ? G.length - 1 : onsetIndex(G);
-        return i < 0 ? null : cycleMark(G, i, "cls", CLASS_CYCLE);
-      });
-    }
-    if (lo === "v") {
-      return edit((G) => {
-        const i = G.length - 1;
-        if (!isCons(G[i])) return null;
-        const st = parse(G[i]); st.dot = !st.dot; G[i] = build(st); return G;
-      });
-    }
-    if (lo === "w") {
-      return edit((G) => {
-        const i = G.length - 1, g = G[i];
-        if (!g || !"aeiou".includes(lower(g)) || g.m.includes(MID)) return null;
-        const st = parse(g);
-        if (st.breve) { st.breve = false; G[i] = build(st); G.push({ b: key, m: "" }); }
-        else { st.breve = true; G[i] = build(st); }
+    return edit((G) => {
+      const last = G[G.length - 1];
+
+      // ◌̆ (็) trên phụ âm không bao giờ đứng trước nguyên âm: khw + a → khwa (phụ âm ghép)
+      if ("aeiou:".includes(lo) && isCons(last) && parse(last).tone === BREVE) {
+        const st = parse(last); st.tone = ""; G[G.length - 1] = build(st);
+        G.push({ b: "w", m: "" }, { b: key, m: "" });
         return G;
-      });
-    }
-    if (lo === "z") {
-      return edit((G) => {
-        const i = G.length - 1, g = G[i];
-        if (!g || !"uo".includes(lower(g)) || g.m.includes(MID)) return null;
-        const st = parse(g);
-        if (st.horn) { st.horn = false; G[i] = build(st); G.push({ b: key, m: "" }); }
-        else { st.horn = true; G[i] = build(st); }
+      }
+
+      // ---- Nguyên âm ----
+      if (isVowel(last) && lower(last) !== "x" && last.b !== ":") {
+        const lv = lower(last);
+        if (lo === lv && "aeo".includes(lo) && !last.m.replace(CIRC, "")) {
+          if (!last.m) { G[G.length - 1] = { b: last.b, m: CIRC }; return G; }       // aa → â
+          G[G.length - 1] = { b: last.b, m: "" }; G.push({ b: key, m: "" }); return G; // âa → aa
+        }
+        if (lo === "w" && "aou".includes(lv)) return vowelMark(G, lv === "a" ? "breve" : "horn", key); // aw ă, ow ơ, uw ư
+        if (key === "7" && "ou".includes(lv)) return vowelMark(G, "horn", key);                       // u7 ư, o7 ơ
+        if (key === "8") return vowelMark(G, "breve", key);                                             // i8 ĭ, u78 ư̆…
+        if (lo === "n" && lv === "o" && !last.m) { G[G.length - 1] = { b: last.b, m: MID }; return G; } // on → ö
+        return null;
+      }
+
+      // ---- dd → đ ----
+      if (lo === "d" && last && !last.m && lower(last) === "d") { G[G.length - 1] = { b: last.b === "d" ? "đ" : "Đ", m: "" }; return G; }
+      if (lo === "d" && last && !last.m && lower(last) === "đ") { G[G.length - 1] = { b: last.b === "đ" ? "d" : "D", m: "" }; G.push({ b: key, m: "" }); return G; }
+
+      // ---- Dấu trên phụ âm ----
+      const L = lastCons(G);
+      if (!L) return null;
+      const st = parse(last);
+      const isMid = st.cls === MID;
+
+      if (lo === "c" && HIGHABLE.includes(L.base) && st.cls !== MID) return toggle(G, "cls", HIGH, key);
+      if (lo === "n" && (MIDABLE.includes(L.base) || (L.base === "o" && isMid)) && st.cls !== HIGH) return toggle(G, "cls", MID, key);
+      if (TONE_KEYS[lo] && (isMid || (!MID_ONLY.includes(lo) && LOWCONS.includes(L.base)))) return toggle(G, "tone", TONE_KEYS[lo], key);
+      if (lo === "j" && (isMid || LOWCONS.includes(L.base))) {
+        const on = !st.dot;
+        for (let k = L.start; k < G.length; k++) { const s2 = parse(G[k]); s2.dot = on; G[k] = build(s2); }
+        if (!on) G.push({ b: key, m: "" });
         return G;
-      });
-    }
-    if (lo === "a" || lo === "e" || lo === "o") {
-      return edit((G) => {
-        const i = G.length - 1, g = G[i];
-        if (!g || lower(g) !== lo) return null;
-        if (!g.m) { G[i] = { b: g.b, m: CIRC }; return G; }               // aa → â
-        if (g.m === CIRC) { G[i] = { b: g.b, m: "" }; G.push({ b: key, m: "" }); return G; } // âa → aa
-        return null;
-      });
-    }
-    if (lo === "d") {
-      return edit((G) => {
-        const i = G.length - 1, g = G[i];
-        if (!g || g.m) return null;
-        if (g.b === "d" || g.b === "D") { G[i] = { b: g.b === "d" ? "đ" : "Đ", m: "" }; return G; } // dd → đ
-        if (g.b === "đ" || g.b === "Đ") { G[i] = { b: g.b === "đ" ? "d" : "D", m: "" }; G.push({ b: key, m: "" }); return G; }
-        return null;
-      });
-    }
-    return false;
+      }
+      return null;
+    });
   }
 
   // ---- Chế độ gõ ----

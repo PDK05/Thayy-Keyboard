@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <title>Thăyy Keyboard</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="site-header">
@@ -150,13 +150,19 @@ Type v= for ł</pre>
     <div class="right-panel">
       <section class="group">
         <div class="group-header">Gõ ThăyyLă</div>
-        <div class="row"><kbd>q</kbd><span>dấu nhóm trên phụ âm vừa gõ: cao ◌̄ → trung ◌̈ → bỏ<br><i>khq → kh̄ (ข) · kqq → k̈ (ก) · oq → ö (อ)</i></span></div>
-        <div class="row"><kbd>'</kbd><span>dấu thanh lên phụ âm đầu của âm tiết, gõ ở đâu trong âm tiết cũng được: ◌̀ ่ → ◌̂ ้ → ◌́ ๊ → ◌̉ ๋ → ◌̆ ็ → bỏ<br><i>ma:'' → m̂a: (ม้า)</i></span></div>
-        <div class="row"><kbd>v</kbd><span>chữ câm ◌̣ (ไม้ทัณฑฆาต ◌์)<br><i>sqv → ṣ̄ (ษ์)</i></span></div>
-        <div class="row"><kbd>w</kbd><span>nguyên âm ngắn ◌̆; <kbd>ww</kbd> ra chữ w<br><i>aw → ă · iw → ĭ · eew → ê̆</i></span></div>
-        <div class="row"><kbd>aa ee oo</kbd><span>â ê ô; gõ thêm lần nữa để trả lại</span></div>
-        <div class="row"><kbd>uz oz</kbd><span>ư ơ; <kbd>zz</kbd> ra chữ z<br><i>uzw → ư̆ · oz: → ơ:</i></span></div>
-        <div class="row"><kbd>dd</kbd><span>đ<br><i>ddqq → đ̈ (ด)</i></span></div>
+        <p>Gõ dấu ngay sau phụ âm, kiểu Telex. Gõ lại phím đó lần nữa để bỏ dấu và ra chữ thường (khcc → khc).</p>
+        <div class="row"><kbd>c</kbd><span>phụ âm cao ◌̄ (kh ch th ph f s h)<br><i>khc → kh̄ (ข) · sc → s̄ (ส)</i></span></div>
+        <div class="row"><kbd>n</kbd><span>phụ âm trung ◌̈ (j k t đ b p o)<br><i>kn → k̈ (ก) · on → ö (อ) · ddn → đ̈ (ด)</i></span></div>
+        <div class="row"><kbd>f</kbd><span>◌̀ ไม้เอก ่<br><i>knf → k̈̀ · khcf → kh̄̀</i></span></div>
+        <div class="row"><kbd>t</kbd><span>◌̂ ไม้โท ้<br><i>mt → m̂ (ม้)</i></span></div>
+        <div class="row"><kbd>s</kbd><span>◌́ ไม้ตรี ๊ (chỉ sau phụ âm trung)<br><i>tns → ẗ́ (ต๊)</i></span></div>
+        <div class="row"><kbd>r</kbd><span>◌̉ ไม้จัตวา ๋ (chỉ sau phụ âm trung)<br><i>jnr → j̈̉ (จ๋)</i></span></div>
+        <div class="row"><kbd>w</kbd><span>◌̆ ไม้ไต่คู้ ็ trên phụ âm; gõ nguyên âm ngay sau thì tự thành chữ w (khwa → khwa)<br><i>knw → k̈̆ (ก็)</i></span></div>
+        <div class="row"><kbd>j</kbd><span>chấm dưới = chữ câm ◌์<br><i>scj → ṣ̄ (ษ์) · rj → ṛ (ร์)</i></span></div>
+        <div class="row"><kbd>aa ee oo</kbd><span>â ê ô</span></div>
+        <div class="row"><kbd>aw ow uw</kbd><span>ă ơ ư (u7 o7 cũng được)</span></div>
+        <div class="row"><kbd>8</kbd><span>nguyên âm ngắn<br><i>i8 → ĭ · u8 → ŭ · e8 → ĕ · o8 → ŏ · ê8 → ê̆ · ô8 → ô̆ · u78 → ư̆</i></span></div>
+        <div class="row"><kbd>dd</kbd><span>đ</span></div>
         <div class="row"><kbd>:</kbd><span>nguyên âm dài: a: i: u: ư: ê: e: ô: o: ơ:</span></div>
         <div class="row"><kbd>x</kbd><span>nguyên âm ẩn<br><i>khxn → คน</i></span></div>
         <div class="row"><kbd>-</kbd><span>tách các tiếng trong một từ<br><i>s̄a:-la: → สาลา</i></span></div>
@@ -183,10 +189,10 @@ Type v= for ł</pre>
     </div>
   </main>
 
-  <script src="thayyla.js?v=5"></script>
-  <script src="thayyla-input.js?v=5"></script>
-  <script src="script.js?v=5"></script>
-  <script src="speak.js?v=5"></script>
+  <script src="thayyla.js?v=6"></script>
+  <script src="thayyla-input.js?v=6"></script>
+  <script src="script.js?v=6"></script>
+  <script src="speak.js?v=6"></script>
   <script>
     function copyText(id) {
       const ta = document.getElementById(id);

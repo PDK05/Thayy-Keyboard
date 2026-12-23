@@ -314,8 +314,9 @@
       if (!VOWEL_BASES.includes(lo) || isO || lo === "y" || lo === "m") {
         let base = lo, marks = cur.m, len = 1;
         const nx = g[k + 1];
-        if (nx && !cur.m && DIGRAPHS.includes(lo + nx.b.toLowerCase())) {
-          base = lo + nx.b.toLowerCase(); marks = nx.m; len = 2;
+        // chữ đôi: chữ đầu không dấu, hoặc chỉ có chấm dưới (c̣ḥ̄, ṭḥ̄ theo bảng gõ)
+        if (nx && !cur.m.replace(DOT, "") && DIGRAPHS.includes(lo + nx.b.toLowerCase())) {
+          base = lo + nx.b.toLowerCase(); marks = nx.m + (cur.m.includes(DOT) ? DOT : ""); len = 2;
         }
         const entry = LA_CONS[base];
         if (!entry) { toks.push({ type: "SEP", text: g.slice(k, k + len).map((x) => x.b + x.m).join("").normalize("NFC") }); k += len; continue; }
