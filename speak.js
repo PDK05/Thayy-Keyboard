@@ -43,7 +43,8 @@
   function stopAll() {
     if (synth) synth.cancel();
     queue = [];
-    if (audio) { audio.pause(); audio.removeAttribute("src"); audio = null; }
+    // gỡ handler trước khi dừng, để việc bỏ nguồn âm thanh không bị coi là lỗi tải
+    if (audio) { audio.onended = null; audio.onerror = null; audio.pause(); audio.removeAttribute("src"); audio = null; }
     resetButton();
   }
 
@@ -60,7 +61,9 @@
         stopAll();
         alert("Không tải được giọng đọc Google (cần kết nối mạng, hoặc Google đang chặn tạm thời). Thử lại sau, hoặc dùng Chrome có sẵn giọng Google ไทย.");
       };
-      audio.play().catch(audio.onerror);
+      const a = audio;
+      // bị dừng giữa chừng (AbortError) không phải lỗi tải
+      a.play().catch((err) => { if (err && err.name === "AbortError") return; if (a.onerror) a.onerror(); });
     };
     next();
   }
@@ -85,7 +88,8 @@
   // Đọc một đoạn chữ Thái (dùng cho nút đọc và các ví dụ trong bảng âm)
   function playText(text) {
     const voice = thaiVoice();
-    const rate = parseFloat(document.getElementById("speak-rate").value) || 1;
+    const sel = document.querySelector(".speak-rate");
+    const rate = (sel && parseFloat(sel.value)) || 1;
     const parts = chunks(text);
     if (!voice) { playOnline(parts, rate); return; }
     parts.forEach((p, i) => {
@@ -99,6 +103,9 @@
   }
 
   buttons.forEach((b) => b.addEventListener("click", () => speak(b)));
+  // Các ô tốc độ ở mỗi tab luôn cùng một giá trị
+  const rates = document.querySelectorAll(".speak-rate");
+  rates.forEach((r) => r.addEventListener("change", () => rates.forEach((o) => { o.value = r.value; })));
   window.ThayyLaSpeak = (text) => { stopAll(); if (text && text.trim()) playText(text); };
   window.addEventListener("hashchange", stopAll);
 })();

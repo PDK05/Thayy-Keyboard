@@ -316,7 +316,8 @@ kbd {
   gap: 6px;
 }
 
-.speak-ctl select {
+.speak-ctl select,
+.ipa-page select {
   background: #222;
   color: #fff;
   border: 1px solid #555;
@@ -538,4 +539,13 @@ kbd {
 
 .tone-table td {
   white-space: nowrap;
+}
+
+.ipa-table tr.unused td {
+  color: #666;
+}
+
+.ipa-table .mean {
+  color: #888;
+  font-size: 12px;
 }
