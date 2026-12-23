@@ -218,6 +218,13 @@
     }
   }
 
+  // Đặt bảng ngay dưới từ, không tràn ra mép phải màn hình (điện thoại)
+  function placeMenu(r) {
+    const left = Math.max(4, Math.min(r.left, document.documentElement.clientWidth - menu.offsetWidth - 4));
+    menu.style.left = (window.scrollX + left) + "px";
+    menu.style.top = (window.scrollY + r.bottom + 4) + "px";
+  }
+
   // Danh sách cách viết hiện dưới từ được bấm
   let menu = null;
   function closeMenu() { if (menu) { menu.remove(); menu = null; } }
@@ -236,8 +243,7 @@
     }
     document.body.append(menu);
     const r = span.getBoundingClientRect();
-    menu.style.left = (window.scrollX + r.left) + "px";
-    menu.style.top = (window.scrollY + r.bottom + 4) + "px";
+    placeMenu(r);
   }
   // Ô sửa cách đọc một từ Thái: Enter lưu, Esc bỏ, nút "mặc định" trả về cách đọc theo quy tắc
   function openReadingEditor(span, thai, current) {
@@ -265,8 +271,7 @@
     menu.append(label, input, save, reset);
     document.body.append(menu);
     const r = span.getBoundingClientRect();
-    menu.style.left = (window.scrollX + r.left) + "px";
-    menu.style.top = (window.scrollY + r.bottom + 4) + "px";
+    placeMenu(r);
     input.focus();
     input.select();
   }
@@ -300,6 +305,7 @@
   document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
   document.getElementById("convert").addEventListener("click", convertNow);
   document.getElementById("copy-preview").addEventListener("click", copyPreview);
+  window.ThayyLaLatinKey = handleLatinKey; // cho mobile-input.js
   setMode("latin", false);
   updatePreview();
 })();

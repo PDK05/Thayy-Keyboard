@@ -338,6 +338,69 @@ kbd {
   }
 }
 
+/* Điện thoại */
+@media (max-width: 600px) {
+  body {
+    padding: 8px;
+  }
+  .site-header {
+    flex-wrap: wrap;
+  }
+  .site-header h1 {
+    width: 100%;
+    padding-bottom: 6px;
+  }
+  .tabs {
+    max-width: 100%;
+  }
+  .tab {
+    padding: 6px 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .top-bar .info-item:first-child {
+    flex-basis: 100%;
+  }
+  .segmented button {
+    white-space: nowrap;
+  }
+  .bottom-stats {
+    display: none;
+  }
+  .app-container {
+    padding: 12px;
+    gap: 16px;
+  }
+  .top-bar {
+    flex-wrap: wrap;
+  }
+  #input {
+    height: 200px;
+  }
+  #tl-input {
+    height: 150px;
+  }
+  #input,
+  #tl-input {
+    font-size: 22px;
+  }
+  button.primary {
+    margin-left: 0;
+  }
+  .right-panel {
+    padding: 12px;
+  }
+  .row > kbd {
+    flex-basis: 56px;
+  }
+  .spell-menu {
+    max-width: calc(100vw - 24px);
+  }
+  .reading-editor input {
+    width: 150px;
+  }
+}
+
 /* Chọn cách viết trong khung xem trước */
 #preview .word {
   font-family: inherit;

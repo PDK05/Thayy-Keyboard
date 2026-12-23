@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <title>Thăyy Keyboard</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <header class="site-header">
@@ -20,7 +20,7 @@
   <!-- TAB 1: BÀN PHÍM THÁI (bản gốc) -->
   <main class="app-container tab-panel" id="panel-thai" role="tabpanel">
     <div class="left-panel">
-      <textarea id="input" lang="th" data-thai-keyboard autofocus spellcheck="false"></textarea>
+      <textarea id="input" lang="th" data-thai-keyboard autofocus spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
 
       <div class="toolbar">
         <button onclick="copyText('input')">copy</button>
@@ -122,7 +122,7 @@ Type v= for ł</pre>
         </div>
       </div>
 
-      <textarea id="tl-input" data-thai-keyboard spellcheck="false"></textarea>
+      <textarea id="tl-input" data-thai-keyboard spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
 
       <div class="toolbar">
         <button onclick="copyText('tl-input')">copy</button>
@@ -295,10 +295,11 @@ Type v= for ł</pre>
     </section>
   </main>
 
-  <script src="thayyla.js?v=11"></script>
-  <script src="thayyla-input.js?v=11"></script>
-  <script src="script.js?v=11"></script>
-  <script src="speak.js?v=11"></script>
+  <script src="thayyla.js?v=12"></script>
+  <script src="thayyla-input.js?v=12"></script>
+  <script src="script.js?v=12"></script>
+  <script src="speak.js?v=12"></script>
+  <script src="mobile-input.js?v=12"></script>
   <script>
     function copyText(id) {
       const ta = document.getElementById(id);
