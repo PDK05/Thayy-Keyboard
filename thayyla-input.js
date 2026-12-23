@@ -96,13 +96,6 @@
     return edit((G) => {
       const last = G[G.length - 1];
 
-      // ◌̆ (็) trên phụ âm không bao giờ đứng trước nguyên âm: khw + a → khwa (phụ âm ghép)
-      if ("aeiou:".includes(lo) && isCons(last) && parse(last).tone === BREVE) {
-        const st = parse(last); st.tone = ""; G[G.length - 1] = build(st);
-        G.push({ b: "w", m: "" }, { b: key, m: "" });
-        return G;
-      }
-
       // ---- Nguyên âm ----
       if (isVowel(last) && lower(last) !== "x" && last.b !== ":") {
         const lv = lower(last);
