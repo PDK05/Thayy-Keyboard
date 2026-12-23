@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <title>Thăyy Keyboard</title>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <header class="site-header">
@@ -13,6 +13,7 @@
     <nav class="tabs" role="tablist">
       <a href="#thai" class="tab" role="tab" data-tab="thai">Bàn phím Thái</a>
       <a href="#thayyla" class="tab" role="tab" data-tab="thayyla">ThăyyLă</a>
+      <a href="#ipa" class="tab" role="tab" data-tab="ipa">Âm &amp; IPA</a>
     </nav>
   </header>
 
@@ -191,10 +192,113 @@ Type v= for ł</pre>
     </div>
   </main>
 
-  <script src="thayyla.js?v=10"></script>
-  <script src="thayyla-input.js?v=10"></script>
-  <script src="script.js?v=10"></script>
-  <script src="speak.js?v=10"></script>
+  <!-- TAB 3: BẢNG ÂM ThăyyLă ↔ IPA -->
+  <main class="app-container tab-panel ipa-page" id="panel-ipa" role="tabpanel" hidden>
+    <section class="group">
+      <div class="group-header">Phụ âm</div>
+      <p>Nhóm cao ghi thêm ◌̄, nhóm trung ghi ◌̈, nhóm thấp không dấu. Âm cuối: /p̚ t̚ k̚/ là âm tắc không bật hơi. Bấm vào chữ Thái ở cột ví dụ để nghe.</p>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>ThăyyLă</th><th>Chữ Thái</th><th>Nhóm</th><th>IPA đầu</th><th>IPA cuối</th><th>Ví dụ</th></tr></thead>
+          <tbody>
+              <tr><td class="la">k̈</td><td class="th">ก</td><td>trung</td><td class="ipa">/k/</td><td class="ipa">/k̚/</td><td><span class="say" data-th="ไก่" title="bấm để nghe">ไก่</span> <i>k̈̀ăy</i></td></tr>
+              <tr><td class="la">kh̄</td><td class="th">ข ฃ</td><td>cao</td><td class="ipa">/kʰ/</td><td class="ipa">/k̚/</td><td><span class="say" data-th="ไข่" title="bấm để nghe">ไข่</span> <i>kh̄̀ăy</i></td></tr>
+              <tr><td class="la">kh</td><td class="th">ค ฅ ฆ</td><td>thấp</td><td class="ipa">/kʰ/</td><td class="ipa">/k̚/</td><td><span class="say" data-th="ควาย" title="bấm để nghe">ควาย</span> <i>khwa:y</i></td></tr>
+              <tr><td class="la">ng</td><td class="th">ง</td><td>thấp</td><td class="ipa">/ŋ/</td><td class="ipa">/ŋ/</td><td><span class="say" data-th="งู" title="bấm để nghe">งู</span> <i>ngu:</i></td></tr>
+              <tr><td class="la">j̈</td><td class="th">จ</td><td>trung</td><td class="ipa">/tɕ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="จาน" title="bấm để nghe">จาน</span> <i>j̈a:n</i></td></tr>
+              <tr><td class="la">ch̄</td><td class="th">ฉ</td><td>cao</td><td class="ipa">/tɕʰ/</td><td class="ipa">–</td><td><span class="say" data-th="ฉิ่ง" title="bấm để nghe">ฉิ่ง</span> <i>ch̄̀ĭng</i></td></tr>
+              <tr><td class="la">ch</td><td class="th">ช ฌ</td><td>thấp</td><td class="ipa">/tɕʰ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="ช้าง" title="bấm để nghe">ช้าง</span> <i>cĥa:ng</i></td></tr>
+              <tr><td class="la">s</td><td class="th">ซ</td><td>thấp</td><td class="ipa">/s/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="โซ่" title="bấm để nghe">โซ่</span> <i>s̀ô:</i></td></tr>
+              <tr><td class="la">s̄</td><td class="th">ศ ษ ส</td><td>cao</td><td class="ipa">/s/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="เสือ" title="bấm để nghe">เสือ</span> <i>s̄ư:â</i></td></tr>
+              <tr><td class="la">yn</td><td class="th">ญ</td><td>thấp</td><td class="ipa">/j/</td><td class="ipa">/n/</td><td><span class="say" data-th="หญิง" title="bấm để nghe">หญิง</span> <i>h̄ynĭng</i></td></tr>
+              <tr><td class="la">đ̈</td><td class="th">ฎ ด</td><td>trung</td><td class="ipa">/d/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="เด็ก" title="bấm để nghe">เด็ก</span> <i>đ̈ê̆k̈</i></td></tr>
+              <tr><td class="la">ẗ</td><td class="th">ฏ ต</td><td>trung</td><td class="ipa">/t/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="เต่า" title="bấm để nghe">เต่า</span> <i>ẗ̀ău</i></td></tr>
+              <tr><td class="la">th̄</td><td class="th">ฐ ถ</td><td>cao</td><td class="ipa">/tʰ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="ถุง" title="bấm để nghe">ถุง</span> <i>th̄ŭng</i></td></tr>
+              <tr><td class="la">th</td><td class="th">ฑ ฒ ท ธ</td><td>thấp</td><td class="ipa">/tʰ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="ธง" title="bấm để nghe">ธง</span> <i>thxng</i></td></tr>
+              <tr><td class="la">n</td><td class="th">ณ น</td><td>thấp</td><td class="ipa">/n/</td><td class="ipa">/n/</td><td><span class="say" data-th="หนู" title="bấm để nghe">หนู</span> <i>h̄nu:</i></td></tr>
+              <tr><td class="la">b̈</td><td class="th">บ</td><td>trung</td><td class="ipa">/b/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="ใบไม้" title="bấm để nghe">ใบไม้</span> <i>b̈ăy-m̂ăy</i></td></tr>
+              <tr><td class="la">p̈</td><td class="th">ป</td><td>trung</td><td class="ipa">/p/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="ปลา" title="bấm để nghe">ปลา</span> <i>p̈la:</i></td></tr>
+              <tr><td class="la">ph̄</td><td class="th">ผ</td><td>cao</td><td class="ipa">/pʰ/</td><td class="ipa">–</td><td><span class="say" data-th="ผึ้ง" title="bấm để nghe">ผึ้ง</span> <i>ph̄̂ư̆ng</i></td></tr>
+              <tr><td class="la">f̄</td><td class="th">ฝ</td><td>cao</td><td class="ipa">/f/</td><td class="ipa">–</td><td><span class="say" data-th="ฝา" title="bấm để nghe">ฝา</span> <i>f̄a:</i></td></tr>
+              <tr><td class="la">ph</td><td class="th">พ ภ</td><td>thấp</td><td class="ipa">/pʰ/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="พาน" title="bấm để nghe">พาน</span> <i>pha:n</i></td></tr>
+              <tr><td class="la">f</td><td class="th">ฟ</td><td>thấp</td><td class="ipa">/f/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="ฟัน" title="bấm để nghe">ฟัน</span> <i>făn</i></td></tr>
+              <tr><td class="la">m</td><td class="th">ม</td><td>thấp</td><td class="ipa">/m/</td><td class="ipa">/m/</td><td><span class="say" data-th="ม้า" title="bấm để nghe">ม้า</span> <i>m̂a:</i></td></tr>
+              <tr><td class="la">y</td><td class="th">ย</td><td>thấp</td><td class="ipa">/j/</td><td class="ipa">/j/</td><td><span class="say" data-th="ยักษ์" title="bấm để nghe">ยักษ์</span> <i>yăk̈ṣ̄</i></td></tr>
+              <tr><td class="la">r</td><td class="th">ร</td><td>thấp</td><td class="ipa">/r/</td><td class="ipa">/n/</td><td><span class="say" data-th="เรือ" title="bấm để nghe">เรือ</span> <i>rư:â</i></td></tr>
+              <tr><td class="la">l</td><td class="th">ล ฬ</td><td>thấp</td><td class="ipa">/l/</td><td class="ipa">/n/</td><td><span class="say" data-th="ลิง" title="bấm để nghe">ลิง</span> <i>lĭng</i></td></tr>
+              <tr><td class="la">w</td><td class="th">ว</td><td>thấp</td><td class="ipa">/w/</td><td class="ipa">/w/ (ghi u)</td><td><span class="say" data-th="แหวน" title="bấm để nghe">แหวน</span> <i>h̄we:n</i></td></tr>
+              <tr><td class="la">h̄</td><td class="th">ห</td><td>cao</td><td class="ipa">/h/</td><td class="ipa">–</td><td><span class="say" data-th="หีบ" title="bấm để nghe">หีบ</span> <i>h̄i:b̈</i></td></tr>
+              <tr><td class="la">ö</td><td class="th">อ</td><td>trung</td><td class="ipa">/ʔ/</td><td class="ipa">–</td><td><span class="say" data-th="อ่าง" title="bấm để nghe">อ่าง</span> <i>ö̀a:ng</i></td></tr>
+              <tr><td class="la">h</td><td class="th">ฮ</td><td>thấp</td><td class="ipa">/h/</td><td class="ipa">–</td><td><span class="say" data-th="นกฮูก" title="bấm để nghe">นกฮูก</span> <i>nxk̈-hu:k̈</i></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-header">Nguyên âm</div>
+      <p>Nguyên âm ngắn ghi ◌̆, nguyên âm dài thêm dấu hai chấm ":".</p>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>Ngắn</th><th>Chữ Thái</th><th>IPA</th><th>Dài</th><th>Chữ Thái</th><th>IPA</th></tr></thead>
+          <tbody>
+              <tr><td class="la">ă</td><td class="th">◌ะ ◌ั◌</td><td class="ipa">/a/</td><td class="la">a:</td><td class="th">◌า</td><td class="ipa">/aː/</td></tr>
+              <tr><td class="la">ĭ</td><td class="th">◌ิ</td><td class="ipa">/i/</td><td class="la">i:</td><td class="th">◌ี</td><td class="ipa">/iː/</td></tr>
+              <tr><td class="la">ư̆</td><td class="th">◌ึ</td><td class="ipa">/ɯ/</td><td class="la">ư:</td><td class="th">◌ือ ◌ื◌</td><td class="ipa">/ɯː/</td></tr>
+              <tr><td class="la">ŭ</td><td class="th">◌ุ</td><td class="ipa">/u/</td><td class="la">u:</td><td class="th">◌ู</td><td class="ipa">/uː/</td></tr>
+              <tr><td class="la">ê̆</td><td class="th">เ◌ะ เ◌็◌</td><td class="ipa">/e/</td><td class="la">ê:</td><td class="th">เ◌</td><td class="ipa">/eː/</td></tr>
+              <tr><td class="la">ĕ</td><td class="th">แ◌ะ แ◌็◌</td><td class="ipa">/ɛ/</td><td class="la">e:</td><td class="th">แ◌</td><td class="ipa">/ɛː/</td></tr>
+              <tr><td class="la">ô̆</td><td class="th">โ◌ะ (ẩn: x)</td><td class="ipa">/o/</td><td class="la">ô:</td><td class="th">โ◌</td><td class="ipa">/oː/</td></tr>
+              <tr><td class="la">ŏ</td><td class="th">เ◌าะ ◌็อ◌</td><td class="ipa">/ɔ/</td><td class="la">o:</td><td class="th">◌อ</td><td class="ipa">/ɔː/</td></tr>
+              <tr><td class="la">â</td><td class="th">เ◌อะ</td><td class="ipa">/ɤ/</td><td class="la">ơ:</td><td class="th">เ◌อ เ◌ิ◌</td><td class="ipa">/ɤː/</td></tr>
+              <tr><td class="la">ĭâ</td><td class="th">เ◌ียะ</td><td class="ipa">/ia/</td><td class="la">i:â</td><td class="th">เ◌ีย</td><td class="ipa">/iːa/</td></tr>
+              <tr><td class="la">ư̆â</td><td class="th">เ◌ือะ</td><td class="ipa">/ɯa/</td><td class="la">ư:â</td><td class="th">เ◌ือ</td><td class="ipa">/ɯːa/</td></tr>
+              <tr><td class="la">ŭâ</td><td class="th">◌ัวะ</td><td class="ipa">/ua/</td><td class="la">u:â</td><td class="th">◌ัว ◌ว◌ (ghi wx)</td><td class="ipa">/uːa/</td></tr>
+              <tr><td class="la">ăm</td><td class="th">◌ำ</td><td class="ipa" colspan="4">/am/</td></tr>
+              <tr><td class="la">ăy</td><td class="th">ไ◌ ใ◌ ◌ัย</td><td class="ipa" colspan="4">/aj/</td></tr>
+              <tr><td class="la">ău</td><td class="th">เ◌า</td><td class="ipa" colspan="4">/aw/</td></tr>
+              <tr><td class="la">rư̆ / rư:</td><td class="th">ฤ / ฤๅ</td><td class="ipa" colspan="4">/rɯ (ri, rɤː) / rɯː/</td></tr>
+              <tr><td class="la">lư̆ / lư:</td><td class="th">ฦ / ฦๅ</td><td class="ipa" colspan="4">/lɯ / lɯː/</td></tr>
+              <tr><td class="la">x</td><td class="th">âm ẩn</td><td class="ipa" colspan="4">a, o hoặc ɔː tuỳ chỗ (คน khxn /kʰon/, กร k̈xr /kɔːn/, ขยะ kh̄x-yă /kʰa.jaʔ/)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-header">Thanh điệu</div>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>ThăyyLă</th><th>Dấu Thái</th><th>Tên dấu</th><th>Gần tiếng Việt</th></tr></thead>
+          <tbody>
+              <tr><td class="la">(không dấu)</td><td class="th">–</td><td class="th">ไม้สามัญ</td><td>ngang</td></tr>
+              <tr><td class="la">◌̀</td><td class="th">◌่</td><td class="th">ไม้เอก</td><td>huyền</td></tr>
+              <tr><td class="la">◌̂</td><td class="th">◌้</td><td class="th">ไม้โท</td><td>luyến lên (nguyên âm ngắn thành dài)</td></tr>
+              <tr><td class="la">◌́</td><td class="th">◌๊</td><td class="th">ไม้ตรี</td><td>sắc</td></tr>
+              <tr><td class="la">◌̉</td><td class="th">◌๋</td><td class="th">ไม้จัตวา</td><td>hỏi</td></tr>
+              <tr><td class="la">◌̆ (trên phụ âm)</td><td class="th">◌็</td><td class="th">ไม้ไต่คู้</td><td>làm ngắn nguyên âm (ก็ k̈̆)</td></tr>
+              <tr><td class="la">◌̣</td><td class="th">◌์</td><td class="th">ไม้ทัณฑฆาต</td><td>chữ câm, không đọc</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Thanh thực tế phụ thuộc nhóm phụ âm đầu, dấu thanh và âm tiết sống/chết (âm chết: tận cùng /p̚ t̚ k̚/ hoặc nguyên âm ngắn không có âm cuối). Ký hiệu IPA: ngang ˧, thấp ˨˩, xuống ˥˩, cao ˦˥, lên ˩˩˦.</p>
+      <div class="table-wrap">
+        <table class="ipa-table tone-table">
+          <thead><tr><th>Nhóm</th><th>không dấu<br>(âm sống)</th><th>◌̀ ่</th><th>◌̂ ้</th><th>◌́ ๊</th><th>◌̉ ๋</th><th>âm chết</th></tr></thead>
+          <tbody>
+              <tr><td>cao ◌̄</td><td>lên ˩˩˦</td><td>thấp ˨˩</td><td>xuống ˥˩</td><td>–</td><td>–</td><td>thấp ˨˩</td></tr>
+              <tr><td>trung ◌̈</td><td>ngang ˧</td><td>thấp ˨˩</td><td>xuống ˥˩</td><td>cao ˦˥</td><td>lên ˩˩˦</td><td>thấp ˨˩</td></tr>
+              <tr><td>thấp</td><td>ngang ˧</td><td>xuống ˥˩</td><td>cao ˦˥</td><td>–</td><td>–</td><td>ngắn: cao ˦˥<br>dài: xuống ˥˩</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="thayyla.js?v=11"></script>
+  <script src="thayyla-input.js?v=11"></script>
+  <script src="script.js?v=11"></script>
+  <script src="speak.js?v=11"></script>
   <script>
     function copyText(id) {
       const ta = document.getElementById(id);
@@ -219,16 +323,19 @@ Type v= for ł</pre>
 
     // Tab ở header: #thai (mặc định) hoặc #thayyla
     function showTab() {
-      const name = location.hash === "#thayyla" ? "thayyla" : "thai";
+      const name = ["#thayyla", "#ipa"].includes(location.hash) ? location.hash.slice(1) : "thai";
       document.querySelectorAll(".tab").forEach((t) => {
         const on = t.dataset.tab === name;
         t.classList.toggle("active", on);
         t.setAttribute("aria-selected", on);
       });
       document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== "panel-" + name; });
-      document.getElementById(name === "thai" ? "input" : "tl-input").focus();
+      const box = document.getElementById({ thai: "input", thayyla: "tl-input" }[name]);
+      if (box) box.focus();
     }
     window.addEventListener("hashchange", showTab);
+    // Bảng âm: bấm vào chữ Thái ở cột ví dụ để nghe
+    document.querySelectorAll(".say").forEach((el) => el.addEventListener("click", () => window.ThayyLaSpeak && window.ThayyLaSpeak(el.dataset.th)));
     showTab();
   </script>
 </body>

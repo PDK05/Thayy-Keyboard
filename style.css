@@ -404,3 +404,75 @@ kbd {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 13px;
 }
+
+/* Tab Âm & IPA */
+.ipa-page {
+  flex-direction: column;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ipa-page .group p {
+  color: #ccc;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.ipa-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.ipa-table th,
+.ipa-table td {
+  border: 1px solid #333;
+  padding: 4px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ipa-table th {
+  background: #222;
+  color: #aaa;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ipa-table .la,
+.ipa-table .ipa,
+.ipa-table i {
+  font-family: "Charis SIL", "Noto Serif Thai", serif;
+  font-size: 18px;
+  font-style: normal;
+}
+
+.ipa-table .ipa {
+  color: #9cc4ff;
+}
+
+.ipa-table .th,
+.say {
+  font-family: "Noto Serif Thai", serif;
+  font-size: 18px;
+}
+
+.ipa-table i {
+  color: #888;
+}
+
+.say {
+  cursor: pointer;
+  border-bottom: 1px dotted #888;
+}
+
+.say:hover {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.tone-table td {
+  white-space: nowrap;
+}

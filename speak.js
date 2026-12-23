@@ -77,11 +77,16 @@
     if (!text.trim()) return;
     if (!ThayyLa.hasThai(text)) text = ThayyLa.latinToThai(text, window.ThayyLaDict ? window.ThayyLaDict() : null, window.ThayyLaReadings ? window.ThayyLaReadings() : null);
 
+    speakingBtn = btn;
+    btn.textContent = "■ dừng";
+    playText(text);
+  }
+
+  // Đọc một đoạn chữ Thái (dùng cho nút đọc và các ví dụ trong bảng âm)
+  function playText(text) {
     const voice = thaiVoice();
     const rate = parseFloat(document.getElementById("speak-rate").value) || 1;
     const parts = chunks(text);
-    speakingBtn = btn;
-    btn.textContent = "■ dừng";
     if (!voice) { playOnline(parts, rate); return; }
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p);
@@ -94,5 +99,6 @@
   }
 
   buttons.forEach((b) => b.addEventListener("click", () => speak(b)));
+  window.ThayyLaSpeak = (text) => { stopAll(); if (text && text.trim()) playText(text); };
   window.addEventListener("hashchange", stopAll);
 })();
