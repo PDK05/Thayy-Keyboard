@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <title>Thăyy Keyboard</title>
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <header class="site-header">
@@ -305,14 +305,29 @@ Type v= for ł</pre>
       <p>Tiếng Thái chuẩn Bangkok có 5 thanh, tiếng Việt (giọng Hà Nội) có 6. Số Chao: 1 thấp nhất, 5 cao nhất.</p>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Thanh Thái</th><th>IPA</th><th>Nét giọng</th><th>Thanh Việt gần nhất</th><th>Tài liệu ThăyyLă4</th></tr></thead>
+          <thead><tr><th>Thanh Thái</th><th>Dấu Thái</th><th>IPA</th><th>Nét giọng</th><th>Thanh Việt gần nhất</th><th>Độ tương đồng</th><th>Tài liệu ThăyyLă4</th></tr></thead>
           <tbody>
-              <tr><td class="th">สามัญ (ngang)</td><td class="ipa">˧ 33</td><td>bằng, giữa giọng</td><td>ngang <span class="ipa">˧ 33</span></td><td>ngang</td></tr>
-              <tr><td class="th">เอก (thấp)</td><td class="ipa">˨˩ 21</td><td>thấp, hơi xuống</td><td>huyền <span class="ipa">˨˩ 21</span>; âm chết giống nặng <span class="ipa">˨˩ˀ</span> (học)</td><td>◌̀ huyền</td></tr>
-              <tr><td class="th">โท (xuống)</td><td class="ipa">˥˩ 51</td><td>bắt cao rồi rơi mạnh</td><td>không có; gần “sắc nối huyền” (á-à), như khi la “Hả!”</td><td>◌̂ luyến lên</td></tr>
-              <tr><td class="th">ตรี (cao)</td><td class="ipa">˦˥ 45</td><td>cao, hơi lên ở cuối</td><td>sắc <span class="ipa">˧˥ 35</span> (thanh Thái bắt cao hơn); âm chết giống sắc tắc (các)</td><td>◌́ sắc</td></tr>
-              <tr><td class="th">จัตวา (lên)</td><td class="ipa">˩˦ 14</td><td>xuống thấp rồi vút lên</td><td>hỏi giọng Nam <span class="ipa">˨˩˦</span>; hỏi Hà Nội <span class="ipa">˧˩˧</span> lên không cao bằng</td><td>◌̉ hỏi</td></tr>
-              <tr class="unused"><td>–</td><td></td><td></td><td>ngã <span class="ipa">˧ˀ˥</span> (gãy giữa chừng): tiếng Thái không có</td><td></td></tr>
+              <tr><td class="th">สามัญ (ngang)</td><td class="th">(không dấu) ไม้สามัญ</td><td class="ipa">˧ 33</td><td>bằng, giữa giọng</td><td>ngang <span class="ipa">˧ 33</span></td><td class="sim">ngang 100%</td><td>ngang</td></tr>
+              <tr><td class="th">เอก (thấp)</td><td class="th">◌่ ไม้เอก</td><td class="ipa">˨˩ 21</td><td>thấp, hơi xuống</td><td>huyền <span class="ipa">˨˩ 21</span>; âm chết giống nặng <span class="ipa">˨˩ˀ</span> (học)</td><td class="sim">huyền 100%</td><td>◌̀ huyền</td></tr>
+              <tr><td class="th">โท (xuống)</td><td class="th">◌้ ไม้โท</td><td class="ipa">˥˩ 51</td><td>bắt cao rồi rơi mạnh</td><td>không có; gần “sắc nối huyền” (á-à), như khi la “Hả!”</td><td class="sim">ngang / huyền 62%</td><td>◌̂ luyến lên</td></tr>
+              <tr><td class="th">ตรี (cao)</td><td class="th">◌๊ ไม้ตรี</td><td class="ipa">˦˥ 45</td><td>cao, hơi lên ở cuối</td><td>sắc <span class="ipa">˧˥ 35</span> (thanh Thái bắt cao hơn); âm chết giống sắc tắc (các)</td><td class="sim">sắc 88%</td><td>◌́ sắc</td></tr>
+              <tr><td class="th">จัตวา (lên)</td><td class="th">◌๋ ไม้จัตวา</td><td class="ipa">˩˦ 14</td><td>xuống thấp rồi vút lên</td><td>sắc <span class="ipa">˧˥</span> (cùng đi lên, nhưng thanh Thái bắt đầu thấp hơn nhiều); hỏi Hà Nội <span class="ipa">˧˩˧</span> có xuống rồi lên nhưng lên không cao bằng</td><td class="sim">sắc 75%</td><td>◌̉ hỏi</td></tr>
+              <tr class="unused"><td>–</td><td></td><td></td><td></td><td>ngã <span class="ipa">˧ˀ˥</span> (gãy giữa chừng): tiếng Thái không có</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <p><b>Độ tương đồng từng cặp</b> (tô đậm: giống nhất). Cách tính: nối số Chao của mỗi thanh thành đường cao độ từ đầu đến cuối âm tiết, so ở 41 điểm; một nửa điểm là độ lệch cao độ (lệch 4 bậc = 0), một nửa là độ lệch hướng lên/xuống. Thanh Việt có tắc thanh hầu (ngã, nặng) trừ thêm 15% vì thanh Thái ở âm sống không có. Đây là so sánh đường nét theo số Chao chuẩn, không phải đo giọng thật.</p>
+      <div class="table-wrap">
+        <table class="ipa-table sim-table">
+          <thead><tr><th>Thanh Thái \ Việt (Hà Nội)</th><th>ngang <span class="ipa">˧</span></th><th>huyền <span class="ipa">˨˩</span></th><th>sắc <span class="ipa">˧˥</span></th><th>hỏi <span class="ipa">˧˩˧</span></th><th>ngã <span class="ipa">˧ˀ˥</span></th><th>nặng <span class="ipa">˨˩ˀ</span></th></tr></thead>
+          <tbody>
+              <tr><td class="th">สามัญ (ngang) <span class="ipa">33</span></td><td class="sim best">100%</td><td class="sim">75%</td><td class="sim">75%</td><td class="sim">63%</td><td class="sim">60%</td><td class="sim">60%</td></tr>
+              <tr><td class="th">เอก (thấp) <span class="ipa">21</span></td><td class="sim">75%</td><td class="sim best">100%</td><td class="sim">50%</td><td class="sim">67%</td><td class="sim">35%</td><td class="sim">85%</td></tr>
+              <tr><td class="th">โท (xuống) <span class="ipa">51</span></td><td class="sim best">62%</td><td class="sim best">62%</td><td class="sim">41%</td><td class="sim">56%</td><td class="sim">26%</td><td class="sim">48%</td></tr>
+              <tr><td class="th">ตรี (cao) <span class="ipa">45</span></td><td class="sim">75%</td><td class="sim">50%</td><td class="sim best">88%</td><td class="sim">44%</td><td class="sim">72%</td><td class="sim">35%</td></tr>
+              <tr><td class="th">จัตวา (lên) <span class="ipa">14</span></td><td class="sim">71%</td><td class="sim">59%</td><td class="sim best">75%</td><td class="sim">61%</td><td class="sim">60%</td><td class="sim">44%</td></tr>
           </tbody>
         </table>
       </div>
@@ -322,39 +337,39 @@ Type v= for ł</pre>
         <table class="ipa-table">
           <thead><tr><th>Nhóm</th><th>Dấu</th><th>Âm tiết</th><th>Thanh Bangkok</th><th>Gần thanh Việt</th><th>Ví dụ (IPA)</th></tr></thead>
           <tbody>
-              <tr><td>cao ◌̄</td><td class="la">không dấu</td><td>sống</td><td><b>lên</b> <span class="ipa">˩˦</span></td><td>hỏi giọng Nam (˨˩˦)</td><td><span class="say" data-th="ขา" title="bấm để nghe">ขา</span> <i>kh̄a:</i> <span class="ipa">/kʰaː˩˦/</span> <span class="mean">chân</span></td></tr>
-              <tr><td>cao ◌̄</td><td class="la">◌̀ ่</td><td>sống</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (âm chết: gần nặng)</td><td><span class="say" data-th="ไข่" title="bấm để nghe">ไข่</span> <i>kh̄̀ăy</i> <span class="ipa">/kʰaj˨˩/</span> <span class="mean">trứng</span></td></tr>
-              <tr><td>cao ◌̄</td><td class="la">◌̂ ้</td><td>sống</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; gần “sắc rồi huyền” (á-à)</td><td><span class="say" data-th="ข้าว" title="bấm để nghe">ข้าว</span> <i>kh̄̂a:u</i> <span class="ipa">/kʰaːw˥˩/</span> <span class="mean">cơm, lúa</span></td></tr>
-              <tr class="unused"><td>cao ◌̄</td><td class="la">◌́ ๊</td><td colspan="4">không dùng (chỉ gặp ở từ mượn, tượng thanh)</td></tr>
-              <tr class="unused"><td>cao ◌̄</td><td class="la">◌̉ ๋</td><td colspan="4">không dùng (chỉ gặp ở từ mượn, tượng thanh)</td></tr>
-              <tr><td>cao ◌̄</td><td class="la">không dấu</td><td>chết ngắn</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (âm chết: gần nặng)</td><td><span class="say" data-th="ผัก" title="bấm để nghe">ผัก</span> <i>ph̄ăk̈</i> <span class="ipa">/pʰak˨˩/</span> <span class="mean">rau</span></td></tr>
-              <tr><td>cao ◌̄</td><td class="la">không dấu</td><td>chết dài</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (âm chết: gần nặng)</td><td><span class="say" data-th="ขาด" title="bấm để nghe">ขาด</span> <i>kh̄a:đ̈</i> <span class="ipa">/kʰaːt˨˩/</span> <span class="mean">thiếu, đứt</span></td></tr>
-              <tr><td>trung ◌̈</td><td class="la">không dấu</td><td>sống</td><td><b>ngang</b> <span class="ipa">˧</span></td><td>ngang</td><td><span class="say" data-th="กา" title="bấm để nghe">กา</span> <i>k̈a:</i> <span class="ipa">/kaː˧/</span> <span class="mean">con quạ</span></td></tr>
-              <tr><td>trung ◌̈</td><td class="la">◌̀ ่</td><td>sống</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (âm chết: gần nặng)</td><td><span class="say" data-th="ไก่" title="bấm để nghe">ไก่</span> <i>k̈̀ăy</i> <span class="ipa">/kaj˨˩/</span> <span class="mean">con gà</span></td></tr>
-              <tr><td>trung ◌̈</td><td class="la">◌̂ ้</td><td>sống</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; gần “sắc rồi huyền” (á-à)</td><td><span class="say" data-th="บ้าน" title="bấm để nghe">บ้าน</span> <i>b̈̂a:n</i> <span class="ipa">/baːn˥˩/</span> <span class="mean">nhà</span></td></tr>
-              <tr><td>trung ◌̈</td><td class="la">◌́ ๊</td><td>sống / chết</td><td><b>cao</b> <span class="ipa">˦˥</span></td><td>sắc</td><td><span class="say" data-th="โต๊ะ" title="bấm để nghe">โต๊ะ</span> <i>ẗ́ô̆</i> <span class="ipa">/toʔ˦˥/</span> <span class="mean">cái bàn</span></td></tr>
-              <tr><td>trung ◌̈</td><td class="la">◌̉ ๋</td><td>sống</td><td><b>lên</b> <span class="ipa">˩˦</span></td><td>hỏi giọng Nam (˨˩˦)</td><td><span class="say" data-th="ตั๋ว" title="bấm để nghe">ตั๋ว</span> <i>ẗ̉u:â</i> <span class="ipa">/tuːa˩˦/</span> <span class="mean">vé</span></td></tr>
-              <tr><td>trung ◌̈</td><td class="la">không dấu</td><td>chết ngắn</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (âm chết: gần nặng)</td><td><span class="say" data-th="กัด" title="bấm để nghe">กัด</span> <i>k̈ăđ̈</i> <span class="ipa">/kat˨˩/</span> <span class="mean">cắn</span></td></tr>
-              <tr><td>trung ◌̈</td><td class="la">không dấu</td><td>chết dài</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (âm chết: gần nặng)</td><td><span class="say" data-th="จาก" title="bấm để nghe">จาก</span> <i>j̈a:k̈</i> <span class="ipa">/tɕaːk˨˩/</span> <span class="mean">từ (đâu)</span></td></tr>
-              <tr><td>thấp</td><td class="la">không dấu</td><td>sống</td><td><b>ngang</b> <span class="ipa">˧</span></td><td>ngang</td><td><span class="say" data-th="มา" title="bấm để nghe">มา</span> <i>ma:</i> <span class="ipa">/maː˧/</span> <span class="mean">đến</span></td></tr>
-              <tr><td>thấp</td><td class="la">◌̀ ่</td><td>sống</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; gần “sắc rồi huyền” (á-à)</td><td><span class="say" data-th="พ่อ" title="bấm để nghe">พ่อ</span> <i>ph̀o:</i> <span class="ipa">/pʰɔː˥˩/</span> <span class="mean">bố</span></td></tr>
-              <tr><td>thấp</td><td class="la">◌̂ ้</td><td>sống</td><td><b>cao</b> <span class="ipa">˦˥</span></td><td>sắc</td><td><span class="say" data-th="ม้า" title="bấm để nghe">ม้า</span> <i>m̂a:</i> <span class="ipa">/maː˦˥/</span> <span class="mean">con ngựa</span></td></tr>
-              <tr class="unused"><td>thấp</td><td class="la">◌́ ๊</td><td colspan="4">không dùng (chỉ gặp ở từ mượn, tượng thanh)</td></tr>
-              <tr class="unused"><td>thấp</td><td class="la">◌̉ ๋</td><td colspan="4">không dùng (chỉ gặp ở từ mượn, tượng thanh)</td></tr>
-              <tr><td>thấp</td><td class="la">không dấu</td><td>chết ngắn</td><td><b>cao</b> <span class="ipa">˦˥</span></td><td>sắc</td><td><span class="say" data-th="รัก" title="bấm để nghe">รัก</span> <i>răk̈</i> <span class="ipa">/rak˦˥/</span> <span class="mean">yêu</span></td></tr>
-              <tr><td>thấp</td><td class="la">không dấu</td><td>chết dài</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; gần “sắc rồi huyền” (á-à)</td><td><span class="say" data-th="มาก" title="bấm để nghe">มาก</span> <i>ma:k̈</i> <span class="ipa">/maːk˥˩/</span> <span class="mean">nhiều</span></td></tr>
-              <tr><td>thấp</td><td class="la">◌̀ ่</td><td>chết ngắn</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; gần “sắc rồi huyền” (á-à)</td><td><span class="say" data-th="ค่ะ" title="bấm để nghe">ค่ะ</span> <i>kh̀ă</i> <span class="ipa">/kʰaʔ˥˩/</span> <span class="mean">dạ (nữ)</span></td></tr>
+              <tr><td>cao ◌̄</td><td>không dấu</td><td>sống</td><td><b>lên</b> <span class="ipa">˩˦</span></td><td>sắc (75%)</td><td><span class="say" data-th="ขา" title="bấm để nghe">ขา</span> <i>kh̄a:</i> <span class="ipa">/kʰaː˩˦/</span> <span class="mean">chân</span></td></tr>
+              <tr><td>cao ◌̄</td><td><span class="la">◌̀</span> <span class="th">◌่</span></td><td>sống</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (100%); âm chết gần nặng (85%)</td><td><span class="say" data-th="ไข่" title="bấm để nghe">ไข่</span> <i>kh̄̀ăy</i> <span class="ipa">/kʰaj˨˩/</span> <span class="mean">trứng</span></td></tr>
+              <tr><td>cao ◌̄</td><td><span class="la">◌̂</span> <span class="th">◌้</span></td><td>sống</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; ngang / huyền chỉ 62%</td><td><span class="say" data-th="ข้าว" title="bấm để nghe">ข้าว</span> <i>kh̄̂a:u</i> <span class="ipa">/kʰaːw˥˩/</span> <span class="mean">cơm, lúa</span></td></tr>
+              <tr class="unused"><td>cao ◌̄</td><td><span class="la">◌́</span> <span class="th">◌๊</span></td><td colspan="4">không dùng (chỉ gặp ở từ mượn, tượng thanh)</td></tr>
+              <tr class="unused"><td>cao ◌̄</td><td><span class="la">◌̉</span> <span class="th">◌๋</span></td><td colspan="4">không dùng (chỉ gặp ở từ mượn, tượng thanh)</td></tr>
+              <tr><td>cao ◌̄</td><td>không dấu</td><td>chết ngắn</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (100%); âm chết gần nặng (85%)</td><td><span class="say" data-th="ผัก" title="bấm để nghe">ผัก</span> <i>ph̄ăk̈</i> <span class="ipa">/pʰak˨˩/</span> <span class="mean">rau</span></td></tr>
+              <tr><td>cao ◌̄</td><td>không dấu</td><td>chết dài</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (100%); âm chết gần nặng (85%)</td><td><span class="say" data-th="ขาด" title="bấm để nghe">ขาด</span> <i>kh̄a:đ̈</i> <span class="ipa">/kʰaːt˨˩/</span> <span class="mean">thiếu, đứt</span></td></tr>
+              <tr><td>trung ◌̈</td><td>không dấu</td><td>sống</td><td><b>ngang</b> <span class="ipa">˧</span></td><td>ngang (100%)</td><td><span class="say" data-th="กา" title="bấm để nghe">กา</span> <i>k̈a:</i> <span class="ipa">/kaː˧/</span> <span class="mean">con quạ</span></td></tr>
+              <tr><td>trung ◌̈</td><td><span class="la">◌̀</span> <span class="th">◌่</span></td><td>sống</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (100%); âm chết gần nặng (85%)</td><td><span class="say" data-th="ไก่" title="bấm để nghe">ไก่</span> <i>k̈̀ăy</i> <span class="ipa">/kaj˨˩/</span> <span class="mean">con gà</span></td></tr>
+              <tr><td>trung ◌̈</td><td><span class="la">◌̂</span> <span class="th">◌้</span></td><td>sống</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; ngang / huyền chỉ 62%</td><td><span class="say" data-th="บ้าน" title="bấm để nghe">บ้าน</span> <i>b̈̂a:n</i> <span class="ipa">/baːn˥˩/</span> <span class="mean">nhà</span></td></tr>
+              <tr><td>trung ◌̈</td><td><span class="la">◌́</span> <span class="th">◌๊</span></td><td>sống / chết</td><td><b>cao</b> <span class="ipa">˦˥</span></td><td>sắc (88%)</td><td><span class="say" data-th="โต๊ะ" title="bấm để nghe">โต๊ะ</span> <i>ẗ́ô̆</i> <span class="ipa">/toʔ˦˥/</span> <span class="mean">cái bàn</span></td></tr>
+              <tr><td>trung ◌̈</td><td><span class="la">◌̉</span> <span class="th">◌๋</span></td><td>sống</td><td><b>lên</b> <span class="ipa">˩˦</span></td><td>sắc (75%)</td><td><span class="say" data-th="ตั๋ว" title="bấm để nghe">ตั๋ว</span> <i>ẗ̉u:â</i> <span class="ipa">/tuːa˩˦/</span> <span class="mean">vé</span></td></tr>
+              <tr><td>trung ◌̈</td><td>không dấu</td><td>chết ngắn</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (100%); âm chết gần nặng (85%)</td><td><span class="say" data-th="กัด" title="bấm để nghe">กัด</span> <i>k̈ăđ̈</i> <span class="ipa">/kat˨˩/</span> <span class="mean">cắn</span></td></tr>
+              <tr><td>trung ◌̈</td><td>không dấu</td><td>chết dài</td><td><b>thấp</b> <span class="ipa">˨˩</span></td><td>huyền (100%); âm chết gần nặng (85%)</td><td><span class="say" data-th="จาก" title="bấm để nghe">จาก</span> <i>j̈a:k̈</i> <span class="ipa">/tɕaːk˨˩/</span> <span class="mean">từ (đâu)</span></td></tr>
+              <tr><td>thấp</td><td>không dấu</td><td>sống</td><td><b>ngang</b> <span class="ipa">˧</span></td><td>ngang (100%)</td><td><span class="say" data-th="มา" title="bấm để nghe">มา</span> <i>ma:</i> <span class="ipa">/maː˧/</span> <span class="mean">đến</span></td></tr>
+              <tr><td>thấp</td><td><span class="la">◌̀</span> <span class="th">◌่</span></td><td>sống</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; ngang / huyền chỉ 62%</td><td><span class="say" data-th="พ่อ" title="bấm để nghe">พ่อ</span> <i>ph̀o:</i> <span class="ipa">/pʰɔː˥˩/</span> <span class="mean">bố</span></td></tr>
+              <tr><td>thấp</td><td><span class="la">◌̂</span> <span class="th">◌้</span></td><td>sống</td><td><b>cao</b> <span class="ipa">˦˥</span></td><td>sắc (88%)</td><td><span class="say" data-th="ม้า" title="bấm để nghe">ม้า</span> <i>m̂a:</i> <span class="ipa">/maː˦˥/</span> <span class="mean">con ngựa</span></td></tr>
+              <tr class="unused"><td>thấp</td><td><span class="la">◌́</span> <span class="th">◌๊</span></td><td colspan="4">không dùng (chỉ gặp ở từ mượn, tượng thanh)</td></tr>
+              <tr class="unused"><td>thấp</td><td><span class="la">◌̉</span> <span class="th">◌๋</span></td><td colspan="4">không dùng (chỉ gặp ở từ mượn, tượng thanh)</td></tr>
+              <tr><td>thấp</td><td>không dấu</td><td>chết ngắn</td><td><b>cao</b> <span class="ipa">˦˥</span></td><td>sắc (88%)</td><td><span class="say" data-th="รัก" title="bấm để nghe">รัก</span> <i>răk̈</i> <span class="ipa">/rak˦˥/</span> <span class="mean">yêu</span></td></tr>
+              <tr><td>thấp</td><td>không dấu</td><td>chết dài</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; ngang / huyền chỉ 62%</td><td><span class="say" data-th="มาก" title="bấm để nghe">มาก</span> <i>ma:k̈</i> <span class="ipa">/maːk˥˩/</span> <span class="mean">nhiều</span></td></tr>
+              <tr><td>thấp</td><td><span class="la">◌̀</span> <span class="th">◌่</span></td><td>chết ngắn</td><td><b>xuống</b> <span class="ipa">˥˩</span></td><td>không có; ngang / huyền chỉ 62%</td><td><span class="say" data-th="ค่ะ" title="bấm để nghe">ค่ะ</span> <i>kh̀ă</i> <span class="ipa">/kʰaʔ˥˩/</span> <span class="mean">dạ (nữ)</span></td></tr>
           </tbody>
         </table>
       </div>
     </section>
   </main>
 
-  <script src="thayyla.js?v=16"></script>
-  <script src="thayyla-input.js?v=16"></script>
-  <script src="script.js?v=16"></script>
-  <script src="speak.js?v=16"></script>
-  <script src="mobile-input.js?v=16"></script>
+  <script src="thayyla.js?v=18"></script>
+  <script src="thayyla-input.js?v=18"></script>
+  <script src="script.js?v=18"></script>
+  <script src="speak.js?v=18"></script>
+  <script src="mobile-input.js?v=18"></script>
   <script>
     function copyText(id) {
       const ta = document.getElementById(id);

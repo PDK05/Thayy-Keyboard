@@ -549,3 +549,15 @@ kbd {
   color: #888;
   font-size: 12px;
 }
+
+.ipa-table td.sim {
+  text-align: right;
+  white-space: nowrap;
+  color: #aaa;
+}
+
+.ipa-table td.sim.best {
+  color: #fff;
+  font-weight: 700;
+  background: #263247;
+}
