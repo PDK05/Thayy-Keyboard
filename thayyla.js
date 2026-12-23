@@ -12,9 +12,9 @@
   const CIRC = "\u0302";
 
   // Dấu thanh: chữ Thái -> dấu Latin đặt trên phụ âm đầu
-  const TONE_TH2LA = { "่": "\u0300", "้": "\u0302", "๊": "\u0301", "๋": "\u030B" }; // ๋ = ◌̋ sắc kép
+  const TONE_TH2LA = { "่": "\u0300", "้": "\u0302", "๊": "\u0301", "๋": "\u0309" }; // ๋ = ◌̉ hỏi
   // Dấu Latin trên phụ âm -> chữ Thái
-  const TONE_LA2TH = { "\u0300": "่", "\u0302": "้", "\u0301": "๊", "\u030B": "๋", "\u0309": "๋", "\u0306": "็" }; // ◌̉ cũ vẫn đọc được
+  const TONE_LA2TH = { "\u0300": "่", "\u0302": "้", "\u0301": "๊", "\u030B": "๋", "\u0309": "๋", "\u0306": "็" }; // ◌̋ (sắc kép) cũng đọc là ๋
   // Dấu thanh gõ lên nguyên âm (kiểu tiếng Việt) cũng được chấp nhận, trừ ̂ và ̆ vì đó là dấu nguyên âm
   const TONE_ON_VOWEL = { "\u0300": "่", "\u0301": "๊", "\u030B": "๋", "\u0309": "๋" };
 
