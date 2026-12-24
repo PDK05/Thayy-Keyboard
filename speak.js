@@ -105,7 +105,8 @@
     const voice = thaiVoice();
     const sel = document.querySelector(".speak-rate");
     const rate = (sel && parseFloat(sel.value)) || 1;
-    const parts = chunks(text);
+    // "ขอ, ขวด" (tên chữ + từ ví dụ): đọc từng phần riêng, để tiếng đầu không bị đọc lướt (ขอ thành "khơ")
+    const parts = text.includes(", ") ? text.split(", ").flatMap((t) => chunks(t)) : chunks(text);
     if (!voice) { playOnline(parts, rate); return; }
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p);
