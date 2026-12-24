@@ -168,7 +168,43 @@
     }).join("")).join(" ");
   }
 
-  const api = { laoToThai, tvLatin, tvToThai, tvSyllables };
+  // Cách viết Lào tương ứng, để đọc chữ Thái Việt bằng giọng Lào (gần đúng).
+  // Chữ thấp ứng với phụ âm cao/trung của Lào, chữ cao ứng với phụ âm thấp; dấu 1 → ◌່, dấu 2 → ◌້.
+  const TV_LO = [
+    ["ກ", "ຄ"], ["ຂ", "ຄ"], ["ຂ", "ຄ"], ["ກ", "ຄ"], ["ຫງ", "ງ"], ["ຈ", "ຊ"], ["ສ", "ຊ"], ["ສ", "ຊ"], ["ຫຍ", "ຍ"],
+    ["ດ", "ດ"], ["ຕ", "ທ"], ["ຖ", "ທ"], ["ໜ", "ນ"], ["ບ", "ບ"], ["ປ", "ພ"], ["ຜ", "ພ"], ["ຝ", "ຟ"], ["ໝ", "ມ"],
+    ["ຢ", "ຍ"], ["ຫຼ", "ຣ"], ["ຫຼ", "ລ"], ["ຫວ", "ວ"], ["ຫ", "ຮ"], ["ອ", "ອ"],
+  ];
+  const LO_FIN = { k: "ກ", b: "ບ", "đ": "ດ", ng: "ງ", n: "ນ", m: "ມ", y: "ຍ", u: "ວ" };
+  function tvToLao(word, variant) {
+    return word.split(/\s+/).map((w) => tvSyllables(w, variant).map((x) => {
+      const C = TV_LO[x.c][x.hi ? 1 : 0], T = ["", "\u0EC8", "\u0EC9"][x.tone], F = LO_FIN[x.fin] || "";
+      const closed = !!F;
+      switch (x.v) {
+        case "ă": return closed ? C + "\u0EB1" + T + F : C + T + "ະ";
+        case "a:": case "": return C + T + "າ" + F;
+        case "i": return C + (closed ? "\u0EB4" : "\u0EB5") + T + F;
+        case "ư": return C + (closed ? "\u0EB6" : "\u0EB7") + T + F;
+        case "u": return C + (closed ? "\u0EB8" : "\u0EB9") + T + F;
+        case "e": return "ແ" + C + T + F;
+        case "ê": return "ເ" + C + T + F;
+        case "ô": return closed ? C + "\u0EBB" + T + F : "ໂ" + C + T;
+        case "o": return closed ? C + T + "ອ" + F : C + "\u0ECD" + T;
+        case "ơ": return "ເ" + C + "\u0EB5" + T + F;
+        case "iâ": return closed ? C + T + "ຽ" + F : "ເ" + C + T + "ຍ";
+        case "ưâ": return "ເ" + C + "\u0EB7" + T + "ອ" + F;
+        case "uâ": return closed ? C + T + "ວ" + F : C + "\u0EBB" + T + "ວ";
+        case "ăy": return "ໄ" + C + T + F;
+        case "âu": return "ໃ" + C + T + F;
+        case "ău": return "ເ" + C + "\u0EBB" + T + "າ";
+        case "ăn": return C + "\u0EB1" + T + "ນ";
+        case "ăm": return C + T + "ຳ";
+        default: return C + T + "າ" + F;
+      }
+    }).join("")).join(" ");
+  }
+
+  const api = { laoToThai, tvLatin, tvToThai, tvToLao, tvSyllables };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.Compare = api;
 
@@ -198,9 +234,11 @@
       const variant = el.closest("[data-target]") ? el.closest("[data-target]").dataset.target : "dam";
       const tv = el.textContent.trim();
       const th = tvToThai(tv, variant);
-      el.title = "bấm để nghe (đọc gần đúng: " + th + ")";
+      const loText = tvToLao(tv, variant);
+      el.title = "bấm để nghe, đọc gần đúng bằng giọng Lào (" + loText + ") hoặc giọng Thái (" + th + ")";
       el.insertAdjacentHTML("afterend", ' <i class="tl">' + tvLatin(tv, variant) + "</i>");
-      el.addEventListener("click", () => speakLang(tv, "blt", th));
+      // không có giọng Thái Đen: mượn giọng Lào (Edge có sẵn), không có nữa thì giọng Thái
+      el.addEventListener("click", () => speakLang(loText, "lo", th));
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorate); else decorate();
