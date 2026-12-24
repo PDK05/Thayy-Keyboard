@@ -57,15 +57,30 @@
       audio = new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q=" + encodeURIComponent(p));
       audio.playbackRate = rate;
       audio.onended = next;
+      const url = audio.src;
       audio.onerror = () => {
         stopAll();
-        alert("Không tải được giọng đọc Google (cần kết nối mạng, hoặc Google đang chặn tạm thời). Thử lại sau, hoặc dùng Chrome có sẵn giọng Google ไทย.");
+        showMsg(url);
       };
       const a = audio;
       // bị dừng giữa chừng (AbortError) không phải lỗi tải
       a.play().catch((err) => { if (err && err.name === "AbortError") return; if (a.onerror) a.onerror(); });
     };
     next();
+  }
+
+  // Báo lỗi giọng Google bằng một dòng nhỏ (không dùng alert vì nó chặn cả trang)
+  function showMsg(url) {
+    let box = document.getElementById("speak-msg");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "speak-msg";
+      box.setAttribute("role", "status");
+      document.body.append(box);
+    }
+    box.innerHTML = 'Không tải được giọng Google. Thường là Google tạm chặn vì nghi là máy: <a target="_blank" rel="noopener">mở link này</a>, xác nhận “không phải robot”, rồi bấm nghe lại. Cách khác: dùng Microsoft Edge, hoặc cài giọng Thái cho Windows (Cài đặt → Thời gian và ngôn ngữ → Giọng nói). <button type="button">✕</button>';
+    box.querySelector("a").href = url;
+    box.querySelector("button").onclick = () => box.remove();
   }
 
   function speak(btn) {
