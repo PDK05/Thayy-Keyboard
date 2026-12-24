@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Thăyy Keyboard</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao&family=Noto+Sans+Tai+Viet&display=swap">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
   <header class="site-header">
@@ -204,40 +204,114 @@ Type v= for ł</pre>
   <main class="app-container tab-panel ipa-page" id="panel-ipa" role="tabpanel" hidden>
     <section class="group">
       <div class="group-header">Phụ âm</div>
+      <p>Tên chữ đọc bằng phụ âm + nguyên âm <i>o:</i> (ออ) rồi một từ ví dụ để phân biệt các chữ cùng âm: กอ ไก่ <i>k̈o: k̈̀ăy</i>, ขอ ไข่ <i>kh̄o: kh̄̀ăy</i>. Bấm để nghe. Thanh của tiếng “o:” theo nhóm chữ: cao đọc lên (ขอ), trung và thấp đọc ngang (กอ, คอ).</p>
       <p>Nhóm cao ghi thêm ◌̄, nhóm trung ghi ◌̈, nhóm thấp không dấu. Âm cuối: /p̚ t̚ k̚/ là âm tắc không bật hơi. Bấm vào chữ Thái ở cột ví dụ để nghe, tốc độ <select class="speak-rate" title="Tốc độ đọc"><option value="0.6">0.6×</option><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select>.</p>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>ThăyyLă</th><th>Chữ Thái</th><th>Nhóm</th><th>IPA đầu</th><th>IPA cuối</th><th>Ví dụ (IPA)</th></tr></thead>
+          <thead><tr><th>ThăyyLă</th><th>Chữ Thái</th><th>Tên chữ (đọc kèm o)</th><th>Nhóm</th><th>IPA đầu</th><th>IPA cuối</th><th>Ví dụ (IPA)</th></tr></thead>
           <tbody>
-              <tr><td class="la">k̈</td><td class="th">ก</td><td>trung</td><td class="ipa">/k/</td><td class="ipa">/k̚/</td><td><span class="say" data-th="ไก่" title="bấm để nghe">ไก่</span> <i>k̈̀ăy</i> <span class="ipa">/kaj˨˩/</span></td></tr>
-              <tr><td class="la">kh̄</td><td class="th">ข ฃ</td><td>cao</td><td class="ipa">/kʰ/</td><td class="ipa">/k̚/</td><td><span class="say" data-th="ไข่" title="bấm để nghe">ไข่</span> <i>kh̄̀ăy</i> <span class="ipa">/kʰaj˨˩/</span></td></tr>
-              <tr><td class="la">kh</td><td class="th">ค ฅ ฆ</td><td>thấp</td><td class="ipa">/kʰ/</td><td class="ipa">/k̚/</td><td><span class="say" data-th="ควาย" title="bấm để nghe">ควาย</span> <i>khwa:y</i> <span class="ipa">/kʰwaːj˧/</span></td></tr>
-              <tr><td class="la">ng</td><td class="th">ง</td><td>thấp</td><td class="ipa">/ŋ/</td><td class="ipa">/ŋ/</td><td><span class="say" data-th="งู" title="bấm để nghe">งู</span> <i>ngu:</i> <span class="ipa">/ŋuː˧/</span></td></tr>
-              <tr><td class="la">j̈</td><td class="th">จ</td><td>trung</td><td class="ipa">/tɕ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="จาน" title="bấm để nghe">จาน</span> <i>j̈a:n</i> <span class="ipa">/tɕaːn˧/</span></td></tr>
-              <tr><td class="la">ch̄</td><td class="th">ฉ</td><td>cao</td><td class="ipa">/tɕʰ/</td><td class="ipa">–</td><td><span class="say" data-th="ฉิ่ง" title="bấm để nghe">ฉิ่ง</span> <i>ch̄̀ĭng</i> <span class="ipa">/tɕʰiŋ˨˩/</span></td></tr>
-              <tr><td class="la">ch</td><td class="th">ช ฌ</td><td>thấp</td><td class="ipa">/tɕʰ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="ช้าง" title="bấm để nghe">ช้าง</span> <i>cĥa:ng</i> <span class="ipa">/tɕʰaːŋ˦˥/</span></td></tr>
-              <tr><td class="la">s</td><td class="th">ซ</td><td>thấp</td><td class="ipa">/s/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="โซ่" title="bấm để nghe">โซ่</span> <i>s̀ô:</i> <span class="ipa">/soː˥˩/</span></td></tr>
-              <tr><td class="la">s̄</td><td class="th">ศ ษ ส</td><td>cao</td><td class="ipa">/s/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="เสือ" title="bấm để nghe">เสือ</span> <i>s̄ư:â</i> <span class="ipa">/sɯːa˩˩˦/</span></td></tr>
-              <tr><td class="la">yn</td><td class="th">ญ</td><td>thấp</td><td class="ipa">/j/</td><td class="ipa">/n/</td><td><span class="say" data-th="หญิง" title="bấm để nghe">หญิง</span> <i>h̄ynĭng</i> <span class="ipa">/jiŋ˩˩˦/</span></td></tr>
-              <tr><td class="la">đ̈</td><td class="th">ฎ ด</td><td>trung</td><td class="ipa">/d/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="เด็ก" title="bấm để nghe">เด็ก</span> <i>đ̈ê̆k̈</i> <span class="ipa">/dek˨˩/</span></td></tr>
-              <tr><td class="la">ẗ</td><td class="th">ฏ ต</td><td>trung</td><td class="ipa">/t/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="เต่า" title="bấm để nghe">เต่า</span> <i>ẗ̀ău</i> <span class="ipa">/taw˨˩/</span></td></tr>
-              <tr><td class="la">th̄</td><td class="th">ฐ ถ</td><td>cao</td><td class="ipa">/tʰ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="ถุง" title="bấm để nghe">ถุง</span> <i>th̄ŭng</i> <span class="ipa">/tʰuŋ˩˩˦/</span></td></tr>
-              <tr><td class="la">th</td><td class="th">ฑ ฒ ท ธ</td><td>thấp</td><td class="ipa">/tʰ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="ธง" title="bấm để nghe">ธง</span> <i>thxng</i> <span class="ipa">/tʰoŋ˧/</span></td></tr>
-              <tr><td class="la">n</td><td class="th">ณ น</td><td>thấp</td><td class="ipa">/n/</td><td class="ipa">/n/</td><td><span class="say" data-th="หนู" title="bấm để nghe">หนู</span> <i>h̄nu:</i> <span class="ipa">/nuː˩˩˦/</span></td></tr>
-              <tr><td class="la">b̈</td><td class="th">บ</td><td>trung</td><td class="ipa">/b/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="ใบไม้" title="bấm để nghe">ใบไม้</span> <i>b̈ăy-m̂ăy</i> <span class="ipa">/baj˧.maːj˦˥/</span></td></tr>
-              <tr><td class="la">p̈</td><td class="th">ป</td><td>trung</td><td class="ipa">/p/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="ปลา" title="bấm để nghe">ปลา</span> <i>p̈la:</i> <span class="ipa">/plaː˧/</span></td></tr>
-              <tr><td class="la">ph̄</td><td class="th">ผ</td><td>cao</td><td class="ipa">/pʰ/</td><td class="ipa">–</td><td><span class="say" data-th="ผึ้ง" title="bấm để nghe">ผึ้ง</span> <i>ph̄̂ư̆ng</i> <span class="ipa">/pʰɯŋ˥˩/</span></td></tr>
-              <tr><td class="la">f̄</td><td class="th">ฝ</td><td>cao</td><td class="ipa">/f/</td><td class="ipa">–</td><td><span class="say" data-th="ฝา" title="bấm để nghe">ฝา</span> <i>f̄a:</i> <span class="ipa">/faː˩˩˦/</span></td></tr>
-              <tr><td class="la">ph</td><td class="th">พ ภ</td><td>thấp</td><td class="ipa">/pʰ/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="พาน" title="bấm để nghe">พาน</span> <i>pha:n</i> <span class="ipa">/pʰaːn˧/</span></td></tr>
-              <tr><td class="la">f</td><td class="th">ฟ</td><td>thấp</td><td class="ipa">/f/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="ฟัน" title="bấm để nghe">ฟัน</span> <i>făn</i> <span class="ipa">/fan˧/</span></td></tr>
-              <tr><td class="la">m</td><td class="th">ม</td><td>thấp</td><td class="ipa">/m/</td><td class="ipa">/m/</td><td><span class="say" data-th="ม้า" title="bấm để nghe">ม้า</span> <i>m̂a:</i> <span class="ipa">/maː˦˥/</span></td></tr>
-              <tr><td class="la">y</td><td class="th">ย</td><td>thấp</td><td class="ipa">/j/</td><td class="ipa">/j/</td><td><span class="say" data-th="ยักษ์" title="bấm để nghe">ยักษ์</span> <i>yăk̈ṣ̄</i> <span class="ipa">/jak˦˥/</span></td></tr>
-              <tr><td class="la">r</td><td class="th">ร</td><td>thấp</td><td class="ipa">/r/</td><td class="ipa">/n/</td><td><span class="say" data-th="เรือ" title="bấm để nghe">เรือ</span> <i>rư:â</i> <span class="ipa">/rɯːa˧/</span></td></tr>
-              <tr><td class="la">l</td><td class="th">ล ฬ</td><td>thấp</td><td class="ipa">/l/</td><td class="ipa">/n/</td><td><span class="say" data-th="ลิง" title="bấm để nghe">ลิง</span> <i>lĭng</i> <span class="ipa">/liŋ˧/</span></td></tr>
-              <tr><td class="la">w</td><td class="th">ว</td><td>thấp</td><td class="ipa">/w/</td><td class="ipa">/w/ (ghi u)</td><td><span class="say" data-th="แหวน" title="bấm để nghe">แหวน</span> <i>h̄we:n</i> <span class="ipa">/wɛːn˩˩˦/</span></td></tr>
-              <tr><td class="la">h̄</td><td class="th">ห</td><td>cao</td><td class="ipa">/h/</td><td class="ipa">–</td><td><span class="say" data-th="หีบ" title="bấm để nghe">หีบ</span> <i>h̄i:b̈</i> <span class="ipa">/hiːp˨˩/</span></td></tr>
-              <tr><td class="la">ö</td><td class="th">อ</td><td>trung</td><td class="ipa">/ʔ/</td><td class="ipa">–</td><td><span class="say" data-th="อ่าง" title="bấm để nghe">อ่าง</span> <i>ö̀a:ng</i> <span class="ipa">/ʔaːŋ˨˩/</span></td></tr>
-              <tr><td class="la">h</td><td class="th">ฮ</td><td>thấp</td><td class="ipa">/h/</td><td class="ipa">–</td><td><span class="say" data-th="นกฮูก" title="bấm để nghe">นกฮูก</span> <i>nxk̈-hu:k̈</i> <span class="ipa">/nok˦˥.huːk˥˩/</span></td></tr>
+              <tr><td class="la">k̈</td><td class="th">ก</td><td class="th"><span class="say" data-th="กอ ไก่" title="bấm để nghe">กอ ไก่</span> <i>k̈o: k̈̀ăy</i></td><td>trung</td><td class="ipa">/k/</td><td class="ipa">/k̚/</td><td><span class="say" data-th="ไก่" title="bấm để nghe">ไก่</span> <i>k̈̀ăy</i> <span class="ipa">/kaj˨˩/</span></td></tr>
+              <tr><td class="la">kh̄</td><td class="th">ข ฃ</td><td class="th"><span class="say" data-th="ขอ ไข่" title="bấm để nghe">ขอ ไข่</span> <i>kh̄o: kh̄̀ăy</i><br><span class="say" data-th="ฃอ ขวด" title="bấm để nghe">ฃอ ขวด</span> <i>kh̄o: kh̄wxđ̈</i></td><td>cao</td><td class="ipa">/kʰ/</td><td class="ipa">/k̚/</td><td><span class="say" data-th="ไข่" title="bấm để nghe">ไข่</span> <i>kh̄̀ăy</i> <span class="ipa">/kʰaj˨˩/</span></td></tr>
+              <tr><td class="la">kh</td><td class="th">ค ฅ ฆ</td><td class="th"><span class="say" data-th="คอ ควาย" title="bấm để nghe">คอ ควาย</span> <i>kho: khwa:y</i><br><span class="say" data-th="ฅอ คน" title="bấm để nghe">ฅอ คน</span> <i>kho: khxn</i><br><span class="say" data-th="ฆอ ระฆัง" title="bấm để nghe">ฆอ ระฆัง</span> <i>kho: ră-khăng</i></td><td>thấp</td><td class="ipa">/kʰ/</td><td class="ipa">/k̚/</td><td><span class="say" data-th="ควาย" title="bấm để nghe">ควาย</span> <i>khwa:y</i> <span class="ipa">/kʰwaːj˧/</span></td></tr>
+              <tr><td class="la">ng</td><td class="th">ง</td><td class="th"><span class="say" data-th="งอ งู" title="bấm để nghe">งอ งู</span> <i>ngo: ngu:</i></td><td>thấp</td><td class="ipa">/ŋ/</td><td class="ipa">/ŋ/</td><td><span class="say" data-th="งู" title="bấm để nghe">งู</span> <i>ngu:</i> <span class="ipa">/ŋuː˧/</span></td></tr>
+              <tr><td class="la">j̈</td><td class="th">จ</td><td class="th"><span class="say" data-th="จอ จาน" title="bấm để nghe">จอ จาน</span> <i>j̈o: j̈a:n</i></td><td>trung</td><td class="ipa">/tɕ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="จาน" title="bấm để nghe">จาน</span> <i>j̈a:n</i> <span class="ipa">/tɕaːn˧/</span></td></tr>
+              <tr><td class="la">ch̄</td><td class="th">ฉ</td><td class="th"><span class="say" data-th="ฉอ ฉิ่ง" title="bấm để nghe">ฉอ ฉิ่ง</span> <i>ch̄o: ch̄̀ĭng</i></td><td>cao</td><td class="ipa">/tɕʰ/</td><td class="ipa">–</td><td><span class="say" data-th="ฉิ่ง" title="bấm để nghe">ฉิ่ง</span> <i>ch̄̀ĭng</i> <span class="ipa">/tɕʰiŋ˨˩/</span></td></tr>
+              <tr><td class="la">ch</td><td class="th">ช ฌ</td><td class="th"><span class="say" data-th="ชอ ช้าง" title="bấm để nghe">ชอ ช้าง</span> <i>cho: cĥa:ng</i><br><span class="say" data-th="ฌอ เฌอ" title="bấm để nghe">ฌอ เฌอ</span> <i>cho: chơ:</i></td><td>thấp</td><td class="ipa">/tɕʰ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="ช้าง" title="bấm để nghe">ช้าง</span> <i>cĥa:ng</i> <span class="ipa">/tɕʰaːŋ˦˥/</span></td></tr>
+              <tr><td class="la">s</td><td class="th">ซ</td><td class="th"><span class="say" data-th="ซอ โซ่" title="bấm để nghe">ซอ โซ่</span> <i>so: s̀ô:</i></td><td>thấp</td><td class="ipa">/s/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="โซ่" title="bấm để nghe">โซ่</span> <i>s̀ô:</i> <span class="ipa">/soː˥˩/</span></td></tr>
+              <tr><td class="la">s̄</td><td class="th">ศ ษ ส</td><td class="th"><span class="say" data-th="ศอ ศาลา" title="bấm để nghe">ศอ ศาลา</span> <i>s̄o: s̄a:-la:</i><br><span class="say" data-th="ษอ ฤๅษี" title="bấm để nghe">ษอ ฤๅษี</span> <i>s̄o: rư:-s̄i:</i><br><span class="say" data-th="สอ เสือ" title="bấm để nghe">สอ เสือ</span> <i>s̄o: s̄ư:â</i></td><td>cao</td><td class="ipa">/s/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="เสือ" title="bấm để nghe">เสือ</span> <i>s̄ư:â</i> <span class="ipa">/sɯːa˩˩˦/</span></td></tr>
+              <tr><td class="la">yn</td><td class="th">ญ</td><td class="th"><span class="say" data-th="ญอ หญิง" title="bấm để nghe">ญอ หญิง</span> <i>yno: h̄ynĭng</i></td><td>thấp</td><td class="ipa">/j/</td><td class="ipa">/n/</td><td><span class="say" data-th="หญิง" title="bấm để nghe">หญิง</span> <i>h̄ynĭng</i> <span class="ipa">/jiŋ˩˩˦/</span></td></tr>
+              <tr><td class="la">đ̈</td><td class="th">ฎ ด</td><td class="th"><span class="say" data-th="ฎอ ชฎา" title="bấm để nghe">ฎอ ชฎา</span> <i>đ̈o: chx-đ̈a:</i><br><span class="say" data-th="ดอ เด็ก" title="bấm để nghe">ดอ เด็ก</span> <i>đ̈o: đ̈ê̆k̈</i></td><td>trung</td><td class="ipa">/d/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="เด็ก" title="bấm để nghe">เด็ก</span> <i>đ̈ê̆k̈</i> <span class="ipa">/dek˨˩/</span></td></tr>
+              <tr><td class="la">ẗ</td><td class="th">ฏ ต</td><td class="th"><span class="say" data-th="ฏอ ปฏัก" title="bấm để nghe">ฏอ ปฏัก</span> <i>ẗo: p̈x-ẗăk̈</i><br><span class="say" data-th="ตอ เต่า" title="bấm để nghe">ตอ เต่า</span> <i>ẗo: ẗ̀ău</i></td><td>trung</td><td class="ipa">/t/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="เต่า" title="bấm để nghe">เต่า</span> <i>ẗ̀ău</i> <span class="ipa">/taw˨˩/</span></td></tr>
+              <tr><td class="la">th̄</td><td class="th">ฐ ถ</td><td class="th"><span class="say" data-th="ฐอ ฐาน" title="bấm để nghe">ฐอ ฐาน</span> <i>th̄o: th̄a:n</i><br><span class="say" data-th="ถอ ถุง" title="bấm để nghe">ถอ ถุง</span> <i>th̄o: th̄ŭng</i></td><td>cao</td><td class="ipa">/tʰ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="ถุง" title="bấm để nghe">ถุง</span> <i>th̄ŭng</i> <span class="ipa">/tʰuŋ˩˩˦/</span></td></tr>
+              <tr><td class="la">th</td><td class="th">ฑ ฒ ท ธ</td><td class="th"><span class="say" data-th="ฑอ มณโฑ" title="bấm để nghe">ฑอ มณโฑ</span> <i>tho: mxn-thô:</i><br><span class="say" data-th="ฒอ ผู้เฒ่า" title="bấm để nghe">ฒอ ผู้เฒ่า</span> <i>tho: ph̄̂u: th̀ău</i><br><span class="say" data-th="ทอ ทหาร" title="bấm để nghe">ทอ ทหาร</span> <i>tho: thx-h̄a:r</i><br><span class="say" data-th="ธอ ธง" title="bấm để nghe">ธอ ธง</span> <i>tho: thxng</i></td><td>thấp</td><td class="ipa">/tʰ/</td><td class="ipa">/t̚/</td><td><span class="say" data-th="ธง" title="bấm để nghe">ธง</span> <i>thxng</i> <span class="ipa">/tʰoŋ˧/</span></td></tr>
+              <tr><td class="la">n</td><td class="th">ณ น</td><td class="th"><span class="say" data-th="ณอ เณร" title="bấm để nghe">ณอ เณร</span> <i>no: nê:r</i><br><span class="say" data-th="นอ หนู" title="bấm để nghe">นอ หนู</span> <i>no: h̄nu:</i></td><td>thấp</td><td class="ipa">/n/</td><td class="ipa">/n/</td><td><span class="say" data-th="หนู" title="bấm để nghe">หนู</span> <i>h̄nu:</i> <span class="ipa">/nuː˩˩˦/</span></td></tr>
+              <tr><td class="la">b̈</td><td class="th">บ</td><td class="th"><span class="say" data-th="บอ ใบไม้" title="bấm để nghe">บอ ใบไม้</span> <i>b̈o: b̈ăy-m̂ăy</i></td><td>trung</td><td class="ipa">/b/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="ใบไม้" title="bấm để nghe">ใบไม้</span> <i>b̈ăy-m̂ăy</i> <span class="ipa">/baj˧.maːj˦˥/</span></td></tr>
+              <tr><td class="la">p̈</td><td class="th">ป</td><td class="th"><span class="say" data-th="ปอ ปลา" title="bấm để nghe">ปอ ปลา</span> <i>p̈o: p̈la:</i></td><td>trung</td><td class="ipa">/p/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="ปลา" title="bấm để nghe">ปลา</span> <i>p̈la:</i> <span class="ipa">/plaː˧/</span></td></tr>
+              <tr><td class="la">ph̄</td><td class="th">ผ</td><td class="th"><span class="say" data-th="ผอ ผึ้ง" title="bấm để nghe">ผอ ผึ้ง</span> <i>ph̄o: ph̄̂ư̆ng</i></td><td>cao</td><td class="ipa">/pʰ/</td><td class="ipa">–</td><td><span class="say" data-th="ผึ้ง" title="bấm để nghe">ผึ้ง</span> <i>ph̄̂ư̆ng</i> <span class="ipa">/pʰɯŋ˥˩/</span></td></tr>
+              <tr><td class="la">f̄</td><td class="th">ฝ</td><td class="th"><span class="say" data-th="ฝอ ฝา" title="bấm để nghe">ฝอ ฝา</span> <i>f̄o: f̄a:</i></td><td>cao</td><td class="ipa">/f/</td><td class="ipa">–</td><td><span class="say" data-th="ฝา" title="bấm để nghe">ฝา</span> <i>f̄a:</i> <span class="ipa">/faː˩˩˦/</span></td></tr>
+              <tr><td class="la">ph</td><td class="th">พ ภ</td><td class="th"><span class="say" data-th="พอ พาน" title="bấm để nghe">พอ พาน</span> <i>pho: pha:n</i><br><span class="say" data-th="ภอ สำเภา" title="bấm để nghe">ภอ สำเภา</span> <i>pho: s̄ăm-phău</i></td><td>thấp</td><td class="ipa">/pʰ/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="พาน" title="bấm để nghe">พาน</span> <i>pha:n</i> <span class="ipa">/pʰaːn˧/</span></td></tr>
+              <tr><td class="la">f</td><td class="th">ฟ</td><td class="th"><span class="say" data-th="ฟอ ฟัน" title="bấm để nghe">ฟอ ฟัน</span> <i>fo: făn</i></td><td>thấp</td><td class="ipa">/f/</td><td class="ipa">/p̚/</td><td><span class="say" data-th="ฟัน" title="bấm để nghe">ฟัน</span> <i>făn</i> <span class="ipa">/fan˧/</span></td></tr>
+              <tr><td class="la">m</td><td class="th">ม</td><td class="th"><span class="say" data-th="มอ ม้า" title="bấm để nghe">มอ ม้า</span> <i>mo: m̂a:</i></td><td>thấp</td><td class="ipa">/m/</td><td class="ipa">/m/</td><td><span class="say" data-th="ม้า" title="bấm để nghe">ม้า</span> <i>m̂a:</i> <span class="ipa">/maː˦˥/</span></td></tr>
+              <tr><td class="la">y</td><td class="th">ย</td><td class="th"><span class="say" data-th="ยอ ยักษ์" title="bấm để nghe">ยอ ยักษ์</span> <i>yo: yăk̈ṣ̄</i></td><td>thấp</td><td class="ipa">/j/</td><td class="ipa">/j/</td><td><span class="say" data-th="ยักษ์" title="bấm để nghe">ยักษ์</span> <i>yăk̈ṣ̄</i> <span class="ipa">/jak˦˥/</span></td></tr>
+              <tr><td class="la">r</td><td class="th">ร</td><td class="th"><span class="say" data-th="รอ เรือ" title="bấm để nghe">รอ เรือ</span> <i>ro: rư:â</i></td><td>thấp</td><td class="ipa">/r/</td><td class="ipa">/n/</td><td><span class="say" data-th="เรือ" title="bấm để nghe">เรือ</span> <i>rư:â</i> <span class="ipa">/rɯːa˧/</span></td></tr>
+              <tr><td class="la">l</td><td class="th">ล ฬ</td><td class="th"><span class="say" data-th="ลอ ลิง" title="bấm để nghe">ลอ ลิง</span> <i>lo: lĭng</i><br><span class="say" data-th="ฬอ จุฬา" title="bấm để nghe">ฬอ จุฬา</span> <i>lo: j̈ŭ-la:</i></td><td>thấp</td><td class="ipa">/l/</td><td class="ipa">/n/</td><td><span class="say" data-th="ลิง" title="bấm để nghe">ลิง</span> <i>lĭng</i> <span class="ipa">/liŋ˧/</span></td></tr>
+              <tr><td class="la">w</td><td class="th">ว</td><td class="th"><span class="say" data-th="วอ แหวน" title="bấm để nghe">วอ แหวน</span> <i>wo: h̄we:n</i></td><td>thấp</td><td class="ipa">/w/</td><td class="ipa">/w/ (ghi u)</td><td><span class="say" data-th="แหวน" title="bấm để nghe">แหวน</span> <i>h̄we:n</i> <span class="ipa">/wɛːn˩˩˦/</span></td></tr>
+              <tr><td class="la">h̄</td><td class="th">ห</td><td class="th"><span class="say" data-th="หอ หีบ" title="bấm để nghe">หอ หีบ</span> <i>h̄o: h̄i:b̈</i></td><td>cao</td><td class="ipa">/h/</td><td class="ipa">–</td><td><span class="say" data-th="หีบ" title="bấm để nghe">หีบ</span> <i>h̄i:b̈</i> <span class="ipa">/hiːp˨˩/</span></td></tr>
+              <tr><td class="la">ö</td><td class="th">อ</td><td class="th"><span class="say" data-th="ออ อ่าง" title="bấm để nghe">ออ อ่าง</span> <i>öo: ö̀a:ng</i></td><td>trung</td><td class="ipa">/ʔ/</td><td class="ipa">–</td><td><span class="say" data-th="อ่าง" title="bấm để nghe">อ่าง</span> <i>ö̀a:ng</i> <span class="ipa">/ʔaːŋ˨˩/</span></td></tr>
+              <tr><td class="la">h</td><td class="th">ฮ</td><td class="th"><span class="say" data-th="ฮอ นกฮูก" title="bấm để nghe">ฮอ นกฮูก</span> <i>ho: nxk̈ hu:k̈</i></td><td>thấp</td><td class="ipa">/h/</td><td class="ipa">–</td><td><span class="say" data-th="นกฮูก" title="bấm để nghe">นกฮูก</span> <i>nxk̈-hu:k̈</i> <span class="ipa">/nok˦˥.huːk˥˩/</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-header">Chữ câm (ไม้ทัณฑฆาต ◌์) và ◌̆ trên phụ âm</div>
+      <p>Chữ có ◌์ không đọc; ThăyyLă ghi chấm dưới (◌̣) trên chữ đó, chữ đôi thì chấm cả hai chữ. Chữ câm có thể đứng cuối âm tiết, hoặc đứng giữa vần và phụ âm cuối (การ์ด, ฟิล์ม). ◌̆ đặt trên phụ âm (ไม้ไต่คู้ ◌็ không đi kèm nguyên âm) chỉ gặp trong ก็ <i>k̈̆</i> “cũng”; bảng gõ cho phép trên mọi phụ âm.</p>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>ThăyyLă</th><th>Chữ Thái</th><th>Ví dụ</th><th>ThăyyLă</th><th>IPA</th><th>Nghĩa</th></tr></thead>
+          <tbody>
+              <tr><td class="la">ḳḥ̄</td><td class="th">ข์</td><td><span class="say" data-th="ทุกข์" title="bấm để nghe">ทุกข์</span></td><td class="la">thŭk̈ḳḥ̄</td><td class="ipa">/tʰúk/</td><td>khổ</td></tr>
+              <tr><td class="la">ḳḥ</td><td class="th">ค์</td><td><span class="say" data-th="องค์" title="bấm để nghe">องค์</span></td><td class="la">öxngḳḥ</td><td class="ipa">/ʔoŋ/</td><td>vị (Phật, vua)</td></tr>
+              <tr><td class="la">ḳḥ</td><td class="th">ค์</td><td><span class="say" data-th="ไลค์" title="bấm để nghe">ไลค์</span></td><td class="la">lăyḳḥ</td><td class="ipa">/láj/</td><td>like</td></tr>
+              <tr><td class="la">ṭḥ</td><td class="th">ธ์</td><td><span class="say" data-th="สัมพันธ์" title="bấm để nghe">สัมพันธ์</span></td><td class="la">s̄ăm-phănṭḥ</td><td class="ipa">/sǎm.pʰan/</td><td>quan hệ</td></tr>
+              <tr><td class="la">ṭḥṛ</td><td class="th">ทร์</td><td><span class="say" data-th="จันทร์" title="bấm để nghe">จันทร์</span></td><td class="la">j̈ănṭḥṛ</td><td class="ipa">/tɕan/</td><td>mặt trăng</td></tr>
+              <tr><td class="la">ṭ̈</td><td class="th">ต์</td><td><span class="say" data-th="รถยนต์" title="bấm để nghe">รถยนต์</span></td><td class="la">rxth̄-yxnṭ̈</td><td class="ipa">/rót.jon/</td><td>ô tô</td></tr>
+              <tr><td class="la">ṭ̈ṛ</td><td class="th">ตร์</td><td><span class="say" data-th="ศาสตร์" title="bấm để nghe">ศาสตร์</span></td><td class="la">s̄a:s̄ṭ̈ṛ</td><td class="ipa">/sàːt/</td><td>môn học</td></tr>
+              <tr><td class="la">ṛ</td><td class="th">ร์</td><td><span class="say" data-th="เบอร์" title="bấm để nghe">เบอร์</span></td><td class="la">b̈ơ:ṛ</td><td class="ipa">/bɤː/</td><td>số (điện thoại)</td></tr>
+              <tr><td class="la">ṛ</td><td class="th">ร์ + cuối</td><td><span class="say" data-th="การ์ด" title="bấm để nghe">การ์ด</span></td><td class="la">k̈a:ṛđ̈</td><td class="ipa">/káːt/</td><td>thẻ</td></tr>
+              <tr><td class="la">ḷ</td><td class="th">ล์ + cuối</td><td><span class="say" data-th="ฟิล์ม" title="bấm để nghe">ฟิล์ม</span></td><td class="la">fĭḷm</td><td class="ipa">/fim/</td><td>phim</td></tr>
+              <tr><td class="la">ẉ</td><td class="th">ว์</td><td><span class="say" data-th="สัตว์" title="bấm để nghe">สัตว์</span></td><td class="la">s̄ăẗẉ</td><td class="ipa">/sàt/</td><td>con vật</td></tr>
+              <tr><td class="la">ỵ</td><td class="th">ย์</td><td><span class="say" data-th="อาทิตย์" title="bấm để nghe">อาทิตย์</span></td><td class="la">öa:-thĭẗỵ</td><td class="ipa">/ʔaː.tʰít/</td><td>mặt trời, tuần</td></tr>
+              <tr><td class="la">ṇ</td><td class="th">น์</td><td><span class="say" data-th="ประโยชน์" title="bấm để nghe">ประโยชน์</span></td><td class="la">p̈ră-yô:chṇ</td><td class="ipa">/pra.jòːt/</td><td>lợi ích</td></tr>
+              <tr><td class="la">ṣ̄</td><td class="th">ษ์</td><td><span class="say" data-th="ยักษ์" title="bấm để nghe">ยักษ์</span></td><td class="la">yăk̈ṣ̄</td><td class="ipa">/ják/</td><td>khổng lồ</td></tr>
+              <tr><td class="la">ṣ̄</td><td class="th">ส์</td><td><span class="say" data-th="เมาส์" title="bấm để nghe">เมาส์</span></td><td class="la">măuṣ̄</td><td class="ipa">/máw/</td><td>chuột máy tính</td></tr>
+              <tr><td class="la">ṣ</td><td class="th">ซ์</td><td><span class="say" data-th="แฟกซ์" title="bấm để nghe">แฟกซ์</span></td><td class="la">fe:k̈ṣ</td><td class="ipa">/fɛ̀k/</td><td>fax</td></tr>
+              <tr><td class="la">f̣</td><td class="th">ฟ์</td><td><span class="say" data-th="ไลฟ์" title="bấm để nghe">ไลฟ์</span></td><td class="la">lăyf̣</td><td class="ipa">/láj/</td><td>live</td></tr>
+              <tr><td class="la">p̣̈</td><td class="th">ป์</td><td><span class="say" data-th="ศิลป์" title="bấm để nghe">ศิลป์</span></td><td class="la">s̄ĭlp̣̈</td><td class="ipa">/sǐn/</td><td>nghệ thuật</td></tr>
+              <tr><td class="la">ỵ</td><td class="th">พย์ (พ đọc, ย câm)</td><td><span class="say" data-th="ทรัพย์" title="bấm để nghe">ทรัพย์</span></td><td class="la">thrăphỵ</td><td class="ipa">/sáp/</td><td>của cải</td></tr>
+              <tr><td class="la">k̈̆</td><td class="th">ก็</td><td><span class="say" data-th="ก็" title="bấm để nghe">ก็</span></td><td class="la">k̈̆</td><td class="ipa">/kɔ̂ʔ/</td><td>cũng</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-header">Bảng gõ đầy đủ: phụ âm × dấu</div>
+      <p>Mọi tổ hợp gõ theo bảng gõ tắt Gboard: phím gõ, chữ ThăyyLă và chữ Thái. Phụ âm cao và thấp không nhận ◌́ ◌̉ (ไม้ตรี, ไม้จัตวา chỉ đi với phụ âm trung). Gõ chữ đôi rồi <kbd>j</kbd> thì cả hai chữ có chấm dưới (khcj → ḳḥ̄ = ข์, ngj → ṇg̣ = ง์, ynj → ỵṇ = ญ์).</p>
+      <div class="table-wrap">
+        <table class="ipa-table typing-table">
+          <thead><tr><th>Phụ âm</th><th>Nhóm</th><th>không dấu</th><th>f ◌̀ ่</th><th>t ◌̂ ้</th><th>s ◌́ ๊</th><th>r ◌̉ ๋</th><th>w ◌̆ ็</th><th>j câm ์</th></tr></thead>
+          <tbody>
+              <tr><td class="la">kh</td><td>thấp</td><td><kbd>kh</kbd> <span class="la">kh</span> <span class="th">ค</span></td><td><kbd>khf</kbd> <span class="la">kh̀</span> <span class="th">ค่</span></td><td><kbd>kht</kbd> <span class="la">kĥ</span> <span class="th">ค้</span></td><td>–</td><td>–</td><td><kbd>khw</kbd> <span class="la">kh̆</span> <span class="th">ค็</span></td><td><kbd>khj</kbd> <span class="la">ḳḥ</span> <span class="th">ค์</span></td></tr>
+              <tr><td class="la">kh̄</td><td>cao</td><td><kbd>khc</kbd> <span class="la">kh̄</span> <span class="th">ข</span></td><td><kbd>khcf</kbd> <span class="la">kh̄̀</span> <span class="th">ข่</span></td><td><kbd>khct</kbd> <span class="la">kh̄̂</span> <span class="th">ข้</span></td><td>–</td><td>–</td><td><kbd>khcw</kbd> <span class="la">kh̄̆</span> <span class="th">ข็</span></td><td><kbd>khcj</kbd> <span class="la">ḳḥ̄</span> <span class="th">ข์</span></td></tr>
+              <tr><td class="la">ch</td><td>thấp</td><td><kbd>ch</kbd> <span class="la">ch</span> <span class="th">ช</span></td><td><kbd>chf</kbd> <span class="la">ch̀</span> <span class="th">ช่</span></td><td><kbd>cht</kbd> <span class="la">cĥ</span> <span class="th">ช้</span></td><td>–</td><td>–</td><td><kbd>chw</kbd> <span class="la">ch̆</span> <span class="th">ช็</span></td><td><kbd>chj</kbd> <span class="la">c̣ḥ</span> <span class="th">ช์</span></td></tr>
+              <tr><td class="la">ch̄</td><td>cao</td><td><kbd>chc</kbd> <span class="la">ch̄</span> <span class="th">ฉ</span></td><td><kbd>chcf</kbd> <span class="la">ch̄̀</span> <span class="th">ฉ่</span></td><td><kbd>chct</kbd> <span class="la">ch̄̂</span> <span class="th">ฉ้</span></td><td>–</td><td>–</td><td><kbd>chcw</kbd> <span class="la">ch̄̆</span> <span class="th">ฉ็</span></td><td><kbd>chcj</kbd> <span class="la">c̣ḥ̄</span> <span class="th">ฉ์</span></td></tr>
+              <tr><td class="la">th</td><td>thấp</td><td><kbd>th</kbd> <span class="la">th</span> <span class="th">ท</span></td><td><kbd>thf</kbd> <span class="la">th̀</span> <span class="th">ท่</span></td><td><kbd>tht</kbd> <span class="la">tĥ</span> <span class="th">ท้</span></td><td>–</td><td>–</td><td><kbd>thw</kbd> <span class="la">th̆</span> <span class="th">ท็</span></td><td><kbd>thj</kbd> <span class="la">ṭḥ</span> <span class="th">ท์</span></td></tr>
+              <tr><td class="la">th̄</td><td>cao</td><td><kbd>thc</kbd> <span class="la">th̄</span> <span class="th">ถ</span></td><td><kbd>thcf</kbd> <span class="la">th̄̀</span> <span class="th">ถ่</span></td><td><kbd>thct</kbd> <span class="la">th̄̂</span> <span class="th">ถ้</span></td><td>–</td><td>–</td><td><kbd>thcw</kbd> <span class="la">th̄̆</span> <span class="th">ถ็</span></td><td><kbd>thcj</kbd> <span class="la">ṭḥ̄</span> <span class="th">ถ์</span></td></tr>
+              <tr><td class="la">ph</td><td>thấp</td><td><kbd>ph</kbd> <span class="la">ph</span> <span class="th">พ</span></td><td><kbd>phf</kbd> <span class="la">ph̀</span> <span class="th">พ่</span></td><td><kbd>pht</kbd> <span class="la">pĥ</span> <span class="th">พ้</span></td><td>–</td><td>–</td><td><kbd>phw</kbd> <span class="la">ph̆</span> <span class="th">พ็</span></td><td><kbd>phj</kbd> <span class="la">p̣ḥ</span> <span class="th">พ์</span></td></tr>
+              <tr><td class="la">ph̄</td><td>cao</td><td><kbd>phc</kbd> <span class="la">ph̄</span> <span class="th">ผ</span></td><td><kbd>phcf</kbd> <span class="la">ph̄̀</span> <span class="th">ผ่</span></td><td><kbd>phct</kbd> <span class="la">ph̄̂</span> <span class="th">ผ้</span></td><td>–</td><td>–</td><td><kbd>phcw</kbd> <span class="la">ph̄̆</span> <span class="th">ผ็</span></td><td><kbd>phcj</kbd> <span class="la">p̣ḥ̄</span> <span class="th">ผ์</span></td></tr>
+              <tr><td class="la">f</td><td>thấp</td><td><kbd>f</kbd> <span class="la">f</span> <span class="th">ฟ</span></td><td><kbd>ff</kbd> <span class="la">f̀</span> <span class="th">ฟ่</span></td><td><kbd>ft</kbd> <span class="la">f̂</span> <span class="th">ฟ้</span></td><td>–</td><td>–</td><td><kbd>fw</kbd> <span class="la">f̆</span> <span class="th">ฟ็</span></td><td><kbd>fj</kbd> <span class="la">f̣</span> <span class="th">ฟ์</span></td></tr>
+              <tr><td class="la">f̄</td><td>cao</td><td><kbd>fc</kbd> <span class="la">f̄</span> <span class="th">ฝ</span></td><td><kbd>fcf</kbd> <span class="la">f̄̀</span> <span class="th">ฝ่</span></td><td><kbd>fct</kbd> <span class="la">f̄̂</span> <span class="th">ฝ้</span></td><td>–</td><td>–</td><td><kbd>fcw</kbd> <span class="la">f̄̆</span> <span class="th">ฝ็</span></td><td><kbd>fcj</kbd> <span class="la">f̣̄</span> <span class="th">ฝ์</span></td></tr>
+              <tr><td class="la">s</td><td>thấp</td><td><kbd>s</kbd> <span class="la">s</span> <span class="th">ซ</span></td><td><kbd>sf</kbd> <span class="la">s̀</span> <span class="th">ซ่</span></td><td><kbd>st</kbd> <span class="la">ŝ</span> <span class="th">ซ้</span></td><td>–</td><td>–</td><td><kbd>sw</kbd> <span class="la">s̆</span> <span class="th">ซ็</span></td><td><kbd>sj</kbd> <span class="la">ṣ</span> <span class="th">ซ์</span></td></tr>
+              <tr><td class="la">s̄</td><td>cao</td><td><kbd>sc</kbd> <span class="la">s̄</span> <span class="th">ส</span></td><td><kbd>scf</kbd> <span class="la">s̄̀</span> <span class="th">ส่</span></td><td><kbd>sct</kbd> <span class="la">s̄̂</span> <span class="th">ส้</span></td><td>–</td><td>–</td><td><kbd>scw</kbd> <span class="la">s̄̆</span> <span class="th">ส็</span></td><td><kbd>scj</kbd> <span class="la">ṣ̄</span> <span class="th">ส์</span></td></tr>
+              <tr><td class="la">h</td><td>thấp</td><td><kbd>h</kbd> <span class="la">h</span> <span class="th">ฮ</span></td><td><kbd>hf</kbd> <span class="la">h̀</span> <span class="th">ฮ่</span></td><td><kbd>ht</kbd> <span class="la">ĥ</span> <span class="th">ฮ้</span></td><td>–</td><td>–</td><td><kbd>hw</kbd> <span class="la">h̆</span> <span class="th">ฮ็</span></td><td><kbd>hj</kbd> <span class="la">ḥ</span> <span class="th">ฮ์</span></td></tr>
+              <tr><td class="la">h̄</td><td>cao</td><td><kbd>hc</kbd> <span class="la">h̄</span> <span class="th">ห</span></td><td><kbd>hcf</kbd> <span class="la">h̄̀</span> <span class="th">ห่</span></td><td><kbd>hct</kbd> <span class="la">h̄̂</span> <span class="th">ห้</span></td><td>–</td><td>–</td><td><kbd>hcw</kbd> <span class="la">h̄̆</span> <span class="th">ห็</span></td><td><kbd>hcj</kbd> <span class="la">ḥ̄</span> <span class="th">ห์</span></td></tr>
+              <tr><td class="la">k̈</td><td>trung</td><td><kbd>kn</kbd> <span class="la">k̈</span> <span class="th">ก</span></td><td><kbd>knf</kbd> <span class="la">k̈̀</span> <span class="th">ก่</span></td><td><kbd>knt</kbd> <span class="la">k̈̂</span> <span class="th">ก้</span></td><td><kbd>kns</kbd> <span class="la">k̈́</span> <span class="th">ก๊</span></td><td><kbd>knr</kbd> <span class="la">k̈̉</span> <span class="th">ก๋</span></td><td><kbd>knw</kbd> <span class="la">k̈̆</span> <span class="th">ก็</span></td><td><kbd>knj</kbd> <span class="la">ḳ̈</span> <span class="th">ก์</span></td></tr>
+              <tr><td class="la">j̈</td><td>trung</td><td><kbd>jn</kbd> <span class="la">j̈</span> <span class="th">จ</span></td><td><kbd>jnf</kbd> <span class="la">j̈̀</span> <span class="th">จ่</span></td><td><kbd>jnt</kbd> <span class="la">j̈̂</span> <span class="th">จ้</span></td><td><kbd>jns</kbd> <span class="la">j̈́</span> <span class="th">จ๊</span></td><td><kbd>jnr</kbd> <span class="la">j̈̉</span> <span class="th">จ๋</span></td><td><kbd>jnw</kbd> <span class="la">j̈̆</span> <span class="th">จ็</span></td><td><kbd>jnj</kbd> <span class="la">j̣̈</span> <span class="th">จ์</span></td></tr>
+              <tr><td class="la">đ̈</td><td>trung</td><td><kbd>ddn</kbd> <span class="la">đ̈</span> <span class="th">ด</span></td><td><kbd>ddnf</kbd> <span class="la">đ̈̀</span> <span class="th">ด่</span></td><td><kbd>ddnt</kbd> <span class="la">đ̈̂</span> <span class="th">ด้</span></td><td><kbd>ddns</kbd> <span class="la">đ̈́</span> <span class="th">ด๊</span></td><td><kbd>ddnr</kbd> <span class="la">đ̈̉</span> <span class="th">ด๋</span></td><td><kbd>ddnw</kbd> <span class="la">đ̈̆</span> <span class="th">ด็</span></td><td><kbd>ddnj</kbd> <span class="la">đ̣̈</span> <span class="th">ด์</span></td></tr>
+              <tr><td class="la">ẗ</td><td>trung</td><td><kbd>tn</kbd> <span class="la">ẗ</span> <span class="th">ต</span></td><td><kbd>tnf</kbd> <span class="la">ẗ̀</span> <span class="th">ต่</span></td><td><kbd>tnt</kbd> <span class="la">ẗ̂</span> <span class="th">ต้</span></td><td><kbd>tns</kbd> <span class="la">ẗ́</span> <span class="th">ต๊</span></td><td><kbd>tnr</kbd> <span class="la">ẗ̉</span> <span class="th">ต๋</span></td><td><kbd>tnw</kbd> <span class="la">ẗ̆</span> <span class="th">ต็</span></td><td><kbd>tnj</kbd> <span class="la">ṭ̈</span> <span class="th">ต์</span></td></tr>
+              <tr><td class="la">b̈</td><td>trung</td><td><kbd>bn</kbd> <span class="la">b̈</span> <span class="th">บ</span></td><td><kbd>bnf</kbd> <span class="la">b̈̀</span> <span class="th">บ่</span></td><td><kbd>bnt</kbd> <span class="la">b̈̂</span> <span class="th">บ้</span></td><td><kbd>bns</kbd> <span class="la">b̈́</span> <span class="th">บ๊</span></td><td><kbd>bnr</kbd> <span class="la">b̈̉</span> <span class="th">บ๋</span></td><td><kbd>bnw</kbd> <span class="la">b̈̆</span> <span class="th">บ็</span></td><td><kbd>bnj</kbd> <span class="la">ḅ̈</span> <span class="th">บ์</span></td></tr>
+              <tr><td class="la">p̈</td><td>trung</td><td><kbd>pn</kbd> <span class="la">p̈</span> <span class="th">ป</span></td><td><kbd>pnf</kbd> <span class="la">p̈̀</span> <span class="th">ป่</span></td><td><kbd>pnt</kbd> <span class="la">p̈̂</span> <span class="th">ป้</span></td><td><kbd>pns</kbd> <span class="la">p̈́</span> <span class="th">ป๊</span></td><td><kbd>pnr</kbd> <span class="la">p̈̉</span> <span class="th">ป๋</span></td><td><kbd>pnw</kbd> <span class="la">p̈̆</span> <span class="th">ป็</span></td><td><kbd>pnj</kbd> <span class="la">p̣̈</span> <span class="th">ป์</span></td></tr>
+              <tr><td class="la">ö</td><td>trung</td><td><kbd>on</kbd> <span class="la">ö</span> <span class="th">อ</span></td><td><kbd>onf</kbd> <span class="la">ö̀</span> <span class="th">อ่</span></td><td><kbd>ont</kbd> <span class="la">ö̂</span> <span class="th">อ้</span></td><td><kbd>ons</kbd> <span class="la">ö́</span> <span class="th">อ๊</span></td><td><kbd>onr</kbd> <span class="la">ö̉</span> <span class="th">อ๋</span></td><td><kbd>onw</kbd> <span class="la">ö̆</span> <span class="th">อ็</span></td><td><kbd>onj</kbd> <span class="la">ọ̈</span> <span class="th">อ์</span></td></tr>
+              <tr><td class="la">ng</td><td>thấp</td><td><kbd>ng</kbd> <span class="la">ng</span> <span class="th">ง</span></td><td><kbd>ngf</kbd> <span class="la">ng̀</span> <span class="th">ง่</span></td><td><kbd>ngt</kbd> <span class="la">nĝ</span> <span class="th">ง้</span></td><td>–</td><td>–</td><td><kbd>ngw</kbd> <span class="la">nğ</span> <span class="th">ง็</span></td><td><kbd>ngj</kbd> <span class="la">ṇg̣</span> <span class="th">ง์</span></td></tr>
+              <tr><td class="la">yn</td><td>thấp</td><td><kbd>yn</kbd> <span class="la">yn</span> <span class="th">ญ</span></td><td><kbd>ynf</kbd> <span class="la">yǹ</span> <span class="th">ญ่</span></td><td><kbd>ynt</kbd> <span class="la">yn̂</span> <span class="th">ญ้</span></td><td>–</td><td>–</td><td><kbd>ynw</kbd> <span class="la">yn̆</span> <span class="th">ญ็</span></td><td><kbd>ynj</kbd> <span class="la">ỵṇ</span> <span class="th">ญ์</span></td></tr>
+              <tr><td class="la">y</td><td>thấp</td><td><kbd>y</kbd> <span class="la">y</span> <span class="th">ย</span></td><td><kbd>yf</kbd> <span class="la">ỳ</span> <span class="th">ย่</span></td><td><kbd>yt</kbd> <span class="la">ŷ</span> <span class="th">ย้</span></td><td>–</td><td>–</td><td><kbd>yw</kbd> <span class="la">y̆</span> <span class="th">ย็</span></td><td><kbd>yj</kbd> <span class="la">ỵ</span> <span class="th">ย์</span></td></tr>
+              <tr><td class="la">n</td><td>thấp</td><td><kbd>n</kbd> <span class="la">n</span> <span class="th">น</span></td><td><kbd>nf</kbd> <span class="la">ǹ</span> <span class="th">น่</span></td><td><kbd>nt</kbd> <span class="la">n̂</span> <span class="th">น้</span></td><td>–</td><td>–</td><td><kbd>nw</kbd> <span class="la">n̆</span> <span class="th">น็</span></td><td><kbd>nj</kbd> <span class="la">ṇ</span> <span class="th">น์</span></td></tr>
+              <tr><td class="la">m</td><td>thấp</td><td><kbd>m</kbd> <span class="la">m</span> <span class="th">ม</span></td><td><kbd>mf</kbd> <span class="la">m̀</span> <span class="th">ม่</span></td><td><kbd>mt</kbd> <span class="la">m̂</span> <span class="th">ม้</span></td><td>–</td><td>–</td><td><kbd>mw</kbd> <span class="la">m̆</span> <span class="th">ม็</span></td><td><kbd>mj</kbd> <span class="la">ṃ</span> <span class="th">ม์</span></td></tr>
+              <tr><td class="la">r</td><td>thấp</td><td><kbd>r</kbd> <span class="la">r</span> <span class="th">ร</span></td><td><kbd>rf</kbd> <span class="la">r̀</span> <span class="th">ร่</span></td><td><kbd>rt</kbd> <span class="la">r̂</span> <span class="th">ร้</span></td><td>–</td><td>–</td><td><kbd>rw</kbd> <span class="la">r̆</span> <span class="th">ร็</span></td><td><kbd>rj</kbd> <span class="la">ṛ</span> <span class="th">ร์</span></td></tr>
+              <tr><td class="la">l</td><td>thấp</td><td><kbd>l</kbd> <span class="la">l</span> <span class="th">ล</span></td><td><kbd>lf</kbd> <span class="la">l̀</span> <span class="th">ล่</span></td><td><kbd>lt</kbd> <span class="la">l̂</span> <span class="th">ล้</span></td><td>–</td><td>–</td><td><kbd>lw</kbd> <span class="la">l̆</span> <span class="th">ล็</span></td><td><kbd>lj</kbd> <span class="la">ḷ</span> <span class="th">ล์</span></td></tr>
+              <tr><td class="la">w</td><td>thấp</td><td><kbd>w</kbd> <span class="la">w</span> <span class="th">ว</span></td><td><kbd>wf</kbd> <span class="la">ẁ</span> <span class="th">ว่</span></td><td><kbd>wt</kbd> <span class="la">ŵ</span> <span class="th">ว้</span></td><td>–</td><td>–</td><td><kbd>ww</kbd> <span class="la">w̆</span> <span class="th">ว็</span></td><td><kbd>wj</kbd> <span class="la">ẉ</span> <span class="th">ว์</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -501,179 +575,229 @@ Type v= for ł</pre>
     <div class="compare-pane" data-target="lao">
     <section class="group">
       <div class="group-header">So sánh mọi tổ hợp dấu: Thái ↔ Lào</div>
-      <p>Thanh = nhóm phụ âm đầu × dấu thanh × âm tiết sống/chết. Hai chữ có cùng hệ: 3 nhóm, 4 dấu cùng hình, cùng phân biệt âm tiết sống/chết; nhưng cùng một cách viết lại đọc thành thanh khác. Ở Thái, ◌๊ ◌๋ chỉ đi với phụ âm trung; phụ âm cao/thấp không dùng hai dấu này. Thanh Viêng Chăn theo bảng phân bố 6 thanh (Hartmann 2002) và số Chao của Osatananda 1997, cả hai dẫn trong bài Lao language của Wikipedia.</p>
+      <p>Chữ Lào có phiên <b>La:uLă</b> (cùng quy ước với ThăyyLă: ◌̄ cao, ◌̈ trung, dấu thanh trên phụ âm đầu) và bấm được để nghe. Máy có giọng Lào thì đọc bằng giọng Lào; không có (Google Dịch cũng không có giọng Lào) thì đổi sang cách viết Thái tương ứng rồi đọc bằng giọng Thái: phụ âm, nguyên âm gần đúng, còn thanh là thanh của cách đọc Thái. Rê chuột lên chữ để xem cách viết Thái được đọc.</p>
+      <p>Thanh = nhóm phụ âm đầu × dấu thanh × âm tiết sống/chết. Hai chữ cùng hệ: 3 nhóm, 4 dấu cùng hình, cùng phân biệt sống/chết; nhưng cùng một cách viết lại đọc thành thanh khác. ◌๊ ◌๋ chỉ đi với phụ âm trung. Thanh Viêng Chăn theo bảng phân bố 6 thanh (Hartmann 2002) và số Chao của Osatananda 1997, dẫn trong bài Lao language của Wikipedia.</p>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Nhóm</th><th>Âm tiết / dấu</th><th>Dấu Thái</th><th>Dấu Lào</th><th>ThăyyLă</th><th>Thanh Bangkok</th><th>Ví dụ Thái</th><th>Thanh Viêng Chăn</th><th>Ví dụ Lào</th></tr></thead>
+          <thead><tr><th>Nhóm</th><th>Âm tiết / dấu</th><th>Dấu Thái</th><th>Dấu Lào</th><th>Thanh Bangkok</th><th>Ví dụ Thái</th><th>Thanh Viêng Chăn</th><th>Ví dụ Lào</th></tr></thead>
           <tbody>
-              <tr><td>cao</td><td>sống, không dấu</td><td class="th">–</td><td class="lo">–</td><td class="la">kh̄a:</td><td>lên ˩˩˦</td><td><span class="say" data-th="ขา" title="bấm để nghe">ขา</span></td><td>thấp-lên ˩(˧)</td><td class="lo">ຂາ</td></tr>
-              <tr><td>cao</td><td>◌่</td><td class="th">◌่</td><td class="lo">◌່</td><td class="la">kh̄̀a:</td><td>thấp ˨˩</td><td><span class="say" data-th="ข่า" title="bấm để nghe">ข่า</span></td><td>ngang ˧˧</td><td class="lo">ຂ່າ</td></tr>
-              <tr><td>cao</td><td>◌้</td><td class="th">◌้</td><td class="lo">◌້</td><td class="la">kh̄̂a:</td><td>xuống ˥˩</td><td><span class="say" data-th="ข้า" title="bấm để nghe">ข้า</span></td><td>thấp-xuống ˧˩ (tắc họng)</td><td class="lo">ຂ້າ</td></tr>
-              <tr><td>cao</td><td>chết, ngắn</td><td class="th">–</td><td class="lo">–</td><td class="la">ph̄ăk̈</td><td>thấp ˨˩</td><td><span class="say" data-th="ผัก" title="bấm để nghe">ผัก</span></td><td>giữa-lên</td><td class="lo">ຫັກ /hák/</td></tr>
-              <tr><td>cao</td><td>chết, dài</td><td class="th">–</td><td class="lo">–</td><td class="la">kh̄a:đ̈</td><td>thấp ˨˩</td><td><span class="say" data-th="ขาด" title="bấm để nghe">ขาด</span></td><td>thấp-xuống</td><td class="lo">ຫາກ</td></tr>
-              <tr><td>trung</td><td>sống, không dấu</td><td class="th">–</td><td class="lo">–</td><td class="la">k̈a:</td><td>ngang ˧</td><td><span class="say" data-th="กา" title="bấm để nghe">กา</span></td><td>thấp-lên ˩(˧)</td><td class="lo">ກາ</td></tr>
-              <tr><td>trung</td><td>◌่</td><td class="th">◌่</td><td class="lo">◌່</td><td class="la">k̈̀ăy</td><td>thấp ˨˩</td><td><span class="say" data-th="ไก่" title="bấm để nghe">ไก่</span></td><td>ngang ˧˧</td><td class="lo">ໄກ່ [kāj]</td></tr>
-              <tr><td>trung</td><td>◌้</td><td class="th">◌้</td><td class="lo">◌້</td><td class="la">k̈̂ău</td><td>xuống ˥˩</td><td><span class="say" data-th="เก้า" title="bấm để nghe">เก้า</span></td><td>cao-xuống (tắc họng)</td><td class="lo">–</td></tr>
-              <tr><td>trung</td><td>◌๊</td><td class="th">◌๊</td><td class="lo">◌໊</td><td class="la">ẗ́ô̆</td><td>cao ˦˥</td><td><span class="say" data-th="โต๊ะ" title="bấm để nghe">โต๊ะ</span></td><td>ít dùng</td><td class="lo">–</td></tr>
-              <tr><td>trung</td><td>◌๋</td><td class="th">◌๋</td><td class="lo">◌໋</td><td class="la">ẗ̉u:â</td><td>lên ˩˩˦</td><td><span class="say" data-th="ตั๋ว" title="bấm để nghe">ตั๋ว</span></td><td>ít dùng</td><td class="lo">–</td></tr>
-              <tr><td>trung</td><td>chết, ngắn</td><td class="th">–</td><td class="lo">–</td><td class="la">đ̈ê̆k̈</td><td>thấp ˨˩</td><td><span class="say" data-th="เด็ก" title="bấm để nghe">เด็ก</span></td><td>giữa-lên</td><td class="lo">ເດັກ [dék]</td></tr>
-              <tr><td>trung</td><td>chết, dài</td><td class="th">–</td><td class="lo">–</td><td class="la">p̈a:k̈</td><td>thấp ˨˩</td><td><span class="say" data-th="ปาก" title="bấm để nghe">ปาก</span></td><td>cao-xuống</td><td class="lo">–</td></tr>
-              <tr><td>thấp</td><td>sống, không dấu</td><td class="th">–</td><td class="lo">–</td><td class="la">kha:</td><td>ngang ˧</td><td><span class="say" data-th="คา" title="bấm để nghe">คา</span></td><td>cao-lên ˧˥</td><td class="lo">ຄາ</td></tr>
-              <tr><td>thấp</td><td>◌่</td><td class="th">◌่</td><td class="lo">◌່</td><td class="la">kh̀a:</td><td>xuống ˥˩</td><td><span class="say" data-th="ค่า" title="bấm để nghe">ค่า</span></td><td>ngang ˧˧</td><td class="lo">ຄ່າ</td></tr>
-              <tr><td>thấp</td><td>◌้</td><td class="th">◌้</td><td class="lo">◌້</td><td class="la">kĥa:</td><td>cao ˦˥</td><td><span class="say" data-th="ค้า" title="bấm để nghe">ค้า</span></td><td>cao-xuống ˥˨</td><td class="lo">ຄ້າ</td></tr>
-              <tr><td>thấp</td><td>chết, ngắn</td><td class="th">–</td><td class="lo">–</td><td class="la">răk̈</td><td>cao ˦˥</td><td><span class="say" data-th="รัก" title="bấm để nghe">รัก</span></td><td>giữa (cao)*</td><td class="lo">ຮັກ /hàk/*</td></tr>
-              <tr><td>thấp</td><td>chết, dài</td><td class="th">–</td><td class="lo">–</td><td class="la">ma:k̈</td><td>xuống ˥˩</td><td><span class="say" data-th="มาก" title="bấm để nghe">มาก</span></td><td>cao-xuống</td><td class="lo">ຮາກ /hâːk/</td></tr>
+              <tr><td>cao</td><td>sống, không dấu</td><td class="th">–</td><td class="lo">–</td><td>lên ˩˩˦</td><td><span class="say" data-th="ขา" title="bấm để nghe">ขา</span> <i>kh̄a:</i></td><td>thấp-lên ˩(˧)</td><td class="lo"><span class="say-lo">ຂາ</span></td></tr>
+              <tr><td>cao</td><td>◌่</td><td class="th">◌่</td><td class="lo">◌່</td><td>thấp ˨˩</td><td><span class="say" data-th="ข่า" title="bấm để nghe">ข่า</span> <i>kh̄̀a:</i></td><td>ngang ˧˧</td><td class="lo"><span class="say-lo">ຂ່າ</span></td></tr>
+              <tr><td>cao</td><td>◌้</td><td class="th">◌้</td><td class="lo">◌້</td><td>xuống ˥˩</td><td><span class="say" data-th="ข้า" title="bấm để nghe">ข้า</span> <i>kh̄̂a:</i></td><td>thấp-xuống ˧˩ (tắc họng)</td><td class="lo"><span class="say-lo">ຂ້າ</span></td></tr>
+              <tr><td>cao</td><td>chết, ngắn</td><td class="th">–</td><td class="lo">–</td><td>thấp ˨˩</td><td><span class="say" data-th="ผัก" title="bấm để nghe">ผัก</span> <i>ph̄ăk̈</i></td><td>giữa-lên</td><td class="lo"><span class="say-lo">ຫັກ</span></td></tr>
+              <tr><td>cao</td><td>chết, dài</td><td class="th">–</td><td class="lo">–</td><td>thấp ˨˩</td><td><span class="say" data-th="ขาด" title="bấm để nghe">ขาด</span> <i>kh̄a:đ̈</i></td><td>thấp-xuống</td><td class="lo"><span class="say-lo">ຫາກ</span></td></tr>
+              <tr><td>trung</td><td>sống, không dấu</td><td class="th">–</td><td class="lo">–</td><td>ngang ˧</td><td><span class="say" data-th="กา" title="bấm để nghe">กา</span> <i>k̈a:</i></td><td>thấp-lên ˩(˧)</td><td class="lo"><span class="say-lo">ກາ</span></td></tr>
+              <tr><td>trung</td><td>◌่</td><td class="th">◌่</td><td class="lo">◌່</td><td>thấp ˨˩</td><td><span class="say" data-th="ไก่" title="bấm để nghe">ไก่</span> <i>k̈̀ăy</i></td><td>ngang ˧˧</td><td class="lo"><span class="say-lo">ໄກ່</span></td></tr>
+              <tr><td>trung</td><td>◌้</td><td class="th">◌้</td><td class="lo">◌້</td><td>xuống ˥˩</td><td><span class="say" data-th="เก้า" title="bấm để nghe">เก้า</span> <i>k̈̂ău</i></td><td>cao-xuống (tắc họng)</td><td class="lo"><span class="say-lo">ເກົ້າ</span></td></tr>
+              <tr><td>trung</td><td>◌๊</td><td class="th">◌๊</td><td class="lo">◌໊</td><td>cao ˦˥</td><td><span class="say" data-th="โต๊ะ" title="bấm để nghe">โต๊ะ</span> <i>ẗ́ô̆</i></td><td>ít dùng</td><td class="lo">–</td></tr>
+              <tr><td>trung</td><td>◌๋</td><td class="th">◌๋</td><td class="lo">◌໋</td><td>lên ˩˩˦</td><td><span class="say" data-th="ตั๋ว" title="bấm để nghe">ตั๋ว</span> <i>ẗ̉u:â</i></td><td>ít dùng</td><td class="lo">–</td></tr>
+              <tr><td>trung</td><td>chết, ngắn</td><td class="th">–</td><td class="lo">–</td><td>thấp ˨˩</td><td><span class="say" data-th="เด็ก" title="bấm để nghe">เด็ก</span> <i>đ̈ê̆k̈</i></td><td>giữa-lên</td><td class="lo"><span class="say-lo">ເດັກ</span></td></tr>
+              <tr><td>trung</td><td>chết, dài</td><td class="th">–</td><td class="lo">–</td><td>thấp ˨˩</td><td><span class="say" data-th="ปาก" title="bấm để nghe">ปาก</span> <i>p̈a:k̈</i></td><td>cao-xuống</td><td class="lo"><span class="say-lo">ປາກ</span></td></tr>
+              <tr><td>thấp</td><td>sống, không dấu</td><td class="th">–</td><td class="lo">–</td><td>ngang ˧</td><td><span class="say" data-th="คา" title="bấm để nghe">คา</span> <i>kha:</i></td><td>cao-lên ˧˥</td><td class="lo"><span class="say-lo">ຄາ</span></td></tr>
+              <tr><td>thấp</td><td>◌่</td><td class="th">◌่</td><td class="lo">◌່</td><td>xuống ˥˩</td><td><span class="say" data-th="ค่า" title="bấm để nghe">ค่า</span> <i>kh̀a:</i></td><td>ngang ˧˧</td><td class="lo"><span class="say-lo">ຄ່າ</span></td></tr>
+              <tr><td>thấp</td><td>◌้</td><td class="th">◌้</td><td class="lo">◌້</td><td>cao ˦˥</td><td><span class="say" data-th="ค้า" title="bấm để nghe">ค้า</span> <i>kĥa:</i></td><td>cao-xuống ˥˨</td><td class="lo"><span class="say-lo">ຄ້າ</span></td></tr>
+              <tr><td>thấp</td><td>chết, ngắn</td><td class="th">–</td><td class="lo">–</td><td>cao ˦˥</td><td><span class="say" data-th="รัก" title="bấm để nghe">รัก</span> <i>răk̈</i></td><td>giữa (cao)*</td><td class="lo"><span class="say-lo">ຮັກ</span></td></tr>
+              <tr><td>thấp</td><td>chết, dài</td><td class="th">–</td><td class="lo">–</td><td>xuống ˥˩</td><td><span class="say" data-th="มาก" title="bấm để nghe">มาก</span> <i>ma:k̈</i></td><td>cao-xuống</td><td class="lo"><span class="say-lo">ຮາກ</span></td></tr>
           </tbody>
         </table>
-      </div>
-      <p>* Wikipedia không thống nhất: bảng Hartmann ghi phụ âm thấp + âm chết ngắn là thanh “giữa (cao)”, nhưng ví dụ ຮັກ /hàk/ “yêu” và ນົກ /nòk/ “chim” lại ghi thanh thấp. Ô “–” là chưa có ví dụ có nguồn.</p>
+      </div>      <p>* Wikipedia không thống nhất: bảng Hartmann ghi phụ âm thấp + âm chết ngắn là thanh “giữa (cao)”, nhưng ví dụ ຮັກ /hàk/ “yêu” và ນົກ /nòk/ “chim” lại ghi thanh thấp.</p>
+
     </section>
     <section class="group">
-      <div class="group-header">Dấu thanh với chữ dẫn và phụ âm ghép: Thái ↔ Lào</div>
-      <p>Lào cũng đặt dấu trên chữ cuối của cụm và tính thanh theo chữ đầu. Khác ở chỗ ຫ dẫn ນ ມ ລ thường viết liền thành một chữ (ໜ ໝ ຫຼ), nên dấu nằm trên chữ ghép đó. Lào gần như không có ghép thật với ร/ล, nên các tổ hợp ghép thật/giả với ร của Thái không có đối ứng; còn ghép với ວ thì có.</p>
+      <div class="group-header">Tổ hợp: Thái ↔ Lào</div>
+      <p>Nguyên tắc như Thái: dấu thanh đặt trên chữ cuối của cụm phụ âm đầu, thanh tính theo chữ đầu. Lào viết theo âm nên bỏ phần chữ Thái không đọc (ghép giả, chữ câm) và gần như không còn ghép thật với ร/ล; ห dẫn ນ ມ ລ viết liền thành ໜ ໝ ຫຼ. Lào vẫn có dấu chữ câm ◌໌ nhưng chỉ dùng trong vài từ vay.</p>
+      <p><b>Nguyên âm ghép</b></p>
       <div class="table-wrap">
         <table class="ipa-table">
           <thead><tr><th>Thái</th><th>Lào</th><th>Ghi chú</th></tr></thead>
           <tbody>
-              <tr><td class="th"><span class="say" data-th="หน้า">หน้า</span></td><td class="lo">ໜ້າ</td><td>mặt; dấu trên ໜ</td></tr>
-              <tr><td class="th"><span class="say" data-th="ใหม่">ใหม่</span></td><td class="lo">ໃໝ່</td><td>mới; dấu trên ໝ</td></tr>
-              <tr><td class="th"><span class="say" data-th="หมู">หมู</span></td><td class="lo">ໝູ</td><td>lợn</td></tr>
-              <tr><td class="th"><span class="say" data-th="หญ้า">หญ้า</span></td><td class="lo">ຫຍ້າ</td><td>cỏ; ຫຍ viết rời, dấu trên ຍ</td></tr>
-              <tr><td class="th"><span class="say" data-th="อยู่">อยู่</span></td><td class="lo">ຢູ່</td><td>ở; Thái อ dẫn ย = Lào một chữ ຢ (trung)</td></tr>
-              <tr><td class="th"><span class="say" data-th="กว้าง">กว้าง</span></td><td class="lo">ກວ້າງ</td><td>rộng; dấu trên ວ như Thái</td></tr>
-              <tr><td class="th"><span class="say" data-th="ปลา">ปลา</span></td><td class="lo">ປາ</td><td>cá; Lào bỏ ล</td></tr>
+              <tr><td><span class="say" data-th="เมีย" title="bấm để nghe">เมีย</span> <i>mi:â</i></td><td class="lo"><span class="say-lo">ເມຍ</span></td><td>ia mở: ເ◌ຍ</td></tr>
+              <tr><td><span class="say" data-th="เรียน" title="bấm để nghe">เรียน</span> <i>ri:ân</i></td><td class="lo"><span class="say-lo">ຮຽນ</span></td><td>ia có cuối: ◌ຽ◌</td></tr>
+              <tr><td><span class="say" data-th="เลี้ยง" title="bấm để nghe">เลี้ยง</span> <i>l̂i:âng</i></td><td class="lo"><span class="say-lo">ລ້ຽງ</span></td><td>dấu trên phụ âm đầu</td></tr>
+              <tr><td><span class="say" data-th="เสือ" title="bấm để nghe">เสือ</span> <i>s̄ư:â</i></td><td class="lo"><span class="say-lo">ເສືອ</span></td><td>ɯa giống Thái</td></tr>
+              <tr><td><span class="say" data-th="เมื่อ" title="bấm để nghe">เมื่อ</span> <i>m̀ư:â</i></td><td class="lo"><span class="say-lo">ເມື່ອ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="ตัว" title="bấm để nghe">ตัว</span> <i>ẗu:â</i></td><td class="lo"><span class="say-lo">ຕົວ</span></td><td>ua mở: ◌ົວ</td></tr>
+              <tr><td><span class="say" data-th="สวน" title="bấm để nghe">สวน</span> <i>s̄wxn</i></td><td class="lo"><span class="say-lo">ສວນ</span></td><td>ua có cuối: ◌ວ◌ như Thái</td></tr>
+              <tr><td><span class="say" data-th="ห่วง" title="bấm để nghe">ห่วง</span> <i>h̄̀wxng</i></td><td class="lo"><span class="say-lo">ຫ່ວງ</span></td><td></td></tr>
           </tbody>
         </table>
       </div>
+      <p><b>Vần ghép</b></p>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>Thái</th><th>Lào</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+              <tr><td><span class="say" data-th="ง่าย" title="bấm để nghe">ง่าย</span> <i>ng̀a:y</i></td><td class="lo"><span class="say-lo">ງ່າຍ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="ขาย" title="bấm để nghe">ขาย</span> <i>kh̄a:y</i></td><td class="lo"><span class="say-lo">ຂາຍ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="น้อย" title="bấm để nghe">น้อย</span> <i>n̂o:y</i></td><td class="lo"><span class="say-lo">ນ້ອຍ</span></td><td>◌ອຍ</td></tr>
+              <tr><td><span class="say" data-th="โดย" title="bấm để nghe">โดย</span> <i>đ̈ô:y</i></td><td class="lo"><span class="say-lo">ໂດຍ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="เคย" title="bấm để nghe">เคย</span> <i>khơ:y</i></td><td class="lo"><span class="say-lo">ເຄີຍ</span></td><td>Lào thêm ◌ີ: ເ◌ີຍ</td></tr>
+              <tr><td><span class="say" data-th="ช่วย" title="bấm để nghe">ช่วย</span> <i>ch̀wxy</i></td><td class="lo"><span class="say-lo">ຊ່ວຍ</span></td><td>ช → ຊ</td></tr>
+              <tr><td><span class="say" data-th="สวย" title="bấm để nghe">สวย</span> <i>s̄wxy</i></td><td class="lo"><span class="say-lo">ສວຍ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="เหนื่อย" title="bấm để nghe">เหนื่อย</span> <i>h̄ǹư:ây</i></td><td class="lo"><span class="say-lo">ເມື່ອຍ</span></td><td>mệt; Lào dùng từ gốc khác âm đầu</td></tr>
+              <tr><td><span class="say" data-th="เก้า" title="bấm để nghe">เก้า</span> <i>k̈̂ău</i></td><td class="lo"><span class="say-lo">ເກົ້າ</span></td><td>เ◌า = ເ◌ົາ</td></tr>
+              <tr><td><span class="say" data-th="ข้าว" title="bấm để nghe">ข้าว</span> <i>kh̄̂a:u</i></td><td class="lo"><span class="say-lo">ເຂົ້າ</span></td><td>cơm: Thái a:u, Lào ău</td></tr>
+              <tr><td><span class="say" data-th="หิว" title="bấm để nghe">หิว</span> <i>h̄ĭu</i></td><td class="lo"><span class="say-lo">ຫິວ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="แล้ว" title="bấm để nghe">แล้ว</span> <i>l̂e:u</i></td><td class="lo"><span class="say-lo">ແລ້ວ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="เที่ยว" title="bấm để nghe">เที่ยว</span> <i>th̀i:âu</i></td><td class="lo"><span class="say-lo">ທ່ຽວ</span></td><td>เ◌ียว = ◌ຽວ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Ghép thật</b></p>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>Thái</th><th>Lào</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+              <tr><td><span class="say" data-th="ครู" title="bấm để nghe">ครู</span> <i>khru:</i></td><td class="lo"><span class="say-lo">ຄູ</span></td><td>Lào bỏ ร</td></tr>
+              <tr><td><span class="say" data-th="กลาง" title="bấm để nghe">กลาง</span> <i>k̈la:ng</i></td><td class="lo"><span class="say-lo">ກາງ</span></td><td>bỏ ล</td></tr>
+              <tr><td><span class="say" data-th="ปลา" title="bấm để nghe">ปลา</span> <i>p̈la:</i></td><td class="lo"><span class="say-lo">ປາ</span></td><td>bỏ ล</td></tr>
+              <tr><td><span class="say" data-th="พระ" title="bấm để nghe">พระ</span> <i>phră</i></td><td class="lo"><span class="say-lo">ພະ</span></td><td>bỏ ร</td></tr>
+              <tr><td><span class="say" data-th="ขวา" title="bấm để nghe">ขวา</span> <i>kh̄wa:</i></td><td class="lo"><span class="say-lo">ຂວາ</span></td><td>ghép với ว giữ nguyên</td></tr>
+              <tr><td><span class="say" data-th="ความ" title="bấm để nghe">ความ</span> <i>khwa:m</i></td><td class="lo"><span class="say-lo">ຄວາມ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="กว้าง" title="bấm để nghe">กว้าง</span> <i>k̈ŵa:ng</i></td><td class="lo"><span class="say-lo">ກວ້າງ</span></td><td>dấu trên ວ như Thái</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Ghép giả</b></p>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>Thái</th><th>Lào</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+              <tr><td><span class="say" data-th="ทราย" title="bấm để nghe">ทราย</span> <i>thra:y</i></td><td class="lo"><span class="say-lo">ຊາຍ</span></td><td>ทร đọc s → Lào viết thẳng ຊ</td></tr>
+              <tr><td><span class="say" data-th="สร้าง" title="bấm để nghe">สร้าง</span> <i>s̄r̂a:ng</i></td><td class="lo"><span class="say-lo">ສ້າງ</span></td><td>ร câm → Lào bỏ</td></tr>
+              <tr><td><span class="say" data-th="จริง" title="bấm để nghe">จริง</span> <i>j̈rĭng</i></td><td class="lo"><span class="say-lo">ຈິງ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="ศรี" title="bấm để nghe">ศรี</span> <i>s̄ri:</i></td><td class="lo"><span class="say-lo">ສີ</span></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Chữ dẫn</b></p>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>Thái</th><th>Lào</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+              <tr><td><span class="say" data-th="หน้า" title="bấm để nghe">หน้า</span> <i>h̄n̂a:</i></td><td class="lo"><span class="say-lo">ໜ້າ</span></td><td>ห dẫn = chữ ghép ໜ, dấu trên ໜ</td></tr>
+              <tr><td><span class="say" data-th="ใหม่" title="bấm để nghe">ใหม่</span> <i>h̄m̀ăy</i></td><td class="lo"><span class="say-lo">ໃໝ່</span></td><td>ໝ</td></tr>
+              <tr><td><span class="say" data-th="หมู" title="bấm để nghe">หมู</span> <i>h̄mu:</i></td><td class="lo"><span class="say-lo">ໝູ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="หญ้า" title="bấm để nghe">หญ้า</span> <i>h̄yn̂a:</i></td><td class="lo"><span class="say-lo">ຫຍ້າ</span></td><td>ຫຍ viết rời, dấu trên ຍ</td></tr>
+              <tr><td><span class="say" data-th="อยู่" title="bấm để nghe">อยู่</span> <i>öỳu:</i></td><td class="lo"><span class="say-lo">ຢູ່</span></td><td>อ dẫn ย = một chữ ຢ (trung)</td></tr>
+              <tr><td><span class="say" data-th="หลัง" title="bấm để nghe">หลัง</span> <i>h̄lăng</i></td><td class="lo"><span class="say-lo">ຫຼັງ</span></td><td>ຫຼ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Chữ câm</b></p>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>Thái</th><th>Lào</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+              <tr><td><span class="say" data-th="สัตว์" title="bấm để nghe">สัตว์</span> <i>s̄ăẗẉ</i></td><td class="lo"><span class="say-lo">ສັດ</span></td><td>Lào viết theo âm, bỏ chữ câm</td></tr>
+              <tr><td><span class="say" data-th="องค์" title="bấm để nghe">องค์</span> <i>öxngḳḥ</i></td><td class="lo"><span class="say-lo">ອົງ</span></td><td></td></tr>
+              <tr><td><span class="say" data-th="จันทร์" title="bấm để nghe">จันทร์</span> <i>j̈ănṭḥṛ</i></td><td class="lo"><span class="say-lo">ຈັນ</span></td><td>thứ Hai: ວັນຈັນ</td></tr>
+              <tr><td><span class="say" data-th="อาทิตย์" title="bấm để nghe">อาทิตย์</span> <i>öa:-thĭẗỵ</i></td><td class="lo"><span class="say-lo">ອາທິດ</span></td><td>Chủ nhật: ວັນອາທິດ</td></tr>
+              <tr><td><span class="say" data-th="เสาร์" title="bấm để nghe">เสาร์</span> <i>s̄ăuṛ</i></td><td class="lo"><span class="say-lo">ເສົາ</span></td><td>thứ Bảy: ວັນເສົາ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
     </section>
     <section class="group">
       <div class="group-header">Phụ âm Thái ↔ Lào</div>
-      <p>Chữ Lào là chữ chị em với chữ Thái: cùng gốc, cùng chia phụ âm thành 3 nhóm cao/trung/thấp, cùng 4 dấu thanh. Chữ Lào hiện đại chỉ có 27 phụ âm: các chữ Thái chỉ dùng cho từ Pali–Sanskrit (ฆ ฌ ฎ ฏ ฐ ฑ ฒ ณ ศ ษ ภ ฬ) đều quy về một chữ cơ bản.</p>
+      <p>Chữ Lào hiện đại có 27 phụ âm; các chữ Thái chỉ dùng cho từ Pali–Sanskrit (ฆ ฌ ฎ ฏ ฐ ฑ ฒ ณ ศ ษ ภ ฬ) đều quy về một chữ cơ bản. Tên chữ Lào cũng đọc kèm nguyên âm o (ກໍ ໄກ່) như Thái (กอ ไก่); từ ví dụ theo bảng chữ Lào của Wikipedia.</p>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Chữ Thái</th><th>Chữ Lào</th><th>Nhóm</th><th>IPA</th><th>Ghi chú</th></tr></thead>
+          <thead><tr><th>Chữ Thái</th><th>Chữ Lào</th><th>Tên chữ Lào</th><th>Nhóm</th><th>IPA</th><th>Ghi chú</th></tr></thead>
           <tbody>
-              <tr><td class="th">ก</td><td class="lo">ກ</td><td>trung</td><td class="ipa">/k/</td><td></td></tr>
-              <tr><td class="th">ข ฃ</td><td class="lo">ຂ</td><td>cao</td><td class="ipa">/kʰ/</td><td></td></tr>
-              <tr><td class="th">ค ฅ ฆ</td><td class="lo">ຄ</td><td>thấp</td><td class="ipa">/kʰ/</td><td></td></tr>
-              <tr><td class="th">ง</td><td class="lo">ງ</td><td>thấp</td><td class="ipa">/ŋ/</td><td></td></tr>
-              <tr><td class="th">จ</td><td class="lo">ຈ</td><td>trung</td><td class="ipa">/tɕ/</td><td></td></tr>
-              <tr><td class="th">ฉ</td><td class="lo">ສ</td><td>cao</td><td class="ipa">/s/</td><td>Lào không có /tɕʰ/: ฉ → ສ</td></tr>
-              <tr><td class="th">ช ฌ ซ</td><td class="lo">ຊ</td><td>thấp</td><td class="ipa">/s/</td><td>ช้าง → ຊ້າງ /sâːŋ/</td></tr>
-              <tr><td class="th">ญ · ย</td><td class="lo">ຍ</td><td>thấp</td><td class="ipa">/ɲ/</td><td>ย trong từ gốc Thái–Lào thường ứng với ຍ /ɲ/</td></tr>
-              <tr><td class="th">อย</td><td class="lo">ຢ</td><td>trung</td><td class="ipa">/j/</td><td>อยู่ → ຢູ່; ยา → ຢາ</td></tr>
-              <tr><td class="th">ด ฎ</td><td class="lo">ດ</td><td>trung</td><td class="ipa">/d/</td><td></td></tr>
-              <tr><td class="th">ต ฏ</td><td class="lo">ຕ</td><td>trung</td><td class="ipa">/t/</td><td></td></tr>
-              <tr><td class="th">ถ ฐ</td><td class="lo">ຖ</td><td>cao</td><td class="ipa">/tʰ/</td><td></td></tr>
-              <tr><td class="th">ท ธ ฑ ฒ</td><td class="lo">ທ</td><td>thấp</td><td class="ipa">/tʰ/</td><td></td></tr>
-              <tr><td class="th">น ณ</td><td class="lo">ນ</td><td>thấp</td><td class="ipa">/n/</td><td></td></tr>
-              <tr><td class="th">บ</td><td class="lo">ບ</td><td>trung</td><td class="ipa">/b/</td><td></td></tr>
-              <tr><td class="th">ป</td><td class="lo">ປ</td><td>trung</td><td class="ipa">/p/</td><td></td></tr>
-              <tr><td class="th">ผ</td><td class="lo">ຜ</td><td>cao</td><td class="ipa">/pʰ/</td><td></td></tr>
-              <tr><td class="th">ฝ</td><td class="lo">ຝ</td><td>cao</td><td class="ipa">/f/</td><td></td></tr>
-              <tr><td class="th">พ ภ</td><td class="lo">ພ</td><td>thấp</td><td class="ipa">/pʰ/</td><td></td></tr>
-              <tr><td class="th">ฟ</td><td class="lo">ຟ</td><td>thấp</td><td class="ipa">/f/</td><td></td></tr>
-              <tr><td class="th">ม</td><td class="lo">ມ</td><td>thấp</td><td class="ipa">/m/</td><td></td></tr>
-              <tr><td class="th">ร</td><td class="lo">ຣ · ລ · ຮ</td><td>thấp</td><td class="ipa">/r/ /l/ /h/</td><td>ຣ ít dùng; từ gốc chung thường là ຮ (รัก → ຮັກ), từ vay thường là ລ (รถ → ລົດ)</td></tr>
-              <tr><td class="th">ล ฬ</td><td class="lo">ລ</td><td>thấp</td><td class="ipa">/l/</td><td></td></tr>
-              <tr><td class="th">ว</td><td class="lo">ວ</td><td>thấp</td><td class="ipa">/w/</td><td></td></tr>
-              <tr><td class="th">ศ ษ ส</td><td class="lo">ສ</td><td>cao</td><td class="ipa">/s/</td><td></td></tr>
-              <tr><td class="th">ห</td><td class="lo">ຫ</td><td>cao</td><td class="ipa">/h/</td><td></td></tr>
-              <tr><td class="th">อ</td><td class="lo">ອ</td><td>trung</td><td class="ipa">/ʔ/</td><td></td></tr>
-              <tr><td class="th">ฮ</td><td class="lo">ຮ</td><td>thấp</td><td class="ipa">/h/</td><td></td></tr>
+              <tr><td class="th">ก</td><td class="lo">ກ</td><td class="lo"><span class="say-lo">ກໍ ໄກ່</span></td><td>trung</td><td class="ipa">/k/</td><td></td></tr>
+              <tr><td class="th">ข ฃ</td><td class="lo">ຂ</td><td class="lo"><span class="say-lo">ຂໍ ໄຂ່</span></td><td>cao</td><td class="ipa">/kʰ/</td><td></td></tr>
+              <tr><td class="th">ค ฅ ฆ</td><td class="lo">ຄ</td><td class="lo"><span class="say-lo">ຄໍ ຄວາຍ</span></td><td>thấp</td><td class="ipa">/kʰ/</td><td></td></tr>
+              <tr><td class="th">ง</td><td class="lo">ງ</td><td class="lo"><span class="say-lo">ງໍ ງົວ</span></td><td>thấp</td><td class="ipa">/ŋ/</td><td></td></tr>
+              <tr><td class="th">จ</td><td class="lo">ຈ</td><td class="lo"><span class="say-lo">ຈໍ ຈອກ</span></td><td>trung</td><td class="ipa">/tɕ/</td><td></td></tr>
+              <tr><td class="th">ฉ</td><td class="lo">ສ</td><td class="lo"><span class="say-lo">ສໍ ເສືອ</span></td><td>cao</td><td class="ipa">/s/</td><td>Lào không có /tɕʰ/: ฉ → ສ</td></tr>
+              <tr><td class="th">ช ฌ ซ</td><td class="lo">ຊ</td><td class="lo"><span class="say-lo">ຊໍ ຊ້າງ</span></td><td>thấp</td><td class="ipa">/s/</td><td>ช้าง → ຊ້າງ /sâːŋ/</td></tr>
+              <tr><td class="th">ญ · ย</td><td class="lo">ຍ</td><td class="lo"><span class="say-lo">ຍໍ ຍຸງ</span></td><td>thấp</td><td class="ipa">/ɲ/</td><td>ย trong từ gốc chung thường ứng với ຍ /ɲ/</td></tr>
+              <tr><td class="th">อย</td><td class="lo">ຢ</td><td class="lo"><span class="say-lo">ຢໍ ຢາ</span></td><td>trung</td><td class="ipa">/j/</td><td>อยู่ → ຢູ່; ยา → ຢາ</td></tr>
+              <tr><td class="th">ด ฎ</td><td class="lo">ດ</td><td class="lo"><span class="say-lo">ດໍ ເດັກ</span></td><td>trung</td><td class="ipa">/d/</td><td></td></tr>
+              <tr><td class="th">ต ฏ</td><td class="lo">ຕ</td><td class="lo"><span class="say-lo">ຕໍ ຕາ</span></td><td>trung</td><td class="ipa">/t/</td><td></td></tr>
+              <tr><td class="th">ถ ฐ</td><td class="lo">ຖ</td><td class="lo"><span class="say-lo">ຖໍ ຖົງ</span></td><td>cao</td><td class="ipa">/tʰ/</td><td></td></tr>
+              <tr><td class="th">ท ธ ฑ ฒ</td><td class="lo">ທ</td><td class="lo"><span class="say-lo">ທໍ ທຸງ</span></td><td>thấp</td><td class="ipa">/tʰ/</td><td></td></tr>
+              <tr><td class="th">น ณ</td><td class="lo">ນ</td><td class="lo"><span class="say-lo">ນໍ ນົກ</span></td><td>thấp</td><td class="ipa">/n/</td><td></td></tr>
+              <tr><td class="th">บ</td><td class="lo">ບ</td><td class="lo"><span class="say-lo">ບໍ ແບ້</span></td><td>trung</td><td class="ipa">/b/</td><td></td></tr>
+              <tr><td class="th">ป</td><td class="lo">ປ</td><td class="lo"><span class="say-lo">ປໍ ປາ</span></td><td>trung</td><td class="ipa">/p/</td><td></td></tr>
+              <tr><td class="th">ผ</td><td class="lo">ຜ</td><td class="lo"><span class="say-lo">ຜໍ ເຜິ້ງ</span></td><td>cao</td><td class="ipa">/pʰ/</td><td></td></tr>
+              <tr><td class="th">ฝ</td><td class="lo">ຝ</td><td class="lo"><span class="say-lo">ຝໍ ຝົນ</span></td><td>cao</td><td class="ipa">/f/</td><td></td></tr>
+              <tr><td class="th">พ ภ</td><td class="lo">ພ</td><td class="lo"><span class="say-lo">ພໍ ພູ</span></td><td>thấp</td><td class="ipa">/pʰ/</td><td></td></tr>
+              <tr><td class="th">ฟ</td><td class="lo">ຟ</td><td class="lo"><span class="say-lo">ຟໍ ໄຟ</span></td><td>thấp</td><td class="ipa">/f/</td><td></td></tr>
+              <tr><td class="th">ม</td><td class="lo">ມ</td><td class="lo"><span class="say-lo">ມໍ ແມວ</span></td><td>thấp</td><td class="ipa">/m/</td><td></td></tr>
+              <tr><td class="th">ร</td><td class="lo">ຣ · ລ · ຮ</td><td class="lo"><span class="say-lo">ຣໍ ລົດ</span><br><span class="say-lo">ລໍ ລີງ</span><br><span class="say-lo">ຮໍ ເຮືອນ</span></td><td>thấp</td><td class="ipa">/r/ /l/ /h/</td><td>ຣ ít dùng; từ gốc chung thường là ຮ (รัก → ຮັກ), từ vay thường là ລ (รถ → ລົດ)</td></tr>
+              <tr><td class="th">ล ฬ</td><td class="lo">ລ</td><td class="lo"><span class="say-lo">ລໍ ລີງ</span></td><td>thấp</td><td class="ipa">/l/</td><td></td></tr>
+              <tr><td class="th">ว</td><td class="lo">ວ</td><td class="lo"><span class="say-lo">ວໍ ວີ</span></td><td>thấp</td><td class="ipa">/w/</td><td></td></tr>
+              <tr><td class="th">ศ ษ ส</td><td class="lo">ສ</td><td class="lo"><span class="say-lo">ສໍ ເສືອ</span></td><td>cao</td><td class="ipa">/s/</td><td></td></tr>
+              <tr><td class="th">ห</td><td class="lo">ຫ</td><td class="lo"><span class="say-lo">ຫໍ ຫ່ານ</span></td><td>cao</td><td class="ipa">/h/</td><td></td></tr>
+              <tr><td class="th">อ</td><td class="lo">ອ</td><td class="lo"><span class="say-lo">ອໍ ໂອ</span></td><td>trung</td><td class="ipa">/ʔ/</td><td></td></tr>
+              <tr><td class="th">ฮ</td><td class="lo">ຮ</td><td class="lo"><span class="say-lo">ຮໍ ເຮືອນ</span></td><td>thấp</td><td class="ipa">/h/</td><td></td></tr>
           </tbody>
         </table>
       </div>
-      <p><b>ห dẫn</b>: Lào cũng dùng ຫ để đưa phụ âm thấp lên nhóm cao, và có chữ ghép riêng cho ນ ມ ລ.</p>
-      <div class="table-wrap">
-        <table class="ipa-table">
-          <thead><tr><th>Thái</th><th>Lào</th></tr></thead>
-          <tbody>
-              <tr><td class="th">หง</td><td class="lo">ຫງ</td></tr>
-              <tr><td class="th">หญ หย</td><td class="lo">ຫຍ</td></tr>
-              <tr><td class="th">หน</td><td class="lo">ໜ (ຫນ)</td></tr>
-              <tr><td class="th">หม</td><td class="lo">ໝ (ຫມ)</td></tr>
-              <tr><td class="th">หล</td><td class="lo">ຫຼ (ຫລ)</td></tr>
-              <tr><td class="th">หว</td><td class="lo">ຫວ</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><b>Phụ âm ghép</b>: tiếng Lào hầu như không có ghép thật với ร/ล (ปลา → ປາ, กลาง → ກາງ); chỉ còn ghép với ວ (ຄວາຍ, ກວ້າງ).</p>
     </section>
     <section class="group">
       <div class="group-header">Nguyên âm Thái ↔ Lào</div>
-      <p>Khác nhau lớn nhất: chữ Lào luôn viết nguyên âm, không có âm ẩn, và có vài hình riêng cho âm tiết có phụ âm cuối (◌ົ◌, ◌ຽ◌).</p>
+      <p>Khác lớn nhất: chữ Lào luôn viết nguyên âm, không có âm ẩn, và có vài hình riêng cho âm tiết có phụ âm cuối (◌ົ◌, ◌ຽ◌).</p>
       <div class="table-wrap">
         <table class="ipa-table">
           <thead><tr><th>IPA (ngắn · dài)</th><th>Chữ Thái</th><th>Chữ Lào</th><th>Ví dụ</th></tr></thead>
           <tbody>
               <tr><td class="ipa">/a/ · /aː/</td><td class="th">◌ะ ◌ั◌ · ◌า</td><td class="lo">◌ະ ◌ັ◌ · ◌າ</td><td></td></tr>
               <tr><td class="ipa">/i/ · /iː/</td><td class="th">◌ิ · ◌ี</td><td class="lo">◌ິ · ◌ີ</td><td></td></tr>
-              <tr><td class="ipa">/ɯ/ · /ɯː/</td><td class="th">◌ึ · ◌ือ ◌ื◌</td><td class="lo">◌ຶ · ◌ື</td><td>Lào không thêm อ: ມື (มือ)</td></tr>
+              <tr><td class="ipa">/ɯ/ · /ɯː/</td><td class="th">◌ึ · ◌ือ ◌ื◌</td><td class="lo">◌ຶ · ◌ື</td><td>Lào không thêm อ: <span class="say-lo">ມື</span></td></tr>
               <tr><td class="ipa">/u/ · /uː/</td><td class="th">◌ุ · ◌ู</td><td class="lo">◌ຸ · ◌ູ</td><td></td></tr>
               <tr><td class="ipa">/e/ · /eː/</td><td class="th">เ◌ะ เ◌็◌ · เ◌</td><td class="lo">ເ◌ະ ເ◌ັ◌ · ເ◌</td><td></td></tr>
               <tr><td class="ipa">/ɛ/ · /ɛː/</td><td class="th">แ◌ะ แ◌็◌ · แ◌</td><td class="lo">ແ◌ະ ແ◌ັ◌ · ແ◌</td><td></td></tr>
-              <tr><td class="ipa">/o/ · /oː/</td><td class="th">โ◌ะ, <b>âm ẩn</b> (คน) · โ◌</td><td class="lo">ໂ◌ະ, <b>◌ົ◌</b> (ຄົນ) · ໂ◌</td><td>Lào luôn viết nguyên âm, không có âm ẩn</td></tr>
-              <tr><td class="ipa">/ɔ/ · /ɔː/</td><td class="th">เ◌าะ ◌็อ◌ · ◌อ</td><td class="lo">ເ◌າະ ◌ັອ◌ · <b>◌ໍ</b> (mở), ◌ອ◌</td><td>ขอ → ຂໍ</td></tr>
-              <tr><td class="ipa">/ɤ/ · /ɤː/</td><td class="th">เ◌อะ · เ◌อ เ◌ิ◌</td><td class="lo">ເ◌ິ · ເ◌ີ</td><td>เกิด → ເກີດ</td></tr>
-              <tr><td class="ipa">/ia/</td><td class="th">เ◌ียะ · เ◌ีย</td><td class="lo">ເ◌ັຍ · ເ◌ຍ, <b>◌ຽ◌</b></td><td>เรียน → ຮຽນ</td></tr>
+              <tr><td class="ipa">/o/ · /oː/</td><td class="th">โ◌ะ, <b>âm ẩn</b> (คน) · โ◌</td><td class="lo">ໂ◌ະ, <b>◌ົ◌</b> · ໂ◌</td><td>Lào luôn viết nguyên âm: <span class="say-lo">ຄົນ</span></td></tr>
+              <tr><td class="ipa">/ɔ/ · /ɔː/</td><td class="th">เ◌าะ ◌็อ◌ · ◌อ</td><td class="lo">ເ◌າະ ◌ັອ◌ · <b>◌ໍ</b> (mở), ◌ອ◌</td><td>ขอ → <span class="say-lo">ຂໍ</span></td></tr>
+              <tr><td class="ipa">/ɤ/ · /ɤː/</td><td class="th">เ◌อะ · เ◌อ เ◌ิ◌</td><td class="lo">ເ◌ິ · ເ◌ີ</td><td>เกิด → <span class="say-lo">ເກີດ</span></td></tr>
+              <tr><td class="ipa">/ia/</td><td class="th">เ◌ียะ · เ◌ีย</td><td class="lo">ເ◌ັຍ · ເ◌ຍ, <b>◌ຽ◌</b></td><td>เรียน → <span class="say-lo">ຮຽນ</span></td></tr>
               <tr><td class="ipa">/ɯa/</td><td class="th">เ◌ือะ · เ◌ือ</td><td class="lo">ເ◌ຶອ · ເ◌ືອ</td><td></td></tr>
-              <tr><td class="ipa">/ua/</td><td class="th">◌ัวะ · ◌ัว, ◌ว◌</td><td class="lo">◌ົວະ · ◌ົວ, ◌ວ◌</td><td>ตัว → ຕົວ</td></tr>
-              <tr><td class="ipa">/aj/ · /aw/ · /am/</td><td class="th">ไ◌ ใ◌ · เ◌า · ◌ำ</td><td class="lo">ໄ◌ ໃ◌ · ເ◌ົາ · ◌ຳ</td><td>เขา → ເຂົາ</td></tr>
+              <tr><td class="ipa">/ua/</td><td class="th">◌ัวะ · ◌ัว, ◌ว◌</td><td class="lo">◌ົວະ · ◌ົວ, ◌ວ◌</td><td>ตัว → <span class="say-lo">ຕົວ</span></td></tr>
+              <tr><td class="ipa">/aj/ · /aw/ · /am/</td><td class="th">ไ◌ ใ◌ · เ◌า · ◌ำ</td><td class="lo">ໄ◌ ໃ◌ · ເ◌ົາ · ◌ຳ</td><td>เขา → <span class="say-lo">ເຂົາ</span></td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section class="group">
       <div class="group-header">Thanh điệu Bangkok ↔ Viêng Chăn</div>
-      <p>Dấu thanh cùng hình: ◌่ ◌้ ◌๊ ◌๋ ↔ ◌່ ◌້ ◌໊ ◌໋ (hai dấu sau rất ít dùng). Cùng cách viết nhưng giọng đọc khác: giọng Viêng Chăn có 5 thanh ở âm tiết sống (theo Osatananda 1997, dẫn trong Wikipedia: thấp ˩(˧), cao ˧˥, ngang ˧˧, xuống giữa ˧˩, xuống cao ˥˨). Bảng dưới so cùng một cách viết ở hai bên.</p>
-      <div class="table-wrap">
-        <table class="ipa-table">
-          <thead><tr><th>Thái</th><th>Lào</th><th>Nghĩa</th><th>Thanh Bangkok</th><th>Thanh Viêng Chăn</th></tr></thead>
-          <tbody>
-              <tr><td><span class="say" data-th="ขา" title="bấm để nghe">ขา</span></td><td class="lo">ຂາ</td><td>chân</td><td>lên ˩˩˦</td><td>thấp ˩(˧)</td></tr>
-              <tr><td><span class="say" data-th="กา" title="bấm để nghe">กา</span></td><td class="lo">ກາ</td><td>con quạ</td><td>ngang ˧</td><td>thấp ˩(˧)</td></tr>
-              <tr><td><span class="say" data-th="คา" title="bấm để nghe">คา</span></td><td class="lo">ຄາ</td><td>mắc, kẹt</td><td>ngang ˧</td><td>cao ˧˥</td></tr>
-              <tr><td><span class="say" data-th="ข่า" title="bấm để nghe">ข่า</span></td><td class="lo">ຂ່າ</td><td>củ riềng</td><td>thấp ˨˩</td><td>ngang ˧˧</td></tr>
-              <tr><td><span class="say" data-th="ค่า" title="bấm để nghe">ค่า</span></td><td class="lo">ຄ່າ</td><td>giá trị</td><td>xuống ˥˩</td><td>ngang ˧˧</td></tr>
-              <tr><td><span class="say" data-th="ข้า" title="bấm để nghe">ข้า</span></td><td class="lo">ຂ້າ</td><td>Thái: tôi, đầy tớ · Lào: giết</td><td>xuống ˥˩</td><td>xuống giữa ˧˩</td></tr>
-              <tr><td><span class="say" data-th="ค้า" title="bấm để nghe">ค้า</span></td><td class="lo">ຄ້າ</td><td>buôn bán</td><td>cao ˦˥</td><td>xuống cao ˥˨</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p>Dấu thanh cùng hình: ◌่ ◌้ ◌๊ ◌๋ ↔ ◌່ ◌້ ◌໊ ◌໋. Giọng Viêng Chăn có 5 thanh ở âm tiết sống (Osatananda 1997: thấp ˩(˧), cao ˧˥, ngang ˧˧, xuống giữa ˧˩, xuống cao ˥˨). Bảng đầy đủ theo nhóm × dấu ở trên cùng.</p>
+
     </section>
     <section class="group">
       <div class="group-header">Từ thường gặp</div>
-      <p>Bấm chữ Thái để nghe giọng Thái.</p>
       <div class="table-wrap">
         <table class="ipa-table">
           <thead><tr><th>Thái</th><th>Lào</th><th>Nghĩa</th></tr></thead>
           <tbody>
-              <tr><td><span class="say" data-th="ไก่" title="bấm để nghe">ไก่</span></td><td class="lo">ໄກ່</td><td>gà</td></tr>
-              <tr><td><span class="say" data-th="ไข่" title="bấm để nghe">ไข่</span></td><td class="lo">ໄຂ່</td><td>trứng</td></tr>
-              <tr><td><span class="say" data-th="ควาย" title="bấm để nghe">ควาย</span></td><td class="lo">ຄວາຍ</td><td>trâu</td></tr>
-              <tr><td><span class="say" data-th="งู" title="bấm để nghe">งู</span></td><td class="lo">ງູ</td><td>rắn</td></tr>
-              <tr><td><span class="say" data-th="เสือ" title="bấm để nghe">เสือ</span></td><td class="lo">ເສືອ</td><td>hổ</td></tr>
-              <tr><td><span class="say" data-th="ช้าง" title="bấm để nghe">ช้าง</span></td><td class="lo">ຊ້າງ</td><td>voi</td></tr>
-              <tr><td><span class="say" data-th="เด็ก" title="bấm để nghe">เด็ก</span></td><td class="lo">ເດັກ</td><td>trẻ con</td></tr>
-              <tr><td><span class="say" data-th="ตา" title="bấm để nghe">ตา</span></td><td class="lo">ຕາ</td><td>mắt</td></tr>
-              <tr><td><span class="say" data-th="ปลา" title="bấm để nghe">ปลา</span></td><td class="lo">ປາ</td><td>cá (Lào không có ghép thật pl)</td></tr>
-              <tr><td><span class="say" data-th="นก" title="bấm để nghe">นก</span></td><td class="lo">ນົກ</td><td>chim</td></tr>
-              <tr><td><span class="say" data-th="ฝน" title="bấm để nghe">ฝน</span></td><td class="lo">ຝົນ</td><td>mưa</td></tr>
-              <tr><td><span class="say" data-th="ไฟ" title="bấm để nghe">ไฟ</span></td><td class="lo">ໄຟ</td><td>lửa</td></tr>
-              <tr><td><span class="say" data-th="แมว" title="bấm để nghe">แมว</span></td><td class="lo">ແມວ</td><td>mèo</td></tr>
-              <tr><td><span class="say" data-th="ยา" title="bấm để nghe">ยา</span></td><td class="lo">ຢາ</td><td>thuốc</td></tr>
-              <tr><td><span class="say" data-th="ลิง" title="bấm để nghe">ลิง</span></td><td class="lo">ລີງ</td><td>khỉ (Lào dài: ລີງ)</td></tr>
-              <tr><td><span class="say" data-th="ห่าน" title="bấm để nghe">ห่าน</span></td><td class="lo">ຫ່ານ</td><td>ngỗng</td></tr>
-              <tr><td><span class="say" data-th="รัก" title="bấm để nghe">รัก</span></td><td class="lo">ຮັກ</td><td>yêu</td></tr>
-              <tr><td><span class="say" data-th="เรือ" title="bấm để nghe">เรือ</span></td><td class="lo">ເຮືອ</td><td>thuyền</td></tr>
-              <tr><td><span class="say" data-th="รถ" title="bấm để nghe">รถ</span></td><td class="lo">ລົດ</td><td>xe</td></tr>
-              <tr><td><span class="say" data-th="หนู" title="bấm để nghe">หนู</span></td><td class="lo">ໜູ</td><td>chuột</td></tr>
-              <tr><td><span class="say" data-th="หมา" title="bấm để nghe">หมา</span></td><td class="lo">ໝາ</td><td>chó</td></tr>
-              <tr><td><span class="say" data-th="หญ้า" title="bấm để nghe">หญ้า</span></td><td class="lo">ຫຍ້າ</td><td>cỏ</td></tr>
-              <tr><td><span class="say" data-th="แหวน" title="bấm để nghe">แหวน</span></td><td class="lo">ແຫວນ</td><td>nhẫn</td></tr>
-              <tr><td><span class="say" data-th="ธง" title="bấm để nghe">ธง</span></td><td class="lo">ທຸງ</td><td>cờ (Lào: u)</td></tr>
-              <tr><td><span class="say" data-th="ถุง" title="bấm để nghe">ถุง</span></td><td class="lo">ຖົງ</td><td>túi (Lào: o)</td></tr>
+              <tr><td><span class="say" data-th="ไก่" title="bấm để nghe">ไก่</span> <i>k̈̀ăy</i></td><td class="lo"><span class="say-lo">ໄກ່</span></td><td>gà</td></tr>
+              <tr><td><span class="say" data-th="ไข่" title="bấm để nghe">ไข่</span> <i>kh̄̀ăy</i></td><td class="lo"><span class="say-lo">ໄຂ່</span></td><td>trứng</td></tr>
+              <tr><td><span class="say" data-th="ควาย" title="bấm để nghe">ควาย</span> <i>khwa:y</i></td><td class="lo"><span class="say-lo">ຄວາຍ</span></td><td>trâu</td></tr>
+              <tr><td><span class="say" data-th="งู" title="bấm để nghe">งู</span> <i>ngu:</i></td><td class="lo"><span class="say-lo">ງູ</span></td><td>rắn</td></tr>
+              <tr><td><span class="say" data-th="เสือ" title="bấm để nghe">เสือ</span> <i>s̄ư:â</i></td><td class="lo"><span class="say-lo">ເສືອ</span></td><td>hổ</td></tr>
+              <tr><td><span class="say" data-th="ช้าง" title="bấm để nghe">ช้าง</span> <i>cĥa:ng</i></td><td class="lo"><span class="say-lo">ຊ້າງ</span></td><td>voi</td></tr>
+              <tr><td><span class="say" data-th="เด็ก" title="bấm để nghe">เด็ก</span> <i>đ̈ê̆k̈</i></td><td class="lo"><span class="say-lo">ເດັກ</span></td><td>trẻ con</td></tr>
+              <tr><td><span class="say" data-th="ตา" title="bấm để nghe">ตา</span> <i>ẗa:</i></td><td class="lo"><span class="say-lo">ຕາ</span></td><td>mắt</td></tr>
+              <tr><td><span class="say" data-th="ปลา" title="bấm để nghe">ปลา</span> <i>p̈la:</i></td><td class="lo"><span class="say-lo">ປາ</span></td><td>cá</td></tr>
+              <tr><td><span class="say" data-th="นก" title="bấm để nghe">นก</span> <i>nxk̈</i></td><td class="lo"><span class="say-lo">ນົກ</span></td><td>chim</td></tr>
+              <tr><td><span class="say" data-th="ฝน" title="bấm để nghe">ฝน</span> <i>f̄xn</i></td><td class="lo"><span class="say-lo">ຝົນ</span></td><td>mưa</td></tr>
+              <tr><td><span class="say" data-th="ไฟ" title="bấm để nghe">ไฟ</span> <i>făy</i></td><td class="lo"><span class="say-lo">ໄຟ</span></td><td>lửa</td></tr>
+              <tr><td><span class="say" data-th="แมว" title="bấm để nghe">แมว</span> <i>me:u</i></td><td class="lo"><span class="say-lo">ແມວ</span></td><td>mèo</td></tr>
+              <tr><td><span class="say" data-th="ยา" title="bấm để nghe">ยา</span> <i>ya:</i></td><td class="lo"><span class="say-lo">ຢາ</span></td><td>thuốc</td></tr>
+              <tr><td><span class="say" data-th="ลิง" title="bấm để nghe">ลิง</span> <i>lĭng</i></td><td class="lo"><span class="say-lo">ລີງ</span></td><td>khỉ</td></tr>
+              <tr><td><span class="say" data-th="ห่าน" title="bấm để nghe">ห่าน</span> <i>h̄̀a:n</i></td><td class="lo"><span class="say-lo">ຫ່ານ</span></td><td>ngỗng</td></tr>
+              <tr><td><span class="say" data-th="รัก" title="bấm để nghe">รัก</span> <i>răk̈</i></td><td class="lo"><span class="say-lo">ຮັກ</span></td><td>yêu</td></tr>
+              <tr><td><span class="say" data-th="เรือ" title="bấm để nghe">เรือ</span> <i>rư:â</i></td><td class="lo"><span class="say-lo">ເຮືອ</span></td><td>thuyền</td></tr>
+              <tr><td><span class="say" data-th="รถ" title="bấm để nghe">รถ</span> <i>rxth̄</i></td><td class="lo"><span class="say-lo">ລົດ</span></td><td>xe</td></tr>
+              <tr><td><span class="say" data-th="หนู" title="bấm để nghe">หนู</span> <i>h̄nu:</i></td><td class="lo"><span class="say-lo">ໜູ</span></td><td>chuột</td></tr>
+              <tr><td><span class="say" data-th="หมา" title="bấm để nghe">หมา</span> <i>h̄ma:</i></td><td class="lo"><span class="say-lo">ໝາ</span></td><td>chó</td></tr>
+              <tr><td><span class="say" data-th="หญ้า" title="bấm để nghe">หญ้า</span> <i>h̄yn̂a:</i></td><td class="lo"><span class="say-lo">ຫຍ້າ</span></td><td>cỏ</td></tr>
+              <tr><td><span class="say" data-th="แหวน" title="bấm để nghe">แหวน</span> <i>h̄we:n</i></td><td class="lo"><span class="say-lo">ແຫວນ</span></td><td>nhẫn</td></tr>
+              <tr><td><span class="say" data-th="ธง" title="bấm để nghe">ธง</span> <i>thxng</i></td><td class="lo"><span class="say-lo">ທຸງ</span></td><td>cờ (Lào: u)</td></tr>
+              <tr><td><span class="say" data-th="ถุง" title="bấm để nghe">ถุง</span> <i>th̄ŭng</i></td><td class="lo"><span class="say-lo">ຖົງ</span></td><td>túi (Lào: o)</td></tr>
           </tbody>
         </table>
       </div>
@@ -681,116 +805,126 @@ Type v= for ł</pre>
     </div>
     <div class="compare-pane" data-target="dam" hidden>
     <section class="group">
-      <div class="group-header">So sánh mọi tổ hợp dấu: Thái Việt ↔ Thái Lan</div>
-      <p>Thái Việt: 2 nhóm chữ × 3 cách ghi (không dấu, dấu 1, dấu 2) = 6 thanh. Thái Lan: 3 nhóm × 5 cách ghi (không dấu, 4 dấu). Dấu 1 ứng với ◌่, dấu 2 ứng với ◌้ của Thái Lan (เจ้า ↔ ꪹꪊ꫁ꪱ, ค่า ↔ ꪁꪱꫀ); hai dấu ◌๊ ◌๋ không có đối ứng. Vì tên nhóm ngược nhau, chữ thấp của Thái Việt được so với phụ âm cao/trung của Thái Lan, chữ cao so với phụ âm thấp. Thái Đen dùng bộ dấu ◌꪿ ◌꫁ (bộ ◌ꫀ ◌ꫂ có cùng chức năng). Số Chao thanh 2, 3, 5 chưa có nguồn nên để trống.</p>
+      <div class="group-header">So sánh mọi tổ hợp dấu: Thái Lan ↔ Thái Việt</div>
+      <p>Chữ Thái Việt có phiên <b>TăyLă</b>: cùng quy ước ThăyyLă, đặt tên theo cách người Thái Việt Nam gọi mình, ꪼꪕ <i>t̄ăy</i> /taj/ (Thái Lan ไทย <i>thăyy</i>, Lào ລາວ <i>La:u</i>). chữ cao thêm ◌̄ (ꪁ k̄), chữ thấp để trơn (ꪀ k); dấu 1 (꪿ ꫀ) ghi ◌̀, dấu 2 (꫁ ꫂ) ghi ◌̂, đặt trên phụ âm đầu; χ là /x/ (ꪄ ꪅ). Không có giọng đọc Thái Đen/Thái Trắng trên máy, nên bấm vào chữ sẽ đọc từ Thái Lan tương ứng (chữ thấp → phụ âm cao/trung, chữ cao → phụ âm thấp, dấu 1 → ◌่, dấu 2 → ◌้) bằng giọng Thái: gần đúng, thanh theo tiếng Thái.</p>
+      <p>Thái Lan: 3 nhóm × 5 cách ghi (không dấu, 4 dấu). Thái Việt: 2 nhóm chữ × 3 cách ghi (không dấu, dấu 1, dấu 2) = 6 thanh. ◌่ ứng với dấu 1, ◌้ ứng với dấu 2 (เจ้า ↔ ꪹꪊ꫁ꪱ, ค่า ↔ ꪁꪱꫀ); ◌๊ ◌๋ không có đối ứng. Vì tên nhóm ngược nhau, phụ âm cao/trung của Thái Lan được so với chữ thấp của Thái Việt, phụ âm thấp so với chữ cao. Thái Đen dùng bộ dấu ◌꪿ ◌꫁ (bộ ◌ꫀ ◌ꫂ cùng chức năng). Số Chao thanh 2, 3, 5 chưa có nguồn nên để trống.</p>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Nhóm Thái Việt</th><th>Dấu</th><th>Thái Việt</th><th>Thanh</th><th>Tổ hợp Thái Lan tương ứng</th><th>Thanh Bangkok</th><th>Ví dụ</th><th>Thái Lan</th></tr></thead>
+          <thead><tr><th>Tổ hợp Thái Lan</th><th>Thanh Bangkok</th><th>Ví dụ Thái Lan</th><th>Nhóm Thái Việt</th><th>Dấu</th><th>Thái Việt</th><th>Thanh</th><th>Ví dụ</th></tr></thead>
           <tbody>
-              <tr><td>thấp</td><td>không dấu</td><td class="tv">–</td><td class="ipa">1 ˨</td><td>cao/trung, không dấu</td><td>ngang ˧ (trung) · lên ˩˩˦ (cao)</td><td class="tv">ꪀꪴ ku</td><td><span class="say" data-th="กู" title="bấm để nghe">กู</span></td></tr>
-              <tr><td>thấp</td><td>dấu 1</td><td class="tv">◌꪿</td><td class="ipa">2</td><td>cao/trung + ◌่</td><td>thấp ˨˩</td><td class="tv">–</td><td>–</td></tr>
-              <tr><td>thấp</td><td>dấu 2</td><td class="tv">◌꫁</td><td class="ipa">3</td><td>cao/trung + ◌้</td><td>xuống ˥˩</td><td class="tv">ꪹꪊ꫁ꪱ caw</td><td><span class="say" data-th="เจ้า" title="bấm để nghe">เจ้า</span></td></tr>
-              <tr><td>cao</td><td>không dấu</td><td class="tv">–</td><td class="ipa">4 ˥</td><td>thấp, không dấu</td><td>ngang ˧</td><td class="tv">ꪣꪽ man</td><td><span class="say" data-th="มัน" title="bấm để nghe">มัน</span></td></tr>
-              <tr><td>cao</td><td>dấu 1</td><td class="tv">◌꪿</td><td class="ipa">5</td><td>thấp + ◌่</td><td>xuống ˥˩</td><td class="tv">ꪹꪝ꪿ꪙ puean</td><td><span class="say" data-th="เพื่อน" title="bấm để nghe">เพื่อน</span></td></tr>
-              <tr><td>cao</td><td>dấu 2</td><td class="tv">◌꫁</td><td class="ipa">6 ˧˩</td><td>thấp + ◌้</td><td>cao ˦˥</td><td class="tv">–</td><td>–</td></tr>
+              <tr><td>cao/trung, không dấu</td><td>ngang ˧ · lên ˩˩˦</td><td><span class="say" data-th="กู" title="bấm để nghe">กู</span> <i>k̈u:</i></td><td>thấp</td><td>không dấu</td><td class="tv">–</td><td class="ipa">1 ˨</td><td class="tv"><span class="say-tv">ꪀꪴ</span></td></tr>
+              <tr><td>cao/trung + ◌่</td><td>thấp ˨˩</td><td>–</td><td>thấp</td><td>dấu 1</td><td class="tv">◌꪿</td><td class="ipa">2</td><td>–</td></tr>
+              <tr><td>cao/trung + ◌้</td><td>xuống ˥˩</td><td><span class="say" data-th="เจ้า" title="bấm để nghe">เจ้า</span> <i>j̈̂ău</i></td><td>thấp</td><td>dấu 2</td><td class="tv">◌꫁</td><td class="ipa">3</td><td class="tv"><span class="say-tv">ꪹꪊ꫁ꪱ</span></td></tr>
+              <tr><td>thấp, không dấu</td><td>ngang ˧</td><td><span class="say" data-th="มัน" title="bấm để nghe">มัน</span> <i>măn</i></td><td>cao</td><td>không dấu</td><td class="tv">–</td><td class="ipa">4 ˥</td><td class="tv"><span class="say-tv">ꪣꪽ</span></td></tr>
+              <tr><td>thấp + ◌่</td><td>xuống ˥˩</td><td><span class="say" data-th="เพื่อน" title="bấm để nghe">เพื่อน</span> <i>ph̀ư:ân</i></td><td>cao</td><td>dấu 1</td><td class="tv">◌꪿</td><td class="ipa">5</td><td class="tv"><span class="say-tv">ꪹꪝ꪿ꪙ</span></td></tr>
+              <tr><td>thấp + ◌้</td><td>cao ˦˥</td><td>–</td><td>cao</td><td>dấu 2</td><td class="tv">◌꫁</td><td class="ipa">6 ˧˩</td><td>–</td></tr>
           </tbody>
         </table>
       </div>
       <p>Thanh ở âm tiết chết (tận cùng p, t, k) của Thái Đen chưa có nguồn tin cậy nên chưa ghi.</p>
+
     </section>
     <section class="group">
-      <div class="group-header">Chữ Thái Việt Nam: phụ âm</div>
-      <p>Người Thái Đen và Thái Trắng ở Tây Bắc dùng chữ Thái Việt (Unicode Tai Viet, U+AA80–AADF), cùng gốc với chữ Thái Lan và Lào. Phụ âm đi thành <b>24 cặp thấp/cao</b>: mỗi âm có một chữ cho nhóm thấp và một chữ cho nhóm cao, nên không cần ห dẫn như tiếng Thái.</p>
+      <div class="group-header">Tổ hợp: Thái Lan ↔ Thái Việt</div>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>Loại</th><th>Thái Lan</th><th>Thái Việt</th><th>Ví dụ</th></tr></thead>
+          <tbody>
+              <tr><td><b>Nguyên âm ghép</b></td><td class="th">เ◌ีย</td><td class="tv">◌ꪸ</td><td>–</td></tr>
+              <tr><td></td><td class="th">เ◌ือ</td><td class="tv">ꪹ◌</td><td><span class="say" data-th="เพื่อน" title="bấm để nghe">เพื่อน</span> ↔ <span class="say-tv">ꪹꪝ꪿ꪙ</span></td></tr>
+              <tr><td></td><td class="th">◌ัว</td><td class="tv">◌ꪺ</td><td>–</td></tr>
+              <tr><td><b>Vần ghép</b></td><td class="th">ไ◌</td><td class="tv">ꪼ◌</td><td>–</td></tr>
+              <tr><td></td><td class="th">ใ◌</td><td class="tv">ꪻ◌</td><td><span class="say" data-th="ใบ" title="bấm để nghe">ใบ</span> ↔ <span class="say-tv">ꪻꪚ</span></td></tr>
+              <tr><td></td><td class="th">เ◌า</td><td class="tv">ꪹ◌ꪱ</td><td><span class="say" data-th="เจ้า" title="bấm để nghe">เจ้า</span> ↔ <span class="say-tv">ꪹꪊ꫁ꪱ</span></td></tr>
+              <tr><td></td><td class="th">◌ำ</td><td class="tv">◌ꪾ</td><td>–</td></tr>
+              <tr><td></td><td class="th">◌ัน</td><td class="tv">◌ꪽ</td><td><span class="say" data-th="มัน" title="bấm để nghe">มัน</span> ↔ <span class="say-tv">ꪣꪽ</span></td></tr>
+              <tr><td></td><td class="th">◌อย</td><td>◌ꪮ◌ (ꪮ làm nguyên âm ɔ)</td><td><span class="say" data-th="ข้อย" title="bấm để nghe">ข้อย</span> ↔ <span class="say-tv">ꪄ꫁ꪮꪤ</span></td></tr>
+              <tr><td><b>Ghép thật / giả</b></td><td class="th">กร กล กว ปล ทร สร…</td><td>không có cách viết phụ âm ghép riêng: bảng chữ chỉ có phụ âm đơn</td><td>–</td></tr>
+              <tr><td><b>Chữ dẫn</b></td><td class="th">ห dẫn (หน หม หล…), อ dẫn ย</td><td>không cần: mỗi âm đã có cặp chữ thấp/cao, chọn chữ là chọn nhóm</td><td>–</td></tr>
+              <tr><td><b>Chữ câm</b></td><td class="th">◌์</td><td>không có dấu chữ câm (không có từ Pali–Sanskrit viết giữ chữ gốc)</td><td>–</td></tr>
+              <tr><td><b>Dấu thanh trên cụm</b></td><td class="th">dấu trên chữ cuối của cụm (กว้าง)</td><td>dấu đặt ngay sau phụ âm đầu (ꪹꪊ꫁ꪱ, ꪄ꫁ꪮꪤ); Thái Trắng đặt ꫀ ꫂ sau vần (ꪀꪱꫀ)</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="group">
+      <div class="group-header">Phụ âm Thái Lan ↔ Thái Việt</div>
+      <p>Người Thái Đen và Thái Trắng ở Tây Bắc dùng chữ Thái Việt (Unicode Tai Viet, U+AA80–AADF), cùng gốc với chữ Thái Lan và Lào. Phụ âm đi thành <b>24 cặp thấp/cao</b>, nên không cần ห dẫn như tiếng Thái. Tên chữ đọc kèm nguyên âm o (ko, k̄o…), chữ thấp thanh thấp, chữ cao thanh cao.</p>
       <p class="note-box"><b>Tên nhóm ngược với tiếng Thái.</b> Chữ “thấp” của Thái Việt ứng với phụ âm <b>cao/trung</b> của Thái Lan (ꪀꪴ ku = กู), chữ “cao” ứng với phụ âm <b>thấp</b> (ꪣꪽ man = มัน). Tên gọi theo độ cao của thanh: chữ thấp không dấu đọc thanh 1 thấp ˨, chữ cao không dấu đọc thanh 4 cao ˥. Phụ âm thấp bật hơi của Thái (พ ค ท) thường ứng với âm không bật hơi (ꪝ p, ꪁ k).</p>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Thấp</th><th>Cao</th><th>IPA</th><th>Chữ Thái gần âm</th></tr></thead>
+          <thead><tr><th>Chữ Thái Lan gần âm</th><th>Thấp</th><th>Tên</th><th>Cao</th><th>Tên</th><th>IPA</th></tr></thead>
           <tbody>
-              <tr><td class="tv">ꪀ</td><td class="tv">ꪁ</td><td class="ipa">/k/</td><td class="th">ก</td></tr>
-              <tr><td class="tv">ꪂ</td><td class="tv">ꪃ</td><td class="ipa">/kʰ/</td><td class="th">ข ค</td></tr>
-              <tr><td class="tv">ꪄ</td><td class="tv">ꪅ</td><td class="ipa">/x/</td><td class="th">(Thái không có)</td></tr>
-              <tr><td class="tv">ꪆ</td><td class="tv">ꪇ</td><td class="ipa">/ɡ/</td><td class="th">(Thái không có, dùng cho từ vay)</td></tr>
-              <tr><td class="tv">ꪈ</td><td class="tv">ꪉ</td><td class="ipa">/ŋ/</td><td class="th">ง</td></tr>
-              <tr><td class="tv">ꪊ</td><td class="tv">ꪋ</td><td class="ipa">/tɕ/</td><td class="th">จ</td></tr>
-              <tr><td class="tv">ꪌ</td><td class="tv">ꪍ</td><td class="ipa">/tɕʰ/</td><td class="th">ฉ ช</td></tr>
-              <tr><td class="tv">ꪎ</td><td class="tv">ꪏ</td><td class="ipa">/s/</td><td class="th">ส ซ</td></tr>
-              <tr><td class="tv">ꪐ</td><td class="tv">ꪑ</td><td class="ipa">/ɲ/</td><td class="th">ญ (Thái đọc /j/)</td></tr>
-              <tr><td class="tv">ꪒ</td><td class="tv">ꪓ</td><td class="ipa">/d/</td><td class="th">ด</td></tr>
-              <tr><td class="tv">ꪔ</td><td class="tv">ꪕ</td><td class="ipa">/t/</td><td class="th">ต</td></tr>
-              <tr><td class="tv">ꪖ</td><td class="tv">ꪗ</td><td class="ipa">/tʰ/</td><td class="th">ถ ท</td></tr>
-              <tr><td class="tv">ꪘ</td><td class="tv">ꪙ</td><td class="ipa">/n/</td><td class="th">น</td></tr>
-              <tr><td class="tv">ꪚ</td><td class="tv">ꪛ</td><td class="ipa">/b/</td><td class="th">บ</td></tr>
-              <tr><td class="tv">ꪜ</td><td class="tv">ꪝ</td><td class="ipa">/p/</td><td class="th">ป</td></tr>
-              <tr><td class="tv">ꪞ</td><td class="tv">ꪟ</td><td class="ipa">/pʰ/</td><td class="th">ผ พ</td></tr>
-              <tr><td class="tv">ꪠ</td><td class="tv">ꪡ</td><td class="ipa">/f/</td><td class="th">ฝ ฟ</td></tr>
-              <tr><td class="tv">ꪢ</td><td class="tv">ꪣ</td><td class="ipa">/m/</td><td class="th">ม</td></tr>
-              <tr><td class="tv">ꪤ</td><td class="tv">ꪥ</td><td class="ipa">/j/</td><td class="th">ย</td></tr>
-              <tr><td class="tv">ꪦ</td><td class="tv">ꪧ</td><td class="ipa">/r/</td><td class="th">ร</td></tr>
-              <tr><td class="tv">ꪨ</td><td class="tv">ꪩ</td><td class="ipa">/l/</td><td class="th">ล</td></tr>
-              <tr><td class="tv">ꪪ</td><td class="tv">ꪫ</td><td class="ipa">/v/</td><td class="th">ว (/w/)</td></tr>
-              <tr><td class="tv">ꪬ</td><td class="tv">ꪭ</td><td class="ipa">/h/</td><td class="th">ห ฮ</td></tr>
-              <tr><td class="tv">ꪮ</td><td class="tv">ꪯ</td><td class="ipa">/ʔ/</td><td class="th">อ</td></tr>
+              <tr><td class="th">ก</td><td class="tv">ꪀ</td><td><i>ko</i></td><td class="tv">ꪁ</td><td><i>k̄o</i></td><td class="ipa">/k/</td></tr>
+              <tr><td class="th">ข ค</td><td class="tv">ꪂ</td><td><i>kho</i></td><td class="tv">ꪃ</td><td><i>kh̄o</i></td><td class="ipa">/kʰ/</td></tr>
+              <tr><td class="th">(không có)</td><td class="tv">ꪄ</td><td><i>χo</i></td><td class="tv">ꪅ</td><td><i>χ̄o</i></td><td class="ipa">/x/</td></tr>
+              <tr><td class="th">(không có, từ vay)</td><td class="tv">ꪆ</td><td><i>go</i></td><td class="tv">ꪇ</td><td><i>ḡo</i></td><td class="ipa">/ɡ/</td></tr>
+              <tr><td class="th">ง</td><td class="tv">ꪈ</td><td><i>ngo</i></td><td class="tv">ꪉ</td><td><i>nḡo</i></td><td class="ipa">/ŋ/</td></tr>
+              <tr><td class="th">จ</td><td class="tv">ꪊ</td><td><i>jo</i></td><td class="tv">ꪋ</td><td><i>j̄o</i></td><td class="ipa">/tɕ/</td></tr>
+              <tr><td class="th">ฉ ช</td><td class="tv">ꪌ</td><td><i>cho</i></td><td class="tv">ꪍ</td><td><i>ch̄o</i></td><td class="ipa">/tɕʰ/</td></tr>
+              <tr><td class="th">ส ซ</td><td class="tv">ꪎ</td><td><i>so</i></td><td class="tv">ꪏ</td><td><i>s̄o</i></td><td class="ipa">/s/</td></tr>
+              <tr><td class="th">ญ (Thái đọc /j/)</td><td class="tv">ꪐ</td><td><i>yno</i></td><td class="tv">ꪑ</td><td><i>yn̄o</i></td><td class="ipa">/ɲ/</td></tr>
+              <tr><td class="th">ด</td><td class="tv">ꪒ</td><td><i>đo</i></td><td class="tv">ꪓ</td><td><i>đ̄o</i></td><td class="ipa">/d/</td></tr>
+              <tr><td class="th">ต</td><td class="tv">ꪔ</td><td><i>to</i></td><td class="tv">ꪕ</td><td><i>t̄o</i></td><td class="ipa">/t/</td></tr>
+              <tr><td class="th">ถ ท</td><td class="tv">ꪖ</td><td><i>tho</i></td><td class="tv">ꪗ</td><td><i>th̄o</i></td><td class="ipa">/tʰ/</td></tr>
+              <tr><td class="th">น</td><td class="tv">ꪘ</td><td><i>no</i></td><td class="tv">ꪙ</td><td><i>n̄o</i></td><td class="ipa">/n/</td></tr>
+              <tr><td class="th">บ</td><td class="tv">ꪚ</td><td><i>bo</i></td><td class="tv">ꪛ</td><td><i>b̄o</i></td><td class="ipa">/b/</td></tr>
+              <tr><td class="th">ป</td><td class="tv">ꪜ</td><td><i>po</i></td><td class="tv">ꪝ</td><td><i>p̄o</i></td><td class="ipa">/p/</td></tr>
+              <tr><td class="th">ผ พ</td><td class="tv">ꪞ</td><td><i>pho</i></td><td class="tv">ꪟ</td><td><i>ph̄o</i></td><td class="ipa">/pʰ/</td></tr>
+              <tr><td class="th">ฝ ฟ</td><td class="tv">ꪠ</td><td><i>fo</i></td><td class="tv">ꪡ</td><td><i>f̄o</i></td><td class="ipa">/f/</td></tr>
+              <tr><td class="th">ม</td><td class="tv">ꪢ</td><td><i>mo</i></td><td class="tv">ꪣ</td><td><i>m̄o</i></td><td class="ipa">/m/</td></tr>
+              <tr><td class="th">ย</td><td class="tv">ꪤ</td><td><i>yo</i></td><td class="tv">ꪥ</td><td><i>ȳo</i></td><td class="ipa">/j/</td></tr>
+              <tr><td class="th">ร</td><td class="tv">ꪦ</td><td><i>ro</i></td><td class="tv">ꪧ</td><td><i>r̄o</i></td><td class="ipa">/r/</td></tr>
+              <tr><td class="th">ล</td><td class="tv">ꪨ</td><td><i>lo</i></td><td class="tv">ꪩ</td><td><i>l̄o</i></td><td class="ipa">/l/</td></tr>
+              <tr><td class="th">ว (/w/)</td><td class="tv">ꪪ</td><td><i>vo</i></td><td class="tv">ꪫ</td><td><i>v̄o</i></td><td class="ipa">/v/</td></tr>
+              <tr><td class="th">ห ฮ</td><td class="tv">ꪬ</td><td><i>ho</i></td><td class="tv">ꪭ</td><td><i>h̄o</i></td><td class="ipa">/h/</td></tr>
+              <tr><td class="th">อ</td><td class="tv">ꪮ</td><td><i>öo</i></td><td class="tv">ꪯ</td><td><i>ȫo</i></td><td class="ipa">/ʔ/</td></tr>
+          </tbody>
+        </table>
+      </div>      <p>Âm cuối chỉ có p, t, k, ʔ, m, n, ŋ, w, j: các chữ cao ghi -w -y -m -n -ng; ꪀ ghi -k và -ʔ, ꪚ ghi -p, ꪒ ghi -t.</p>
+
+    </section>
+    <section class="group">
+      <div class="group-header">Nguyên âm Thái Lan ↔ Thái Việt</div>
+      <p>Chữ Thái Việt không có âm ẩn: nguyên âm nào cũng phải viết. Dấu viết trước phụ âm (ꪵ ꪶ ꪹ ꪻ ꪼ) cũng được gõ trước phụ âm, giống เ แ โ ไ ใ. Một số dấu đã kèm sẵn âm cuối (ꪼ = ai, ꪽ = an, ꪾ = am). Không phân biệt dài/ngắn như tiếng Thái, trừ a/aː.</p>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>Chữ Thái Lan</th><th>Thái Việt</th><th>IPA</th></tr></thead>
+          <tbody>
+              <tr><td class="th">◌ั ◌ะ</td><td class="tv">◌ꪰ</td><td class="ipa">/a/</td></tr>
+              <tr><td class="th">◌า</td><td class="tv">◌ꪱ</td><td class="ipa">/aː/</td></tr>
+              <tr><td class="th">◌ิ ◌ี</td><td class="tv">◌ꪲ</td><td class="ipa">/i/</td></tr>
+              <tr><td class="th">◌ึ ◌ื</td><td class="tv">◌ꪳ</td><td class="ipa">/ɯ/</td></tr>
+              <tr><td class="th">◌ุ ◌ู</td><td class="tv">◌ꪴ</td><td class="ipa">/u/</td></tr>
+              <tr><td class="th">แ◌</td><td class="tv">ꪵ◌</td><td class="ipa">/ɛ/</td></tr>
+              <tr><td class="th">โ◌</td><td class="tv">ꪶ◌</td><td class="ipa">/o/</td></tr>
+              <tr><td class="th">◌อ</td><td class="tv">◌ꪷ</td><td class="ipa">/ɔ/ (có phụ âm cuối: ◌ꪮ◌)</td></tr>
+              <tr><td class="th">เ◌ีย</td><td class="tv">◌ꪸ</td><td class="ipa">/ia/</td></tr>
+              <tr><td class="th">เ◌ือ</td><td class="tv">ꪹ◌</td><td class="ipa">/ɯa/</td></tr>
+              <tr><td class="th">◌ัว</td><td class="tv">◌ꪺ</td><td class="ipa">/ua/</td></tr>
+              <tr><td class="th">เ◌</td><td class="tv">ꪹ◌ꪸ</td><td class="ipa">/e/</td></tr>
+              <tr><td class="th">เ◌อ</td><td class="tv">ꪹ◌ꪷ</td><td class="ipa">/ɤ/</td></tr>
+              <tr><td class="th">ไ◌</td><td class="tv">ꪼ◌</td><td class="ipa">/aj/</td></tr>
+              <tr><td class="th">ใ◌ (ใบ ~ ꪻꪚ)</td><td class="tv">ꪻ◌</td><td class="ipa">/əw/ (Thái Trắng /aɰ/)</td></tr>
+              <tr><td class="th">เ◌า</td><td class="tv">ꪹ◌ꪱ</td><td class="ipa">/aw/</td></tr>
+              <tr><td class="th">◌ัน</td><td class="tv">◌ꪽ</td><td class="ipa">/an/</td></tr>
+              <tr><td class="th">◌ำ</td><td class="tv">◌ꪾ</td><td class="ipa">/am/</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Âm cuối chỉ có p, t, k, ʔ, m, n, ŋ, w, j: các chữ cao ghi -w -y -m -n -ng; ꪀ ghi -k và -ʔ, ꪚ ghi -p, ꪒ ghi -t.</p>
     </section>
     <section class="group">
-      <div class="group-header">Chữ Thái Việt Nam: nguyên âm</div>
-      <p>Chữ Thái Việt không có âm ẩn: nguyên âm nào cũng phải viết. Dấu viết trước phụ âm (ꪵ ꪶ ꪹ ꪻ ꪼ) cũng được gõ trước phụ âm, giống เ แ โ ไ ใ của Thái. Một số dấu đã kèm sẵn âm cuối (ꪼ = ai, ꪽ = an, ꪾ = am). Không phân biệt dài/ngắn như tiếng Thái, trừ a/aː.</p>
+      <div class="group-header">Từ: Thái Lan ↔ Thái Đen</div>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Thái Việt</th><th>IPA</th><th>Chữ Thái</th></tr></thead>
+          <thead><tr><th>Thái Lan</th><th>Thái Đen</th><th>Đọc (Wikipedia)</th><th>Nghĩa</th><th>Đối ứng</th></tr></thead>
           <tbody>
-              <tr><td class="tv">◌ꪰ</td><td class="ipa">/a/</td><td class="th">◌ั ◌ะ</td></tr>
-              <tr><td class="tv">◌ꪱ</td><td class="ipa">/aː/</td><td class="th">◌า</td></tr>
-              <tr><td class="tv">◌ꪲ</td><td class="ipa">/i/</td><td class="th">◌ิ ◌ี</td></tr>
-              <tr><td class="tv">◌ꪳ</td><td class="ipa">/ɯ/</td><td class="th">◌ึ ◌ื</td></tr>
-              <tr><td class="tv">◌ꪴ</td><td class="ipa">/u/</td><td class="th">◌ุ ◌ู</td></tr>
-              <tr><td class="tv">ꪵ◌</td><td class="ipa">/ɛ/</td><td class="th">แ◌</td></tr>
-              <tr><td class="tv">ꪶ◌</td><td class="ipa">/o/</td><td class="th">โ◌</td></tr>
-              <tr><td class="tv">◌ꪷ</td><td class="ipa">/ɔ/ (có phụ âm cuối: ◌ꪮ◌)</td><td class="th">◌อ</td></tr>
-              <tr><td class="tv">◌ꪸ</td><td class="ipa">/ia/</td><td class="th">เ◌ีย</td></tr>
-              <tr><td class="tv">ꪹ◌</td><td class="ipa">/ɯa/</td><td class="th">เ◌ือ</td></tr>
-              <tr><td class="tv">◌ꪺ</td><td class="ipa">/ua/</td><td class="th">◌ัว</td></tr>
-              <tr><td class="tv">ꪹ◌ꪸ</td><td class="ipa">/e/</td><td class="th">เ◌</td></tr>
-              <tr><td class="tv">ꪹ◌ꪷ</td><td class="ipa">/ɤ/</td><td class="th">เ◌อ</td></tr>
-              <tr><td class="tv">ꪼ◌</td><td class="ipa">/aj/</td><td class="th">ไ◌</td></tr>
-              <tr><td class="tv">ꪻ◌</td><td class="ipa">/əw/ (Thái Trắng /aɰ/)</td><td class="th">ใ◌ (ใบ ~ ꪻꪚ)</td></tr>
-              <tr><td class="tv">ꪹ◌ꪱ</td><td class="ipa">/aw/</td><td class="th">เ◌า</td></tr>
-              <tr><td class="tv">◌ꪽ</td><td class="ipa">/an/</td><td class="th">◌ัน</td></tr>
-              <tr><td class="tv">◌ꪾ</td><td class="ipa">/am/</td><td class="th">◌ำ</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <section class="group">
-      <div class="group-header">Chữ Thái Việt Nam: dấu thanh</div>
-      <p>Tiếng Thái Đen có 6 thanh = 2 nhóm phụ âm × (không dấu, dấu 1, dấu 2). Chữ cổ không ghi dấu thanh; hai bộ dấu được thêm vào từ thập niên 1970 (◌꪿ ◌꫁ và ◌ꫀ ◌ꫂ, cùng chức năng). So với Thái Lan: 3 nhóm phụ âm × 4 dấu cho 5 thanh.</p>
-      <div class="table-wrap">
-        <table class="ipa-table">
-          <thead><tr><th>Dấu</th><th>Thái Việt</th><th>Chữ thấp</th><th>Chữ cao</th></tr></thead>
-          <tbody>
-              <tr><td class="th">không dấu</td><td class="tv">–</td><td>1 ˨</td><td>4 ˥</td></tr>
-              <tr><td class="th">ไม้เอก</td><td class="tv">◌꪿ (hoặc ◌ꫀ)</td><td>2</td><td>5</td></tr>
-              <tr><td class="th">ไม้โท</td><td class="tv">◌꫁ (hoặc ◌ꫂ)</td><td>3</td><td>6 ˧˩</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Số Chao của thanh 2, 3, 5 chưa có nguồn tin cậy nên để trống.</p>
-    </section>
-    <section class="group">
-      <div class="group-header">Thái Đen: từ so với tiếng Thái</div>
-      <div class="table-wrap">
-        <table class="ipa-table">
-          <thead><tr><th>Thái Đen</th><th>Đọc</th><th>Nghĩa</th><th>Thái Lan</th><th>Đối ứng</th></tr></thead>
-          <tbody>
-              <tr><td class="tv">ꪀꪴ</td><td>ku (thanh 1)</td><td>tôi (thân mật)</td><td><span class="say" data-th="กู" title="bấm để nghe">กู</span></td><td>ꪀ thấp ↔ ก trung</td></tr>
-              <tr><td class="tv">ꪹꪊ꫁ꪱ</td><td>caw (thanh 3)</td><td>bạn</td><td><span class="say" data-th="เจ้า" title="bấm để nghe">เจ้า</span></td><td>ꪊ thấp ↔ จ trung; dấu ꫁ ↔ ้</td></tr>
-              <tr><td class="tv">ꪣꪽ</td><td>man (thanh 4)</td><td>nó</td><td><span class="say" data-th="มัน" title="bấm để nghe">มัน</span></td><td>ꪣ cao ↔ ม thấp</td></tr>
-              <tr><td class="tv">ꪹꪝ꪿ꪙ</td><td>puean (thanh 5)</td><td>anh ấy, chị ấy</td><td><span class="say" data-th="เพื่อน" title="bấm để nghe">เพื่อน</span> (bạn)</td><td>ꪝ cao /p/ ↔ พ thấp /pʰ/; dấu ꪿ ↔ ่</td></tr>
-              <tr><td class="tv">ꪭꪰꪀ</td><td>hak</td><td>yêu</td><td><span class="say" data-th="รัก" title="bấm để nghe">รัก</span></td><td>ꪭ cao ↔ ร (Lào ຮັກ)</td></tr>
-              <tr><td class="tv">ꪄ꫁ꪮꪤ</td><td>xɔy (thanh 3)</td><td>tôi (lịch sự)</td><td><span class="say" data-th="ข้อย" title="bấm để nghe">ข้อย</span> (Lào ຂ້ອຍ)</td><td>ꪄ /x/ ↔ ข /kʰ/</td></tr>
+              <tr><td><span class="say" data-th="กู" title="bấm để nghe">กู</span> <i>k̈u:</i></td><td class="tv"><span class="say-tv">ꪀꪴ</span></td><td>ku (thanh 1)</td><td>tôi (thân mật)</td><td>ꪀ thấp ↔ ก trung</td></tr>
+              <tr><td><span class="say" data-th="เจ้า" title="bấm để nghe">เจ้า</span> <i>j̈̂ău</i></td><td class="tv"><span class="say-tv">ꪹꪊ꫁ꪱ</span></td><td>caw (thanh 3)</td><td>bạn</td><td>ꪊ thấp ↔ จ trung; dấu ꫁ ↔ ้</td></tr>
+              <tr><td><span class="say" data-th="มัน" title="bấm để nghe">มัน</span> <i>măn</i></td><td class="tv"><span class="say-tv">ꪣꪽ</span></td><td>man (thanh 4)</td><td>nó</td><td>ꪣ cao ↔ ม thấp</td></tr>
+              <tr><td><span class="say" data-th="เพื่อน" title="bấm để nghe">เพื่อน</span> <i>ph̀ư:ân</i></td><td class="tv"><span class="say-tv">ꪹꪝ꪿ꪙ</span></td><td>puean (thanh 5)</td><td>Thái Lan: bạn · Thái Đen: anh ấy, chị ấy</td><td>ꪝ cao /p/ ↔ พ thấp /pʰ/; dấu ꪿ ↔ ่</td></tr>
+              <tr><td><span class="say" data-th="รัก" title="bấm để nghe">รัก</span> <i>răk̈</i></td><td class="tv"><span class="say-tv">ꪭꪰꪀ</span></td><td>hak</td><td>yêu</td><td>ꪭ cao ↔ ร (Lào ຮັກ)</td></tr>
+              <tr><td><span class="say" data-th="ข้อย" title="bấm để nghe">ข้อย</span> <i>kh̄̂o:y</i></td><td class="tv"><span class="say-tv">ꪄ꫁ꪮꪤ</span></td><td>xɔy (thanh 3)</td><td>tôi (lịch sự); Thái Lan cổ, Lào ຂ້ອຍ</td><td>ꪄ /x/ ↔ ข /kʰ/</td></tr>
           </tbody>
         </table>
       </div>
@@ -798,115 +932,124 @@ Type v= for ł</pre>
     </div>
     <div class="compare-pane" data-target="don" hidden>
     <section class="group">
-      <div class="group-header">So sánh mọi tổ hợp dấu: Thái Việt ↔ Thái Lan</div>
-      <p>Thái Việt: 2 nhóm chữ × 3 cách ghi (không dấu, dấu 1, dấu 2) = 6 thanh. Thái Lan: 3 nhóm × 5 cách ghi (không dấu, 4 dấu). Dấu 1 ứng với ◌่, dấu 2 ứng với ◌้ của Thái Lan (เจ้า ↔ ꪹꪊ꫁ꪱ, ค่า ↔ ꪁꪱꫀ); hai dấu ◌๊ ◌๋ không có đối ứng. Vì tên nhóm ngược nhau, chữ thấp của Thái Việt được so với phụ âm cao/trung của Thái Lan, chữ cao so với phụ âm thấp. Thái Trắng dùng bộ dấu ◌ꫀ ◌ꫂ. Số Chao theo bài Tai Dón language của Wikipedia.</p>
+      <div class="group-header">So sánh mọi tổ hợp dấu: Thái Lan ↔ Thái Việt</div>
+      <p>Chữ Thái Việt có phiên <b>TăyLă</b>: cùng quy ước ThăyyLă, đặt tên theo cách người Thái Việt Nam gọi mình, ꪼꪕ <i>t̄ăy</i> /taj/ (Thái Lan ไทย <i>thăyy</i>, Lào ລາວ <i>La:u</i>). chữ cao thêm ◌̄ (ꪁ k̄), chữ thấp để trơn (ꪀ k); dấu 1 (꪿ ꫀ) ghi ◌̀, dấu 2 (꫁ ꫂ) ghi ◌̂, đặt trên phụ âm đầu; χ là /x/ (ꪄ ꪅ). Không có giọng đọc Thái Đen/Thái Trắng trên máy, nên bấm vào chữ sẽ đọc từ Thái Lan tương ứng (chữ thấp → phụ âm cao/trung, chữ cao → phụ âm thấp, dấu 1 → ◌่, dấu 2 → ◌้) bằng giọng Thái: gần đúng, thanh theo tiếng Thái.</p>
+      <p>Thái Lan: 3 nhóm × 5 cách ghi (không dấu, 4 dấu). Thái Việt: 2 nhóm chữ × 3 cách ghi (không dấu, dấu 1, dấu 2) = 6 thanh. ◌่ ứng với dấu 1, ◌้ ứng với dấu 2 (เจ้า ↔ ꪹꪊ꫁ꪱ, ค่า ↔ ꪁꪱꫀ); ◌๊ ◌๋ không có đối ứng. Vì tên nhóm ngược nhau, phụ âm cao/trung của Thái Lan được so với chữ thấp của Thái Việt, phụ âm thấp so với chữ cao. Thái Trắng dùng bộ dấu ◌ꫀ ◌ꫂ. Số Chao theo bài Tai Dón language của Wikipedia.</p>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Nhóm Thái Việt</th><th>Dấu</th><th>Thái Việt</th><th>Thanh</th><th>Tổ hợp Thái Lan tương ứng</th><th>Thanh Bangkok</th><th>Ví dụ</th><th>Thái Lan</th></tr></thead>
+          <thead><tr><th>Tổ hợp Thái Lan</th><th>Thanh Bangkok</th><th>Ví dụ Thái Lan</th><th>Nhóm Thái Việt</th><th>Dấu</th><th>Thái Việt</th><th>Thanh</th><th>Ví dụ</th></tr></thead>
           <tbody>
-              <tr><td>thấp</td><td>không dấu</td><td class="tv">–</td><td class="ipa">˨˨ 22</td><td>cao/trung, không dấu</td><td>ngang ˧ (trung) · lên ˩˩˦ (cao)</td><td class="tv">ꪀꪱ</td><td><span class="say" data-th="กา" title="bấm để nghe">กา</span></td></tr>
-              <tr><td>thấp</td><td>dấu 1</td><td class="tv">◌ꫀ</td><td class="ipa">˦˥ 45</td><td>cao/trung + ◌่</td><td>thấp ˨˩</td><td class="tv">ꪀꪱꫀ</td><td>–</td></tr>
-              <tr><td>thấp</td><td>dấu 2</td><td class="tv">◌ꫂ</td><td class="ipa">˨˦ʔ 24ʔ</td><td>cao/trung + ◌้</td><td>xuống ˥˩</td><td class="tv">ꪀꪱꫂ</td><td><span class="say" data-th="กล้า" title="bấm để nghe">กล้า</span></td></tr>
-              <tr><td>cao</td><td>không dấu</td><td class="tv">–</td><td class="ipa">˦˦ 44</td><td>thấp, không dấu</td><td>ngang ˧</td><td class="tv">ꪁꪱ</td><td><span class="say" data-th="คา" title="bấm để nghe">คา</span></td></tr>
-              <tr><td>cao</td><td>dấu 1</td><td class="tv">◌ꫀ</td><td class="ipa">˦˥˦ 454</td><td>thấp + ◌่</td><td>xuống ˥˩</td><td class="tv">ꪁꪱꫀ</td><td><span class="say" data-th="ค่า" title="bấm để nghe">ค่า</span></td></tr>
-              <tr><td>cao</td><td>dấu 2</td><td class="tv">◌ꫂ</td><td class="ipa">˧˩ʔ 31ʔ</td><td>thấp + ◌้</td><td>cao ˦˥</td><td class="tv">ꪁꪱꫂ</td><td><span class="say" data-th="ค้า" title="bấm để nghe">ค้า</span></td></tr>
+              <tr><td>cao/trung, không dấu</td><td>ngang ˧ · lên ˩˩˦</td><td><span class="say" data-th="กา" title="bấm để nghe">กา</span> <i>k̈a:</i></td><td>thấp</td><td>không dấu</td><td class="tv">–</td><td class="ipa">˨˨ 22</td><td class="tv"><span class="say-tv">ꪀꪱ</span></td></tr>
+              <tr><td>cao/trung + ◌่</td><td>thấp ˨˩</td><td>–</td><td>thấp</td><td>dấu 1</td><td class="tv">◌ꫀ</td><td class="ipa">˦˥ 45</td><td class="tv"><span class="say-tv">ꪀꪱꫀ</span></td></tr>
+              <tr><td>cao/trung + ◌้</td><td>xuống ˥˩</td><td><span class="say" data-th="กล้า" title="bấm để nghe">กล้า</span> <i>k̈l̂a:</i></td><td>thấp</td><td>dấu 2</td><td class="tv">◌ꫂ</td><td class="ipa">˨˦ʔ 24ʔ</td><td class="tv"><span class="say-tv">ꪀꪱꫂ</span></td></tr>
+              <tr><td>thấp, không dấu</td><td>ngang ˧</td><td><span class="say" data-th="คา" title="bấm để nghe">คา</span> <i>kha:</i></td><td>cao</td><td>không dấu</td><td class="tv">–</td><td class="ipa">˦˦ 44</td><td class="tv"><span class="say-tv">ꪁꪱ</span></td></tr>
+              <tr><td>thấp + ◌่</td><td>xuống ˥˩</td><td><span class="say" data-th="ค่า" title="bấm để nghe">ค่า</span> <i>kh̀a:</i></td><td>cao</td><td>dấu 1</td><td class="tv">◌ꫀ</td><td class="ipa">˦˥˦ 454</td><td class="tv"><span class="say-tv">ꪁꪱꫀ</span></td></tr>
+              <tr><td>thấp + ◌้</td><td>cao ˦˥</td><td><span class="say" data-th="ค้า" title="bấm để nghe">ค้า</span> <i>kĥa:</i></td><td>cao</td><td>dấu 2</td><td class="tv">◌ꫂ</td><td class="ipa">˧˩ʔ 31ʔ</td><td class="tv"><span class="say-tv">ꪁꪱꫂ</span></td></tr>
           </tbody>
         </table>
       </div>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Âm tiết chết</th><th>Thanh Thái Trắng</th><th>Ví dụ</th><th>Thái Lan</th><th>Thanh Bangkok</th></tr></thead>
+          <thead><tr><th>Âm tiết chết</th><th>Thái Lan</th><th>Thanh Bangkok</th><th>Thái Trắng</th><th>Thanh Thái Trắng</th></tr></thead>
           <tbody>
-              <tr><td>chữ thấp (ngắn hay dài)</td><td class="ipa">˦˥ 45</td><td class="tv">ꪎꪰꪒ · ꪮꪱꪚ</td><td><span class="say" data-th="สัตว์" title="bấm để nghe">สัตว์</span> · <span class="say" data-th="อาบ" title="bấm để nghe">อาบ</span></td><td>thấp ˨˩ (cả hai)</td></tr>
-              <tr><td>chữ cao (ngắn hay dài)</td><td class="ipa">˦˦ 44</td><td class="tv">ꪣꪺꪒ · ꪩꪱꪒ</td><td><span class="say" data-th="มด" title="bấm để nghe">มด</span></td><td>cao ˦˥ (ngắn) · xuống ˥˩ (dài)</td></tr>
+              <tr><td>chữ thấp (ngắn hay dài)</td><td><span class="say" data-th="สัตว์" title="bấm để nghe">สัตว์</span> · <span class="say" data-th="อาบ" title="bấm để nghe">อาบ</span></td><td>thấp ˨˩</td><td class="tv"><span class="say-tv">ꪎꪰꪒ</span> · <span class="say-tv">ꪮꪱꪚ</span></td><td class="ipa">˦˥ 45</td></tr>
+              <tr><td>chữ cao (ngắn hay dài)</td><td><span class="say" data-th="มด" title="bấm để nghe">มด</span></td><td>cao ˦˥</td><td class="tv"><span class="say-tv">ꪣꪺꪒ</span> · <span class="say-tv">ꪩꪱꪒ</span></td><td class="ipa">˦˦ 44</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section class="group">
-      <div class="group-header">Chữ Thái Việt Nam: phụ âm</div>
-      <p>Người Thái Đen và Thái Trắng ở Tây Bắc dùng chữ Thái Việt (Unicode Tai Viet, U+AA80–AADF), cùng gốc với chữ Thái Lan và Lào. Phụ âm đi thành <b>24 cặp thấp/cao</b>: mỗi âm có một chữ cho nhóm thấp và một chữ cho nhóm cao, nên không cần ห dẫn như tiếng Thái.</p>
+      <div class="group-header">Tổ hợp: Thái Lan ↔ Thái Việt</div>
+      <div class="table-wrap">
+        <table class="ipa-table">
+          <thead><tr><th>Loại</th><th>Thái Lan</th><th>Thái Việt</th><th>Ví dụ</th></tr></thead>
+          <tbody>
+              <tr><td><b>Nguyên âm ghép</b></td><td class="th">เ◌ีย</td><td>(Thái Trắng: ◌ꪸ = e)</td><td>–</td></tr>
+              <tr><td></td><td class="th">เ◌ือ</td><td class="tv">ꪹ◌</td><td><span class="say" data-th="เพื่อน" title="bấm để nghe">เพื่อน</span> ↔ <span class="say-tv">ꪹꪝ꪿ꪙ</span></td></tr>
+              <tr><td></td><td class="th">◌ัว</td><td>(Thái Trắng: ◌ꪺ = o)</td><td>–</td></tr>
+              <tr><td><b>Vần ghép</b></td><td class="th">ไ◌</td><td class="tv">ꪼ◌</td><td>–</td></tr>
+              <tr><td></td><td class="th">ใ◌</td><td class="tv">ꪻ◌</td><td><span class="say" data-th="ใบ" title="bấm để nghe">ใบ</span> ↔ <span class="say-tv">ꪻꪚ</span></td></tr>
+              <tr><td></td><td class="th">เ◌า</td><td class="tv">ꪹ◌ꪱ</td><td><span class="say" data-th="เจ้า" title="bấm để nghe">เจ้า</span> ↔ <span class="say-tv">ꪹꪊ꫁ꪱ</span></td></tr>
+              <tr><td></td><td class="th">◌ำ</td><td class="tv">◌ꪝꪾ</td><td>–</td></tr>
+              <tr><td></td><td class="th">◌ัน</td><td class="tv">◌ꪽ</td><td><span class="say" data-th="มัน" title="bấm để nghe">มัน</span> ↔ <span class="say-tv">ꪣꪽ</span></td></tr>
+              <tr><td></td><td class="th">◌อย</td><td>◌ꪮ◌ (ꪮ làm nguyên âm ɔ)</td><td><span class="say" data-th="ข้อย" title="bấm để nghe">ข้อย</span> ↔ <span class="say-tv">ꪄ꫁ꪮꪤ</span></td></tr>
+              <tr><td><b>Ghép thật / giả</b></td><td class="th">กร กล กว ปล ทร สร…</td><td>không có cách viết phụ âm ghép riêng: bảng chữ chỉ có phụ âm đơn</td><td>–</td></tr>
+              <tr><td><b>Chữ dẫn</b></td><td class="th">ห dẫn (หน หม หล…), อ dẫn ย</td><td>không cần: mỗi âm đã có cặp chữ thấp/cao, chọn chữ là chọn nhóm</td><td>–</td></tr>
+              <tr><td><b>Chữ câm</b></td><td class="th">◌์</td><td>không có dấu chữ câm (không có từ Pali–Sanskrit viết giữ chữ gốc)</td><td>–</td></tr>
+              <tr><td><b>Dấu thanh trên cụm</b></td><td class="th">dấu trên chữ cuối của cụm (กว้าง)</td><td>dấu đặt ngay sau phụ âm đầu (ꪹꪊ꫁ꪱ, ꪄ꫁ꪮꪤ); Thái Trắng đặt ꫀ ꫂ sau vần (ꪀꪱꫀ)</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="group">
+      <div class="group-header">Phụ âm Thái Lan ↔ Thái Việt</div>
+      <p>Người Thái Đen và Thái Trắng ở Tây Bắc dùng chữ Thái Việt (Unicode Tai Viet, U+AA80–AADF), cùng gốc với chữ Thái Lan và Lào. Phụ âm đi thành <b>24 cặp thấp/cao</b>, nên không cần ห dẫn như tiếng Thái. Tên chữ đọc kèm nguyên âm o (ko, k̄o…), chữ thấp thanh thấp, chữ cao thanh cao.</p>
       <p class="note-box"><b>Tên nhóm ngược với tiếng Thái.</b> Chữ “thấp” của Thái Việt ứng với phụ âm <b>cao/trung</b> của Thái Lan (ꪀꪴ ku = กู), chữ “cao” ứng với phụ âm <b>thấp</b> (ꪣꪽ man = มัน). Tên gọi theo độ cao của thanh: chữ thấp không dấu đọc thanh 1 thấp ˨, chữ cao không dấu đọc thanh 4 cao ˥. Phụ âm thấp bật hơi của Thái (พ ค ท) thường ứng với âm không bật hơi (ꪝ p, ꪁ k).</p>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Thấp</th><th>Cao</th><th>IPA</th><th>Chữ Thái gần âm</th></tr></thead>
+          <thead><tr><th>Chữ Thái Lan gần âm</th><th>Thấp</th><th>Tên</th><th>Cao</th><th>Tên</th><th>IPA</th></tr></thead>
           <tbody>
-              <tr><td class="tv">ꪀ</td><td class="tv">ꪁ</td><td class="ipa">/k/</td><td class="th">ก</td></tr>
-              <tr><td class="tv">ꪂ</td><td class="tv">ꪃ</td><td class="ipa">/kʰ/</td><td class="th">ข ค</td></tr>
-              <tr><td class="tv">ꪄ</td><td class="tv">ꪅ</td><td class="ipa">/x/</td><td class="th">(Thái không có)</td></tr>
-              <tr><td class="tv">ꪆ</td><td class="tv">ꪇ</td><td class="ipa">/ɡ/</td><td class="th">(Thái không có, dùng cho từ vay)</td></tr>
-              <tr><td class="tv">ꪈ</td><td class="tv">ꪉ</td><td class="ipa">/ŋ/</td><td class="th">ง</td></tr>
-              <tr><td class="tv">ꪊ</td><td class="tv">ꪋ</td><td class="ipa">/tɕ/</td><td class="th">จ</td></tr>
-              <tr><td class="tv">ꪌ</td><td class="tv">ꪍ</td><td class="ipa">/tɕʰ/</td><td class="th">ฉ ช</td></tr>
-              <tr><td class="tv">ꪎ</td><td class="tv">ꪏ</td><td class="ipa">/s/</td><td class="th">ส ซ</td></tr>
-              <tr><td class="tv">ꪐ</td><td class="tv">ꪑ</td><td class="ipa">/ɲ/</td><td class="th">ญ (Thái đọc /j/)</td></tr>
-              <tr><td class="tv">ꪒ</td><td class="tv">ꪓ</td><td class="ipa">/d/</td><td class="th">ด</td></tr>
-              <tr><td class="tv">ꪔ</td><td class="tv">ꪕ</td><td class="ipa">/t/</td><td class="th">ต</td></tr>
-              <tr><td class="tv">ꪖ</td><td class="tv">ꪗ</td><td class="ipa">/tʰ/</td><td class="th">ถ ท</td></tr>
-              <tr><td class="tv">ꪘ</td><td class="tv">ꪙ</td><td class="ipa">/n/</td><td class="th">น</td></tr>
-              <tr><td class="tv">ꪚ</td><td class="tv">ꪛ</td><td class="ipa">/b/</td><td class="th">บ</td></tr>
-              <tr><td class="tv">ꪜ</td><td class="tv">ꪝ</td><td class="ipa">/p/</td><td class="th">ป</td></tr>
-              <tr><td class="tv">ꪞ</td><td class="tv">ꪟ</td><td class="ipa">/pʰ/</td><td class="th">ผ พ</td></tr>
-              <tr><td class="tv">ꪠ</td><td class="tv">ꪡ</td><td class="ipa">/f/</td><td class="th">ฝ ฟ</td></tr>
-              <tr><td class="tv">ꪢ</td><td class="tv">ꪣ</td><td class="ipa">/m/</td><td class="th">ม</td></tr>
-              <tr><td class="tv">ꪤ</td><td class="tv">ꪥ</td><td class="ipa">/j/</td><td class="th">ย</td></tr>
-              <tr><td class="tv">ꪦ</td><td class="tv">ꪧ</td><td class="ipa">/r/</td><td class="th">ร</td></tr>
-              <tr><td class="tv">ꪨ</td><td class="tv">ꪩ</td><td class="ipa">/l/</td><td class="th">ล</td></tr>
-              <tr><td class="tv">ꪪ</td><td class="tv">ꪫ</td><td class="ipa">/v/</td><td class="th">ว (/w/)</td></tr>
-              <tr><td class="tv">ꪬ</td><td class="tv">ꪭ</td><td class="ipa">/h/</td><td class="th">ห ฮ</td></tr>
-              <tr><td class="tv">ꪮ</td><td class="tv">ꪯ</td><td class="ipa">/ʔ/</td><td class="th">อ</td></tr>
+              <tr><td class="th">ก</td><td class="tv">ꪀ</td><td><i>ko</i></td><td class="tv">ꪁ</td><td><i>k̄o</i></td><td class="ipa">/k/</td></tr>
+              <tr><td class="th">ข ค</td><td class="tv">ꪂ</td><td><i>kho</i></td><td class="tv">ꪃ</td><td><i>kh̄o</i></td><td class="ipa">/kʰ/</td></tr>
+              <tr><td class="th">(không có)</td><td class="tv">ꪄ</td><td><i>χo</i></td><td class="tv">ꪅ</td><td><i>χ̄o</i></td><td class="ipa">/x/</td></tr>
+              <tr><td class="th">(không có, từ vay)</td><td class="tv">ꪆ</td><td><i>go</i></td><td class="tv">ꪇ</td><td><i>ḡo</i></td><td class="ipa">/ɡ/</td></tr>
+              <tr><td class="th">ง</td><td class="tv">ꪈ</td><td><i>ngo</i></td><td class="tv">ꪉ</td><td><i>nḡo</i></td><td class="ipa">/ŋ/</td></tr>
+              <tr><td class="th">จ</td><td class="tv">ꪊ</td><td><i>jo</i></td><td class="tv">ꪋ</td><td><i>j̄o</i></td><td class="ipa">/tɕ/</td></tr>
+              <tr><td class="th">ฉ ช</td><td class="tv">ꪌ</td><td><i>cho</i></td><td class="tv">ꪍ</td><td><i>ch̄o</i></td><td class="ipa">/tɕʰ/</td></tr>
+              <tr><td class="th">ส ซ</td><td class="tv">ꪎ</td><td><i>so</i></td><td class="tv">ꪏ</td><td><i>s̄o</i></td><td class="ipa">/s/</td></tr>
+              <tr><td class="th">ญ (Thái đọc /j/)</td><td class="tv">ꪐ</td><td><i>yno</i></td><td class="tv">ꪑ</td><td><i>yn̄o</i></td><td class="ipa">/ɲ/</td></tr>
+              <tr><td class="th">ด</td><td class="tv">ꪒ</td><td><i>đo</i></td><td class="tv">ꪓ</td><td><i>đ̄o</i></td><td class="ipa">/d/</td></tr>
+              <tr><td class="th">ต</td><td class="tv">ꪔ</td><td><i>to</i></td><td class="tv">ꪕ</td><td><i>t̄o</i></td><td class="ipa">/t/</td></tr>
+              <tr><td class="th">ถ ท</td><td class="tv">ꪖ</td><td><i>tho</i></td><td class="tv">ꪗ</td><td><i>th̄o</i></td><td class="ipa">/tʰ/</td></tr>
+              <tr><td class="th">น</td><td class="tv">ꪘ</td><td><i>no</i></td><td class="tv">ꪙ</td><td><i>n̄o</i></td><td class="ipa">/n/</td></tr>
+              <tr><td class="th">บ</td><td class="tv">ꪚ</td><td><i>bo</i></td><td class="tv">ꪛ</td><td><i>b̄o</i></td><td class="ipa">/b/</td></tr>
+              <tr><td class="th">ป</td><td class="tv">ꪜ</td><td><i>po</i></td><td class="tv">ꪝ</td><td><i>p̄o</i></td><td class="ipa">/p/</td></tr>
+              <tr><td class="th">ผ พ</td><td class="tv">ꪞ</td><td><i>pho</i></td><td class="tv">ꪟ</td><td><i>ph̄o</i></td><td class="ipa">/pʰ/</td></tr>
+              <tr><td class="th">ฝ ฟ</td><td class="tv">ꪠ</td><td><i>fo</i></td><td class="tv">ꪡ</td><td><i>f̄o</i></td><td class="ipa">/f/</td></tr>
+              <tr><td class="th">ม</td><td class="tv">ꪢ</td><td><i>mo</i></td><td class="tv">ꪣ</td><td><i>m̄o</i></td><td class="ipa">/m/</td></tr>
+              <tr><td class="th">ย</td><td class="tv">ꪤ</td><td><i>yo</i></td><td class="tv">ꪥ</td><td><i>ȳo</i></td><td class="ipa">/j/</td></tr>
+              <tr><td class="th">ร</td><td class="tv">ꪦ</td><td><i>ro</i></td><td class="tv">ꪧ</td><td><i>r̄o</i></td><td class="ipa">/r/</td></tr>
+              <tr><td class="th">ล</td><td class="tv">ꪨ</td><td><i>lo</i></td><td class="tv">ꪩ</td><td><i>l̄o</i></td><td class="ipa">/l/</td></tr>
+              <tr><td class="th">ว (/w/)</td><td class="tv">ꪪ</td><td><i>vo</i></td><td class="tv">ꪫ</td><td><i>v̄o</i></td><td class="ipa">/v/</td></tr>
+              <tr><td class="th">ห ฮ</td><td class="tv">ꪬ</td><td><i>ho</i></td><td class="tv">ꪭ</td><td><i>h̄o</i></td><td class="ipa">/h/</td></tr>
+              <tr><td class="th">อ</td><td class="tv">ꪮ</td><td><i>öo</i></td><td class="tv">ꪯ</td><td><i>ȫo</i></td><td class="ipa">/ʔ/</td></tr>
           </tbody>
         </table>
-      </div>
-      <p>Âm cuối chỉ có p, t, k, ʔ, m, n, ŋ, w, j: các chữ cao ghi -w -y -m -n -ng; ꪀ ghi -k và -ʔ, ꪚ ghi -p, ꪒ ghi -t.</p>
+      </div>      <p>Âm cuối chỉ có p, t, k, ʔ, m, n, ŋ, w, j: các chữ cao ghi -w -y -m -n -ng; ꪀ ghi -k và -ʔ, ꪚ ghi -p, ꪒ ghi -t.</p>
+
     </section>
     <section class="group">
-      <div class="group-header">Chữ Thái Việt Nam: nguyên âm</div>
-      <p>Chữ Thái Việt không có âm ẩn: nguyên âm nào cũng phải viết. Dấu viết trước phụ âm (ꪵ ꪶ ꪹ ꪻ ꪼ) cũng được gõ trước phụ âm, giống เ แ โ ไ ใ của Thái. Một số dấu đã kèm sẵn âm cuối (ꪼ = ai, ꪽ = an, ꪾ = am). Không phân biệt dài/ngắn như tiếng Thái, trừ a/aː.</p>
+      <div class="group-header">Nguyên âm Thái Lan ↔ Thái Việt</div>
+      <p>Chữ Thái Việt không có âm ẩn: nguyên âm nào cũng phải viết. Dấu viết trước phụ âm (ꪵ ꪶ ꪹ ꪻ ꪼ) cũng được gõ trước phụ âm, giống เ แ โ ไ ใ. Một số dấu đã kèm sẵn âm cuối (ꪼ = ai, ꪽ = an, ꪾ = am). Không phân biệt dài/ngắn như tiếng Thái, trừ a/aː.</p>
       <div class="table-wrap">
         <table class="ipa-table">
-          <thead><tr><th>Thái Việt</th><th>IPA</th><th>Chữ Thái</th></tr></thead>
+          <thead><tr><th>Chữ Thái Lan</th><th>Thái Việt</th><th>IPA</th></tr></thead>
           <tbody>
-              <tr><td class="tv">◌ꪰ</td><td class="ipa">/a/</td><td class="th">◌ั ◌ะ</td></tr>
-              <tr><td class="tv">◌ꪱ</td><td class="ipa">/aː/</td><td class="th">◌า</td></tr>
-              <tr><td class="tv">◌ꪲ</td><td class="ipa">/i/</td><td class="th">◌ิ ◌ี</td></tr>
-              <tr><td class="tv">◌ꪳ</td><td class="ipa">/ɯ/</td><td class="th">◌ึ ◌ื</td></tr>
-              <tr><td class="tv">◌ꪴ</td><td class="ipa">/u/</td><td class="th">◌ุ ◌ู</td></tr>
-              <tr><td class="tv">ꪵ◌</td><td class="ipa">/ɛ/</td><td class="th">แ◌</td></tr>
-              <tr><td class="tv">ꪶ◌</td><td class="ipa">/o/</td><td class="th">โ◌</td></tr>
-              <tr><td class="tv">◌ꪷ</td><td class="ipa">/ɔ/ (có phụ âm cuối: ◌ꪮ◌)</td><td class="th">◌อ</td></tr>
-              <tr><td class="tv">◌ꪸ</td><td class="ipa">/ia/</td><td class="th">เ◌ีย</td></tr>
-              <tr><td class="tv">ꪹ◌</td><td class="ipa">/ɯa/</td><td class="th">เ◌ือ</td></tr>
-              <tr><td class="tv">◌ꪺ</td><td class="ipa">/ua/</td><td class="th">◌ัว</td></tr>
-              <tr><td class="tv">ꪹ◌ꪸ</td><td class="ipa">/e/</td><td class="th">เ◌</td></tr>
-              <tr><td class="tv">ꪹ◌ꪷ</td><td class="ipa">/ɤ/</td><td class="th">เ◌อ</td></tr>
-              <tr><td class="tv">ꪼ◌</td><td class="ipa">/aj/</td><td class="th">ไ◌</td></tr>
-              <tr><td class="tv">ꪻ◌</td><td class="ipa">/əw/ (Thái Trắng /aɰ/)</td><td class="th">ใ◌ (ใบ ~ ꪻꪚ)</td></tr>
-              <tr><td class="tv">ꪹ◌ꪱ</td><td class="ipa">/aw/</td><td class="th">เ◌า</td></tr>
-              <tr><td class="tv">◌ꪽ</td><td class="ipa">/an/</td><td class="th">◌ัน</td></tr>
-              <tr><td class="tv">◌ꪾ</td><td class="ipa">/am/</td><td class="th">◌ำ</td></tr>
+              <tr><td class="th">◌ั ◌ะ</td><td class="tv">◌ꪰ</td><td class="ipa">/a/</td></tr>
+              <tr><td class="th">◌า</td><td class="tv">◌ꪱ</td><td class="ipa">/aː/</td></tr>
+              <tr><td class="th">◌ิ ◌ี</td><td class="tv">◌ꪲ</td><td class="ipa">/i/</td></tr>
+              <tr><td class="th">◌ึ ◌ื</td><td class="tv">◌ꪳ</td><td class="ipa">/ɯ/</td></tr>
+              <tr><td class="th">◌ุ ◌ู</td><td class="tv">◌ꪴ</td><td class="ipa">/u/</td></tr>
+              <tr><td class="th">แ◌</td><td class="tv">ꪵ◌</td><td class="ipa">/ɛ/</td></tr>
+              <tr><td class="th">โ◌</td><td class="tv">ꪶ◌</td><td class="ipa">/o/</td></tr>
+              <tr><td class="th">◌อ</td><td class="tv">◌ꪷ</td><td class="ipa">/ɔ/ (có phụ âm cuối: ◌ꪮ◌)</td></tr>
+              <tr><td class="th">เ◌ีย</td><td class="tv">◌ꪸ</td><td class="ipa">/ia/</td></tr>
+              <tr><td class="th">เ◌ือ</td><td class="tv">ꪹ◌</td><td class="ipa">/ɯa/</td></tr>
+              <tr><td class="th">◌ัว</td><td class="tv">◌ꪺ</td><td class="ipa">/ua/</td></tr>
+              <tr><td class="th">เ◌</td><td class="tv">ꪹ◌ꪸ</td><td class="ipa">/e/</td></tr>
+              <tr><td class="th">เ◌อ</td><td class="tv">ꪹ◌ꪷ</td><td class="ipa">/ɤ/</td></tr>
+              <tr><td class="th">ไ◌</td><td class="tv">ꪼ◌</td><td class="ipa">/aj/</td></tr>
+              <tr><td class="th">ใ◌ (ใบ ~ ꪻꪚ)</td><td class="tv">ꪻ◌</td><td class="ipa">/əw/ (Thái Trắng /aɰ/)</td></tr>
+              <tr><td class="th">เ◌า</td><td class="tv">ꪹ◌ꪱ</td><td class="ipa">/aw/</td></tr>
+              <tr><td class="th">◌ัน</td><td class="tv">◌ꪽ</td><td class="ipa">/an/</td></tr>
+              <tr><td class="th">◌ำ</td><td class="tv">◌ꪾ</td><td class="ipa">/am/</td></tr>
           </tbody>
         </table>
       </div>
-    </section>
-    <section class="group">
-      <div class="group-header">Chữ Thái Việt Nam: dấu thanh</div>
-      <p>Tiếng Thái Đen có 6 thanh = 2 nhóm phụ âm × (không dấu, dấu 1, dấu 2). Chữ cổ không ghi dấu thanh; hai bộ dấu được thêm vào từ thập niên 1970 (◌꪿ ◌꫁ và ◌ꫀ ◌ꫂ, cùng chức năng). So với Thái Lan: 3 nhóm phụ âm × 4 dấu cho 5 thanh.</p>
-      <div class="table-wrap">
-        <table class="ipa-table">
-          <thead><tr><th>Dấu</th><th>Thái Việt</th><th>Chữ thấp</th><th>Chữ cao</th></tr></thead>
-          <tbody>
-              <tr><td class="th">không dấu</td><td class="tv">–</td><td>1 ˨</td><td>4 ˥</td></tr>
-              <tr><td class="th">ไม้เอก</td><td class="tv">◌꪿ (hoặc ◌ꫀ)</td><td>2</td><td>5</td></tr>
-              <tr><td class="th">ไม้โท</td><td class="tv">◌꫁ (hoặc ◌ꫂ)</td><td>3</td><td>6 ˧˩</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Số Chao của thanh 2, 3, 5 chưa có nguồn tin cậy nên để trống.</p>
     </section>
     <section class="group">
       <div class="group-header">Thái Trắng (Tai Dón): khác Thái Đen</div>
-      <p>Thái Trắng (Mường Lay, Phong Thổ, Mường So…) dùng cùng bộ chữ, nhưng viết một số vần khác Thái Đen. Bản chép tay Thái Trắng còn vài chữ riêng chưa có trong Unicode (đang ở giai đoạn đề xuất).</p>
+      <p>Thái Trắng (Mường Lay, Phong Thổ, Mường So…) dùng cùng bộ chữ nhưng viết một số vần khác Thái Đen. Bản chép tay Thái Trắng còn vài chữ riêng chưa có trong Unicode (đang ở giai đoạn đề xuất).</p>
       <div class="table-wrap">
         <table class="ipa-table">
           <thead><tr><th>Âm</th><th>Thái Đen</th><th>Thái Trắng</th></tr></thead>
@@ -922,41 +1065,15 @@ Type v= for ł</pre>
         </table>
       </div>
     </section>
-    <section class="group">
-      <div class="group-header">Thái Trắng: thanh điệu so với Bangkok</div>
-      <p>6 thanh ở âm tiết sống, 2 thanh ở âm tiết tắc (theo Wikipedia, bài Tai Dón language). Bộ dấu dùng là ◌ꫀ ◌ꫂ.</p>
-      <div class="table-wrap">
-        <table class="ipa-table">
-          <thead><tr><th>Thái Trắng</th><th>Thanh</th><th>Nét</th><th>Nghĩa</th><th>Thái Lan</th><th>Thanh Bangkok</th></tr></thead>
-          <tbody>
-              <tr><td class="tv">ꪀꪱ</td><td class="ipa">˨˨ 22</td><td>ngang hơi thấp</td><td>con quạ</td><td><span class="say" data-th="กา" title="bấm để nghe">กา</span></td><td>ngang ˧</td></tr>
-              <tr><td class="tv">ꪀꪱꫀ</td><td class="ipa">˦˥ 45</td><td>cao lên</td><td>đến tận</td><td>–</td><td>–</td></tr>
-              <tr><td class="tv">ꪀꪱꫂ</td><td class="ipa">˨˦ʔ 24ʔ</td><td>thấp lên, tắc họng</td><td>mạ (lúa non)</td><td><span class="say" data-th="กล้า" title="bấm để nghe">กล้า</span></td><td>xuống ˥˩</td></tr>
-              <tr><td class="tv">ꪁꪱ</td><td class="ipa">˦˦ 44</td><td>ngang hơi cao</td><td>mắc, kẹt</td><td><span class="say" data-th="คา" title="bấm để nghe">คา</span></td><td>ngang ˧</td></tr>
-              <tr><td class="tv">ꪁꪱꫀ</td><td class="ipa">˦˥˦ 454</td><td>cao, lên rồi xuống</td><td>giá</td><td><span class="say" data-th="ค่า" title="bấm để nghe">ค่า</span></td><td>xuống ˥˩</td></tr>
-              <tr><td class="tv">ꪁꪱꫂ</td><td class="ipa">˧˩ʔ 31ʔ</td><td>xuống, tắc họng</td><td>buôn bán</td><td><span class="say" data-th="ค้า" title="bấm để nghe">ค้า</span></td><td>cao ˦˥</td></tr>
-          </tbody>
-        </table>
-      </div>      <div class="table-wrap">
-        <table class="ipa-table">
-          <thead><tr><th>Âm tiết tắc</th><th>IPA</th><th>Nghĩa</th><th>Thái Lan</th></tr></thead>
-          <tbody>
-              <tr><td class="tv">ꪎꪰꪒ</td><td class="ipa">/sat˦˥/</td><td>con vật</td><td><span class="say" data-th="สัตว์" title="bấm để nghe">สัตว์</span></td></tr>
-              <tr><td class="tv">ꪮꪱꪚ</td><td class="ipa">/ʔaːp˦˥/</td><td>tắm</td><td><span class="say" data-th="อาบ" title="bấm để nghe">อาบ</span></td></tr>
-              <tr><td class="tv">ꪣꪺꪒ</td><td class="ipa">/mot˦˦/</td><td>con kiến</td><td><span class="say" data-th="มด" title="bấm để nghe">มด</span></td></tr>
-              <tr><td class="tv">ꪻꪚ</td><td class="ipa">/baɰ˨˨/</td><td>lá</td><td><span class="say" data-th="ใบ" title="bấm để nghe">ใบ</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
     </div>
   </main>
 
-  <script src="thayyla.js?v=26"></script>
-  <script src="thayyla-input.js?v=26"></script>
-  <script src="script.js?v=26"></script>
-  <script src="speak.js?v=26"></script>
-  <script src="mobile-input.js?v=26"></script>
+  <script src="thayyla.js?v=27"></script>
+  <script src="thayyla-input.js?v=27"></script>
+  <script src="script.js?v=27"></script>
+  <script src="speak.js?v=27"></script>
+  <script src="compare.js?v=27"></script>
+  <script src="mobile-input.js?v=27"></script>
   <script>
     function copyText(id) {
       const ta = document.getElementById(id);

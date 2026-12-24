@@ -66,7 +66,9 @@
   function romanCons(c, tone, silent) {
     const [base, cls] = CONS[c];
     const mark = cls === "h" ? HIGH : cls === "m" ? MID : "";
-    return (base + (silent ? DOT : "") + mark + (tone || "")).normalize("NFC");
+    // chữ câm: chấm dưới trên mọi chữ của chữ đôi (ข์ = ḳḥ̄, ง์ = ṇg̣), theo bảng gõ
+    const b = silent ? Array.from(base).map((x) => x + DOT).join("") : base;
+    return (b + mark + (tone || "")).normalize("NFC");
   }
   function romanFinal(c) {
     if (c === "ว") return "u";
@@ -187,6 +189,12 @@
       } else if (isThaiCons(s[j]) && "ิุ".includes(s[j + 1] || "") && s[j + 2] === "์") {
         silent += romanCons(s[j], "", true); j += 3;
       } else break;
+    }
+
+    // Chữ câm giữa vần rồi mới tới phụ âm cuối: การ์ด k̈a:ṛđ̈, ฟิล์ม fĭḷm
+    if (silent && !fin && closedOk && v !== "" && isThaiCons(s[j]) && s[j + 1] !== "์" && !isOnsetLike(s, j)) {
+      silent += romanFinal(s[j]);
+      j++;
     }
 
     const last = onset.length - 1;
@@ -599,7 +607,7 @@
       .filter((c, i) => i < max || c.w === word);
   }
 
-  const api = { thaiToLatin, thaiToLatinParts, latinToThai, latinToThaiParts, convertAuto, hasThai, ALT, wordScore, spellingCandidates };
+  const api = { thaiToLatin, thaiToLatinParts, syllablesToLatin, latinToThai, latinToThaiParts, convertAuto, hasThai, ALT, wordScore, spellingCandidates };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ThayyLa = api;
 })(typeof window !== "undefined" ? window : globalThis);

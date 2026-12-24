@@ -590,3 +590,24 @@ kbd {
 .compare-pane[hidden] {
   display: none;
 }
+.say-lo,
+.say-tv {
+  cursor: pointer;
+  border-bottom: 1px dotted #666;
+}
+.say-lo:hover,
+.say-tv:hover {
+  color: #9cc4ff;
+}
+.ipa-table i.tl {
+  color: #888;
+  font-family: "Charis SIL", "Noto Serif Thai", serif;
+  font-size: 15px;
+}
+.typing-table td {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.typing-table kbd {
+  font-size: 11px;
+}
