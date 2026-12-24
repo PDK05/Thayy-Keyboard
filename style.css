@@ -577,3 +577,16 @@ kbd {
 .sim-table tr.now td {
   border-top-style: dashed;
 }
+
+/* Tab So sánh: chữ Lào và chữ Thái Việt */
+.ipa-table .lo {
+  font-family: "Noto Sans Lao", "Lao UI", "Leelawadee UI", sans-serif;
+  font-size: 18px;
+}
+.ipa-table .tv {
+  font-family: "Noto Sans Tai Viet", "Tai Heritage Pro", sans-serif;
+  font-size: 20px;
+}
+.compare-pane[hidden] {
+  display: none;
+}
