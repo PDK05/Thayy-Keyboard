@@ -409,6 +409,11 @@
     let tone = v.tone || "";
     for (const c of onset) if (c.tone) tone = c.tone;
     const cons = (c) => c.th + (c.silent ? "์" : "");
+    // ◌ว◌ (w + âm ẩn + phụ âm cuối, vd. ช่วย ch̀wxy): ว là nguyên âm, dấu thanh đặt trước ว
+    if (v.key === "x" && closed && onset.length > 1 && onset[onset.length - 1].th === "ว") {
+      const head = onset.slice(0, -1).map(cons).join("");
+      return head + tone + "ว" + coda.map((c, k) => c.th + (c.silent && !(coda[k + 1] && coda[k + 1].silent) ? "์" : "")).join("");
+    }
     const codaStr = coda.map((c, k) => c.th + (c.silent && !(coda[k + 1] && coda[k + 1].silent) ? "์" : "") + (c.tone === "็" ? "็" : "")).join("");
     return form[0] + onset.map(cons).join("") + form[1] + tone + form[2] + codaStr;
   }
